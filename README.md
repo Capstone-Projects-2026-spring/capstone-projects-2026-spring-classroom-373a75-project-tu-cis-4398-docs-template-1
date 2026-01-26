@@ -35,6 +35,9 @@ Discuss what you need to develop this project. This includes background informat
 
 ## Collaborators
 
+Shivi Choudhary
+Lian Welch
+
 <div align="center">
 
 [//]: # (Replace with your collaborators)
