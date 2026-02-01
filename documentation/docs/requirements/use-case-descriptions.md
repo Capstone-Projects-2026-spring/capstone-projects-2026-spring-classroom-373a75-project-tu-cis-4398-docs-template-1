@@ -1,46 +1,59 @@
-
-
-# Use-case descriptions
+# Use-case Descriptions
 
 ## 1) New Member Joins Team
-<i> As a new member, I am unaware of the current state of the team and out of the loop on many commonly known topics </i>
+*As a new member, I am unaware of the current state of the team and out of the loop on many commonly known topics.*
 
-Upon joining a new team, the user is lost when being assigned a new project due to a lack of knowledge that the team routinely utilizes.
-The user asks a prompt to the chatbot associated with the team.
-The chatbot asks follow up questions to single out what exactly the user is trying to ask.
-The chatbot offers up information from the team database (assuming that they have clearance), information from external sources (the web), and even more senior members that may have proficiency in what the user is asking. 
+1. A new team member is assigned a project but lacks familiarity with commonly used team knowledge and tools.
+2. The user submits a prompt to the team-associated chatbot.
+3. The chatbot asks follow-up questions to clarify the user’s request.
+4. The chatbot provides relevant information from:
+   - the internal team database (based on user clearance),
+   - external sources (web),
+   - and references to senior team members with relevant expertise.
 
-## 2) User uploads documentation to the database for model to use
-<i> As a user I want to upload documentation to the AI model in order for it to be referenced in the future </i>
+---
 
-The user navigates to designated upload page
-The user uploads documentation from their computer or OneDrive
-Documentation is awaiting approval
-Documentation is approved and is ready to use by others
+## 2) User Uploads Documentation to the Database
+*As a user, I want to upload documentation to the AI model so it can be referenced in the future.*
 
- 
-## 3) Experienced member is referred to help a new user
-<i> As an experienced user, I’m able to help a new user asking a question about something I worked on </i>
+1. The user navigates to the designated documentation upload page.
+2. The user uploads documentation from their computer or OneDrive.
+3. The documentation is marked as pending approval.
+4. Once approved, the documentation becomes available for team-wide use by the AI model.
 
-A new user prompts the chatbot for help understanding a specific part of a team project.
-The chatbot returns the relevant documentation with a short summary and proposed follow up questions, one of them being to ping the higher ups associated with the documentation based on their current availability and their closeness with the employee asking the question
-The experienced employee is pinged with the question and put into a chat with the new user and the chat bot
-The experienced employee takes over and answers the question and any further questions from the user
+---
 
-## 4) Old member is accessing the AI model
-<i> As an experienced member, I have information that pertains to common things the team is often working on/with. However, I also have the responsibility to tackle the more complicated and unknown materials .</i>
+## 3) Experienced Member Is Referred to Help a New User
+*As an experienced user, I can help a new user with questions about a project I worked on.*
 
-An experienced user is assigned a new project that has to do with a completely different tech stack/ concept. 
-The user asks the chatbot for help on gathering information on this. 
-The chatbot responds by saying that there is not anything from the team’s specific database, but it can offer sources from external sources (the web). 
-The experienced user accepts and receives some external sources that may have the documentation that they are looking for. 
+1. A new user asks the chatbot for help understanding a specific part of a team project.
+2. The chatbot returns relevant documentation along with:
+   - a brief summary,
+   - suggested follow-up questions.
+3. One suggested action is to contact experienced team members associated with the documentation.
+4. The selected experienced member is notified and added to a shared chat with the new user and the chatbot.
+5. The experienced member answers the question and any additional follow-up questions.
 
+---
 
+## 4) Experienced Member Accessing the AI Model
+*As an experienced member, I handle common tasks but need help when working with unfamiliar technologies or concepts.*
 
+1. An experienced user is assigned a project involving a new tech stack or unfamiliar concept.
+2. The user asks the chatbot for assistance.
+3. The chatbot determines no relevant internal documentation exists.
+4. The chatbot offers curated external sources from the web.
+5. The user accepts and receives relevant external documentation and references.
 
-## 5) Manager wants visibility to usage of the AI model
-<i> As a manager I want visibility into my team and find out areas where the team has questions or concerns </i>
+---
 
-Manager wants to see pain points and areas of concern within the team
-Manager can access dashboard with key areas of concern
-Manager is able to now discuss with team to clear misunderstandings or concerns
+## 5) Manager Wants Visibility Into AI Model Usage
+*As a manager, I want insight into my team’s questions and areas of concern.*
+
+1. The manager wants to identify common pain points and recurring questions within the team.
+2. The manager accesses a dashboard displaying:
+   - frequently asked topics,
+   - common areas of confusion,
+   - overall AI model usage trends.
+3. The manager reviews key insights and areas of concern.
+4. The manager discusses findings with the team to address gaps and clear misunderstandings.
