@@ -1,9 +1,9 @@
 <div align="center">
 
-# Project Name
-[![Report Issue on Jira](https://img.shields.io/badge/Report%20Issues-Jira-0052CC?style=flat&logo=jira-software)](https://temple-cis-projects-in-cs.atlassian.net/jira/software/c/projects/DT/issues)
-[![Deploy Docs](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml)
-[![Documentation Website Link](https://img.shields.io/badge/-Documentation%20Website-brightgreen)](https://applebaumian.github.io/tu-cis-4398-docs-template/)
+# Co-location (Social Awareness)
+[![Report Issue on Jira](https://img.shields.io/badge/Report%20Issues-Jira-0052CC?style=flat&logo=jira-software)](https://temple-cis-projects-in-cs.atlassian.net/jira/software/c/projects/SAA/issues?jql=project%20%3D%20SAA%20ORDER%20BY%20created%20DESC)
+[![Deploy Docs](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/Capstone-Projects-2026-spring/project-co-location-social-aware/actions/workflows/deploy.yml)
+[![Documentation Website Link](https://img.shields.io/badge/-Documentation%20Website-brightgreen)](https://capstone-projects-2026-spring.github.io/project-co-location-social-aware)
 
 
 </div>
@@ -11,11 +11,17 @@
 
 ## Keywords
 
-Section #, as well as any words that quickly give your peers insights into the application like programming language, development platform, type of application, etc.
+Section 2
+
+Mobile App, React Native, Expo, Accessibility, Augmentative and Alternative Communication (AAC), Bluetooth.
+
+## Project Overview
+
+The goal of this project is to design an AAC keyboard that will make suggestions to the user based on other users within where they are located. To the users, the goal is to encourage social interactions and explore a mutual interests. To reach this goal, the app tracks the locations of each user to recommend communication options based.
 
 ## Project Abstract
 
-This document proposes a novel application of a text message (SMS or Email) read-out and hands-free call interacted between an Android Smartphone and an infotainment platform (headunit) in a car environment. When a phone receives an SMS or Email, the text message is transferred from the phone to the headunit through a Bluetooth connection. On the headunit, user can control which and when the received SMS or E-mail to be read out through the in-vehicle audio system. The user may press one button on the headunit to activate the hands-free feature to call back the SMS sender.
+This project introduces the use of Bluetooth (BLE) beacons to facilitate fluid social connections between users with accessibility issues. These users include young children and those with non-verbal disabilities, meaning a goal of the project is to seamlessly and intuitively suggest helpful words for these use-cases. 
 
 ## High Level Requirement
 
@@ -27,7 +33,7 @@ Describe the initial design concept: Hardware/software architecture, programming
 
 ## Background
 
-The background will contain a more detailed description of the product and a comparison to existing similar projects/products. A literature search should be conducted and the results listed. Proper citation of sources is required. If there are similar open-source products, you should state whether existing source will be used and to what extent. If there are similar closed-source/proprietary products, you should state how the proposed product will be similar and different.
+Similar products include [TouchChat](https://www.assistiveware.com/products/proloquo4text) and [Proloquo4Text](https://touchchatapp.com/). These are both closed-source products that aim to build a profile for AAC users so they can be more efficient. Co-location socially aware builds a profile which encourages people to interact with other AAC users by suggesting shared interests. TouchChat allows users to create profiles, save settings, and vocabulary, allowing them to switch users quickly. Proloquo4Text also saves profiles, but it saves stored phrases, conversation blocks and does predictions. Co-location socially aware is like these products in that it creates a profile, but this profile saves the users' interests. However, this app also incorporates the unique aspect of Bluetooth low energy beacons letting two users connect, giving them speech suggestions based on their common interests. Co-location socially aware will only be like the other apps in the sense that they have profiles. 
 
 ## Required Resources
 
@@ -38,6 +44,12 @@ Discuss what you need to develop this project. This includes background informat
 <div align="center">
 
 [//]: # (Replace with your collaborators)
-[Ian Tyler Applebaum](https://github.com/ApplebaumIan) • [Kyle Dragon Lee](https://github.com/leekd99)
+[Dylan Brown](https://github.com/tup80439) • 
+[Noah Peles](https://github.com/No-ha63) •
+[Henry Schoemer](https://github.com/henryschoemer) •
+[Dary Demchuk](https://github.com/D4RY-exe) •
+[Dominique Bissey](https://github.com/dominiquebissey) • 
+[Nadia Sharifi](https://github.com/nadia-sharifi) • 
+[Ian Thorpe](https://github.com/IanThorpeTemple)
 
 </div>
