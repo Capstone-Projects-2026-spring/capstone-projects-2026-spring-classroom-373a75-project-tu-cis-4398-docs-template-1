@@ -30,14 +30,14 @@ export default function ChildRegisterScreen() {
 
     try {
 
-      const response = await fetch("http://127.0.0.1:8000/api/register/", { //run server from backend folder using 'python manage.py runserver'
+      const response = await fetch("http://127.0.0.1:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
           username: username,
-          guardian: guardian, //create new parameter for guardian in backend and frontend
+          guardian_id: guardian, //create new parameter for guardian in backend and frontend
           password: password,
           role: "child"
         })
@@ -48,12 +48,12 @@ export default function ChildRegisterScreen() {
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
         router.replace("/profile");
-        console.log("Admin created:", data);
+        console.log("Child created:", data);
       } else {
         console.log("Registration error:", data);
       }
     } catch (error) {
-      console.error("Error creating admin:", error);
+      console.error("Error creating child:", error);
     } 
 
   };
@@ -68,6 +68,8 @@ export default function ChildRegisterScreen() {
         placeholder="Child Name"
         onChangeText={setName}
       />
+
+      <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
       <RNPickerSelect
         onValueChange={(value) => setGuardian(value)}
         items={admins.map((admin) => ({ label: admin.username, value: admin.id }))}
@@ -91,8 +93,15 @@ export default function ChildRegisterScreen() {
           borderColor: "gray",
           borderRadius: 6,
           color: "black",},
-    }}
+        }}
+        useNativeAndroidPickerStyle={false}
+        fixAndroidTouchableBug={true}
+        Icon={() => (
+          <Text style={{ fontSize: 18 }}>▼</Text>
+        )}
       />
+      </View>
+
       <TextInput
         style={styles.input}
         placeholder="Password"

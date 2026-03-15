@@ -1,6 +1,6 @@
 from django.urls import path
 from . import views
-from .views import register_admin, register_child ,profile
+from .views import register_admin, register_child, profile
 
 urlpatterns = [
     path('register/admin/', register_admin, name='register_admin'),
