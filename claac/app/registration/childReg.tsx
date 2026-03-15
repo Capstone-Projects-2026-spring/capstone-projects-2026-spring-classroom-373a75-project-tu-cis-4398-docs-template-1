@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { View, Text, Pressable, TextInput } from "react-native";
 import { router, useRouter } from "expo-router";
 import { styles } from "../../styles/registerPageStyle";
-import AsyncStorage from "@react-native-async-storage/async-storage/lib/typescript/AsyncStorage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export default function ChildRegisterScreen() {
   const [username, setName] = useState("");

@@ -1,10 +1,11 @@
 from django.urls import path
 from . import views
-from .views import register_user, login_user,profile
+from .views import register_admin, register_child ,profile
 
 urlpatterns = [
-    path('register/', register_user, name='register_user'),
-    path('login/', login_user, name='login_user'),
+    path('register/admin/', register_admin, name='register_admin'),
+    path('register/child/', register_child, name='register_child'),
+    path('login/admin/', views.login_admin, name='login_admin'),
     path('<int:user_id>/preferred-words/', views.preferred_words, name='preferred_words'),
     path("profile/", profile)
 ]

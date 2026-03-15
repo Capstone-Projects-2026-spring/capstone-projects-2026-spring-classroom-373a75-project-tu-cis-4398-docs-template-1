@@ -5,7 +5,7 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
 from .models import User
-from .serializers import AdminRegisterSerializer, ChildRegisterSerializer, UserSerializer
+from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
 from django.contrib.auth import authenticate #look into using Django's built-in authentication system for hashing passwords
 from .auth import get_user_from_token
 
@@ -65,6 +65,7 @@ def register_child(request):
 def profile(request):
 
     user = get_user_from_token(request)
+    role = user.role if user else None
 
     if not user:
         return Response({"error": "Unauthorized"}, status=401)
