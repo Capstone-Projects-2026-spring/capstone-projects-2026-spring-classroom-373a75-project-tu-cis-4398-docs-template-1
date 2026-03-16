@@ -23,13 +23,12 @@ export default function ChildProfile({ user }: { user: { username: string } }) {
 
 {/* CHILD MANAGEMENT */}
     <Text style={styles.section}>Child Management</Text>
-{/*These buttons should navigate to diff screens that will be later implemented*/}
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("/editChildGoals")}>
+    <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/editChildGoals")}>
     <Text style={styles.buttonText}>Edit Child Goals</Text>
     </TouchableOpacity>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("/editChildProfile")}>
+    <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/editChildProfile")}>
     <Text style={styles.buttonText}>Edit Child Profile</Text>
     </TouchableOpacity>
 
@@ -40,7 +39,7 @@ export default function ChildProfile({ user }: { user: { username: string } }) {
     <Text style={styles.buttonText}>View Child Progress</Text>
     </TouchableOpacity>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("/unlockAdmin")}>
+    <TouchableOpacity style={styles.button} onPress={() => router.replace("/childManage/unlockAdmin")}>
     <Text style={styles.buttonText}>Back to Admin</Text>
     </TouchableOpacity>
 
