@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Image, ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ImageSourcePropType, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image } from 'expo-image';
 
 export type SentenceWord = {
   word: string;
@@ -32,7 +33,7 @@ export default function SentenceBar({ words, onRemoveWord, onClear, onSpeak }: S
               style={({ pressed }) => [styles.chip, pressed && styles.chipPressed]}
               onPress={() => onRemoveWord(index)}
             >
-              <Image source={item.image} style={styles.chipImage} />
+              <Image source={item.image} style={styles.chipImage} contentFit="contain" />
             </Pressable>
           ))
         )}
