@@ -1,4 +1,5 @@
-import { Text, StyleSheet, Pressable, Image, ImageSourcePropType, View } from 'react-native';
+import { Text, StyleSheet, Pressable, ImageSourcePropType, View } from 'react-native';
+import { Image } from 'expo-image';
 
 type GridButtonProps = {
   word: string;
@@ -17,7 +18,7 @@ export default function GridButton({ word, image, onPress, backgroundColor }: Gr
       ]} 
       onPress={onPress}
     >
-      <Image source={image} style={styles.icon} />
+      <Image source={image} style={styles.icon} contentFit="contain" />
       <Text style={styles.text}>{word}</Text>
     </Pressable>
   );
