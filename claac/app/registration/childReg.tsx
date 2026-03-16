@@ -7,7 +7,6 @@ import RNPickerSelect from "react-native-picker-select";
 
 export default function ChildRegisterScreen() {
   const [username, setName] = useState("");
-  const [password, setPassword] = useState("");
   const [guardian, setGuardian] = useState("");
   const [admins, setAdmins] = useState<any[]>([]);
   const router = useRouter();
@@ -37,8 +36,7 @@ export default function ChildRegisterScreen() {
         },
         body: JSON.stringify({
           username: username,
-          guardian_id: guardian, //create new parameter for guardian in backend and frontend
-          password: password,
+          guardian_id: guardian,
           role: "child"
         })
       });
@@ -101,13 +99,6 @@ export default function ChildRegisterScreen() {
         )}
       />
       </View>
-
-      <TextInput
-        style={styles.input}
-        placeholder="Password"
-        secureTextEntry
-        onChangeText={setPassword}
-      />
 
       <Pressable
         style={styles.button}

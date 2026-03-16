@@ -15,7 +15,7 @@ class ChildRegisterSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['id', 'username', 'password', 'guardian']
+        fields = ['id', 'username', 'guardian']
 
     def create(self, validated_data):
         validated_data['role'] = 'child'
