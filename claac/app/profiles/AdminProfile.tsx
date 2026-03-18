@@ -5,15 +5,28 @@ import { styles } from "../../styles/ProfileStyle";
 import { useRouter } from "expo-router";
 import RNPickerSelect from "react-native-picker-select";
 
-export default function AdminProfile({ user }: { user: { username: string; role: string; email: string } }) {
-    const [child, setChild] = useState("");
+export default function AdminProfile({
+  user,
+  selectedChild,
+  setSelectedChild,
+}: {
+  user: { username: string; role: string; email: string };
+  selectedChild: any | null;
+  setSelectedChild: (child: any | null) => void;
+}) {
+    //const [child, setChild] = useState<any | null>(null);
     const [children, setChildren] = useState<any[]>([])
     const router = useRouter();
 
       useEffect(() => {
         const fetchChildren = async () => {
           try {
-            const response = await fetch("http://127.0.0.1:8000/api/children/");
+            const token = await AsyncStorage.getItem("token");
+            const response = await fetch("http://127.0.0.1:8000/api/children/", {
+              headers: {
+                Authorization: `Token ${token}`
+              }
+            });
             const data = await response.json();
             setChildren(data);
           } catch (error) {
@@ -23,7 +36,6 @@ export default function AdminProfile({ user }: { user: { username: string; role:
     
         fetchChildren();
       }, []);
-    
 
     return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -40,13 +52,10 @@ export default function AdminProfile({ user }: { user: { username: string; role:
 {/*These buttons should navigate to diff screens that will be later implemented*/}
     <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
     <RNPickerSelect
-        onValueChange={(value) => {if (!value) return;
-
-        setChild(value);
-        router.push({
-            pathname: "/ChildProfile",
-            params: { childId: value }
-    });}}
+        onValueChange={(value) => {
+            const found = children.find(child => child.id === value);
+            setSelectedChild(found);
+        }}
         items={children.map((child) => ({ label: child.username, value: child.id }))}
         placeholder={{ label: "Select Child", value: null }}
         style={{
@@ -75,9 +84,12 @@ export default function AdminProfile({ user }: { user: { username: string; role:
             <Text style={{ fontSize: 18 }}>▼</Text>
         )}
       />
+      {selectedChild && (
+        <Text style={{ marginBottom: 10 }}>Selected Child: {selectedChild.username}</Text>
+      )}
     </View>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("./registration/childReg")}> {/* make the navigate to child registration but automatically fill in guardian? and maybe somehow not logged in */}
+    <TouchableOpacity style={styles.button} onPress={() => router.push("./registration/childReg")}>
     <Text style={styles.buttonText}>Add Student Account</Text>
     </TouchableOpacity>
 

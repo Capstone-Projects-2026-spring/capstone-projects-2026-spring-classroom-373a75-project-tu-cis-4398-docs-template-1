@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text, View, Image, StyleSheet, Pressable, TextInput } from "react-native";
+import { Text, View, Image, StyleSheet, Pressable, TextInput, TouchableOpacity } from "react-native";
 import { styles } from "../styles/loginPageStyle";
 import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
@@ -75,6 +75,11 @@ export default function LoginScreen() {
           Don't have an account? Register
         </Text>
       </Pressable>
+      
+            <TouchableOpacity style={styles.loginButton} onPress={() => router.back()}>
+              <Text>Back</Text>
+            </TouchableOpacity>
+      
 
     </View>
   );

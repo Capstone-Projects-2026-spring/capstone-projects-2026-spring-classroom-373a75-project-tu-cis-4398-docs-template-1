@@ -2,6 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { styles } from "../styles/ProfileStyle";
+import { useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+
+const Tab = createMaterialTopTabNavigator();
 
 import AdminProfile from "./profiles/AdminProfile";
 import ChildProfile from "./profiles/ChildProfile";
@@ -10,6 +15,7 @@ import GuestProfile from "./profiles/GuestProfile";
 export default function Profile() {
 
   const [user, setUser] = useState<any>(undefined);
+  const [selectedChild, setSelectedChild] = useState<any>(null);
 
   useEffect(() => {
     loadProfile();
@@ -32,19 +38,36 @@ export default function Profile() {
 
       const data = await response.json();
       setUser(data);
-
     } catch {
       setUser(null);
     }
   };
-
   if (user === undefined) return <Text>Loading...</Text>;
 
   if (user === null) return <GuestProfile />;
 
-  if (user.role === "admin") return <AdminProfile user={user} />;
+  const AdminProfileAny: any = AdminProfile;
+  const ChildProfileAny: any = ChildProfile;
 
-  if (user.role === "child") return <ChildProfile user={user} />;
-
-  return <Text>Unknown user type</Text>;
-}
+  return (
+      <Tab.Navigator>
+  
+        <Tab.Screen name="Adult">
+          {() => (<AdminProfileAny 
+          user={user}
+          selectedChild = {selectedChild}
+          setSelectedChild = {setSelectedChild}
+          />
+          )}
+        </Tab.Screen>
+  
+        <Tab.Screen name="Child">
+          {() => (<ChildProfileAny 
+            user={user}
+            selectedChild = {selectedChild}
+          />
+          )}
+        </Tab.Screen>
+      </Tab.Navigator>
+    );
+  }

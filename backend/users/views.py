@@ -8,6 +8,7 @@ from .models import User
 from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
 from django.contrib.auth import authenticate #look into using Django's built-in authentication system for hashing passwords
 from .auth import get_user_from_token
+from django.contrib.auth.hashers import check_password
 
 # Create your views here.
 
@@ -112,5 +113,13 @@ def get_admins(request):
 @api_view(['GET'])
 def get_children(request):
     children = User.objects.filter(role='child')
-    child_data = [{"id": child.id, "username": child.username, "email": child.email} for child in children]
+    child_data = [{"id": child.id, "username": child.username, "guardian": child.guardian} for child in children]
     return Response(child_data)
+
+@api_view(['POST'])
+def unlock_admin(request):
+    password = request.data.get("password")
+    user = request.user
+    if user.check_password(password):
+        return Response({"success": True})
+    return Response({"success": False})
