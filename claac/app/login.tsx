@@ -26,7 +26,7 @@ export default function LoginScreen() {
           password: password
         })
       });
-
+      
       const data = await response.json();
       console.log("LOGIN RESPONSE:", data);
 

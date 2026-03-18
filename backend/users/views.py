@@ -94,18 +94,18 @@ def login_admin(request):
     email = request.data.get("email")
     password = request.data.get("password")
 
-    user = authenticate(request, email=email, password=password)
-
-    if user:
-        user = User.objects.get(email=email, password=password)
-
-        return Response({
+    try:
+        user = User.objects.get(email=email, role='admin')
+        if user.password == password:
+            return Response({
             "message": "Login successful",
             "user_id": user.id,
             "role": user.role,
-            "token": token.key
+            "token": user.token
         })
-    else:
+        else:
+            return Response({"error": "Invalid credentials"}, status=400)
+    except User.DoesNotExist:
         return Response({"error": "Invalid credentials"}, status=400)
 
 @api_view(['GET'])
