@@ -1,9 +1,5 @@
-import React from "react";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text, View, Image, StyleSheet, Pressable } from "react-native";
-import { Button } from "@react-navigation/elements";
-import { router, useRouter } from "expo-router";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
+import { SafeAreaView } from "react-native-safe-area-context";
 import ChildRegisterScreen from "./childReg";
 import AdminRegisterScreen from "./adminReg";
 
@@ -11,6 +7,7 @@ const Tab = createMaterialTopTabNavigator();
 
 export default function RegisterScreen() {
   return (
+    <SafeAreaView style={{ flex: 1 }}>
     <Tab.Navigator>
 
       <Tab.Screen 
@@ -24,5 +21,6 @@ export default function RegisterScreen() {
       />
 
     </Tab.Navigator>
+    </SafeAreaView>
   );
 }

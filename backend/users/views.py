@@ -1,7 +1,8 @@
 #from django.shortcuts import render
+import token
 import uuid
 from django.http import JsonResponse
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework.authtoken.models import Token
 from .models import User
@@ -9,6 +10,7 @@ from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
 from django.contrib.auth import authenticate #look into using Django's built-in authentication system for hashing passwords
 from .auth import get_user_from_token
 from django.contrib.auth.hashers import check_password
+from rest_framework.permissions import IsAuthenticated
 
 # Create your views here.
 
@@ -92,16 +94,18 @@ def login_admin(request):
     email = request.data.get("email")
     password = request.data.get("password")
 
-    try:
+    user = authenticate(request, email=email, password=password)
+
+    if user:
         user = User.objects.get(email=email, password=password)
 
         return Response({
             "message": "Login successful",
             "user_id": user.id,
-            "role": user.role
+            "role": user.role,
+            "token": token.key
         })
-
-    except User.DoesNotExist:
+    else:
         return Response({"error": "Invalid credentials"}, status=400)
 
 @api_view(['GET'])
@@ -111,6 +115,7 @@ def get_admins(request):
     return Response(admin_data)
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def get_children(request):
     user=request.user
     children = User.objects.filter(role="child", guardian=user)
