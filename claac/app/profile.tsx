@@ -37,6 +37,7 @@ export default function Profile() {
       });
 
       const data = await response.json();
+      console.log("PROFILE DATA:", data);
       setUser(data);
     } catch {
       setUser(null);

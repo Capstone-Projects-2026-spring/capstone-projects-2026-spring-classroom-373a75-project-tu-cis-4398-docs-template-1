@@ -2,15 +2,11 @@
 import token
 import uuid
 from django.http import JsonResponse
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.response import Response
-from rest_framework.authtoken.models import Token
 from .models import User
 from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
-from django.contrib.auth import authenticate #look into using Django's built-in authentication system for hashing passwords
-from .auth import get_user_from_token
-from django.contrib.auth.hashers import check_password
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 
 # Create your views here.
 
@@ -52,7 +48,8 @@ def register_child(request):
     serializer = ChildRegisterSerializer(data=request.data)
 
     if serializer.is_valid():
-        user = serializer.save()
+        guardian_id = request.data.get("guardian_id")
+        user = serializer.save(guardian=guardian_id)
 
         token = str(uuid.uuid4())
         user.token = token
@@ -65,28 +62,27 @@ def register_child(request):
     return Response(serializer.errors, status=400)
 
 @api_view(['GET'])
+@authentication_classes([])
+@permission_classes([AllowAny])
 def profile(request):
 
-    user = get_user_from_token(request)
-    role = user.role if user else None
+    auth_header = request.headers.get("Authorization")
 
-    if not user:
-        return Response({"error": "Unauthorized"}, status=401)
-    
-    if role == 'admin':
+    if not auth_header:
+        return Response({"error": "No token provided"}, status=401)
+
+    try:
+        token = auth_header.split(" ")[1]  # "Token abc123"
+        user = User.objects.get(token=token)
+
         return Response({
-        "id": user.id,
-        "username": user.username,
-        "email": user.email,
-        "role": user.role
-    })
-    if role == 'child':
-        return Response({
-        "id": user.id,
-        "username": user.username,
-        "role": user.role,
-        "guardian": user.guardian.id if user.guardian else None
-    })
+            "username": user.username,
+            "email": user.email,
+            "role": user.role,
+        })
+
+    except Exception as e:
+        return Response({"error": "Invalid token"}, status=401)
 
 @api_view(['POST']) #look into hashing passwords and authentication tokens for security in the future
 def login_admin(request):
@@ -115,12 +111,27 @@ def get_admins(request):
     return Response(admin_data)
 
 @api_view(['GET'])
-@permission_classes([IsAuthenticated])
+@authentication_classes([])
+@permission_classes([AllowAny])
 def get_children(request):
-    user=request.user
-    children = User.objects.filter(role="child", guardian=user)
-    child_data = [{"id": child.id, "username": child.username, "guardian": child.guardian} for child in children]
-    return Response(child_data)
+
+    auth_header = request.headers.get("Authorization")
+
+    if not auth_header:
+        return Response({"error": "No token"}, status=401)
+
+    token = auth_header.split(" ")[1]
+
+    try:
+        user = User.objects.get(token=token)
+        children = User.objects.filter(guardian=user, role='child')
+
+        data = [{"id": c.id, "username": c.username} for c in children]
+
+        return Response(data)
+
+    except User.DoesNotExist:
+        return Response({"error": "Invalid token"}, status=401)
 
 @api_view(['POST'])
 def unlock_admin(request):

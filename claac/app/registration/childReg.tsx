@@ -28,11 +28,10 @@ export default function ChildRegisterScreen() {
   const createChild = async () => {
 
     try {
-
       const response = await fetch("http://127.0.0.1:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({
           username: username,
@@ -43,8 +42,8 @@ export default function ChildRegisterScreen() {
 
       const data = await response.json();
       console.log("SERVER RESPONSE:", data);
-      if (data.token) {
-        await AsyncStorage.setItem("token", data.token);
+      if (data.user) {
+        console.log("Child created successfully, token received:", data.token);
         router.replace("/profile");
         console.log("Child created:", data);
       } else {

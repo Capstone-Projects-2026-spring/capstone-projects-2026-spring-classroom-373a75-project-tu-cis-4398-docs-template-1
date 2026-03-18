@@ -8,14 +8,6 @@ import { useLocalSearchParams } from "expo-router";
 export default function ChildProfile({ user, selectedChild }: { user: { username: string; role: string }, selectedChild: any}) {
 
     const router = useRouter();
-    //const { childId } = useLocalSearchParams();
-    //const [child, setChild] = useState<any>(null);
-
-    /*useEffect(() => {
-        fetch(`http://127.0.0.1:8000/api/children/${childId}/`)
-        .then(res => res.json())
-        .then(data => setChild(data));
-    }, []);*/
 
     if (!selectedChild) {
         return (

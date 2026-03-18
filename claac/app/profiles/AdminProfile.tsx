@@ -14,7 +14,11 @@ export default function AdminProfile({
   selectedChild: any | null;
   setSelectedChild: (child: any | null) => void;
 }) {
-    const [children, setChildren] = useState<any[]>([])
+    type Child = {
+        id: number;
+        username: string;
+        };
+    const [children, setChildren] = useState<Child[]>([])
     const router = useRouter();
     const logout = async () => {
         await AsyncStorage.removeItem("token");
@@ -30,6 +34,7 @@ export default function AdminProfile({
               }
             });
             const data = await response.json();
+            console.log("CHILDREN DATA:", data);
             setChildren(data);
           } catch (error) {
             console.error("Error fetching children:", error);
