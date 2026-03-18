@@ -16,7 +16,7 @@ export default function LoginScreen() {
 
     try {
 
-      const response = await fetch("http://127.0.0.1:8000/api/login/", {
+      const response = await fetch("http://127.0.0.1:8000/api/login/admin/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -75,7 +75,7 @@ export default function LoginScreen() {
           Don't have an account? Register
         </Text>
       </Pressable>
-      
+
             <TouchableOpacity style={styles.loginButton} onPress={() => router.back()}>
               <Text>Back</Text>
             </TouchableOpacity>

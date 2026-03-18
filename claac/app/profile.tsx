@@ -53,11 +53,13 @@ export default function Profile() {
       <Tab.Navigator>
   
         <Tab.Screen name="Adult">
-          {() => (<AdminProfileAny 
+          {() => user.role === "admin" ?
+          (<AdminProfileAny 
           user={user}
           selectedChild = {selectedChild}
           setSelectedChild = {setSelectedChild}
           />
+          ):( <GuestProfile />
           )}
         </Tab.Screen>
   

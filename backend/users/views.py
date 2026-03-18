@@ -112,7 +112,8 @@ def get_admins(request):
 
 @api_view(['GET'])
 def get_children(request):
-    children = User.objects.filter(role='child')
+    user=request.user
+    children = User.objects.filter(role="child", guardian=user)
     child_data = [{"id": child.id, "username": child.username, "guardian": child.guardian} for child in children]
     return Response(child_data)
 

@@ -14,9 +14,11 @@ export default function AdminProfile({
   selectedChild: any | null;
   setSelectedChild: (child: any | null) => void;
 }) {
-    //const [child, setChild] = useState<any | null>(null);
     const [children, setChildren] = useState<any[]>([])
     const router = useRouter();
+    const logout = async () => {
+        await AsyncStorage.removeItem("token");
+        router.replace("/profiles/GuestProfile");};
 
       useEffect(() => {
         const fetchChildren = async () => {
@@ -100,7 +102,7 @@ export default function AdminProfile({
         <Text style={styles.buttonText}>Settings</Text>
     </TouchableOpacity>
 
-    <TouchableOpacity style={[styles.button, styles.logout]}>
+    <TouchableOpacity style={[styles.button, styles.logout]} onPress={logout}>
         <Text style={styles.buttonText}>Logout</Text>
     </TouchableOpacity>
     </ScrollView>
