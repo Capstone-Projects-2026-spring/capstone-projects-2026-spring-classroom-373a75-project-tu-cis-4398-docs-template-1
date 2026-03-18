@@ -10,7 +10,9 @@ export default function AdminProfile({
   selectedChild,
   setSelectedChild,
 }: {
-  user: { username: string; role: string; email: string };
+  user: {
+      id: any; username: string; role: string; email: string 
+};
   selectedChild: any | null;
   setSelectedChild: (child: any | null) => void;
 }) {
@@ -28,11 +30,7 @@ export default function AdminProfile({
         const fetchChildren = async () => {
           try {
             const token = await AsyncStorage.getItem("token");
-            const response = await fetch("http://127.0.0.1:8000/api/children/", {
-              headers: {
-                Authorization: `Token ${token}`
-              }
-            });
+            const response = await fetch(`http://127.0.0.1:8000/api/children/?admin_id=${user.id}`,);
             const data = await response.json();
             console.log("CHILDREN DATA:", data);
             setChildren(data);
@@ -63,7 +61,7 @@ export default function AdminProfile({
             const found = children.find(child => child.id === value);
             setSelectedChild(found);
         }}
-        items={children.map((child) => ({ label: child.username, value: child.id }))}
+        items={(Array.isArray(children) ? children : []).map((child) => ({ label: child.username, value: child.id }))}
         placeholder={{ label: "Select Child", value: null }}
         style={{
             inputIOS: {
@@ -96,7 +94,7 @@ export default function AdminProfile({
       )}
     </View>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("./registration/childReg")}>
+    <TouchableOpacity style={styles.button} onPress={() => router.push("/registration/childReg")}>
     <Text style={styles.buttonText}>Add Student Account</Text>
     </TouchableOpacity>
 

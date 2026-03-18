@@ -49,7 +49,8 @@ def register_child(request):
 
     if serializer.is_valid():
         guardian_id = request.data.get("guardian_id")
-        user = serializer.save(guardian=guardian_id)
+        guardian = User.objects.get(id=guardian_id)
+        user = serializer.save(guardian=guardian)
 
         token = str(uuid.uuid4())
         user.token = token
@@ -76,6 +77,7 @@ def profile(request):
         user = User.objects.get(token=token)
 
         return Response({
+            "id": user.id,
             "username": user.username,
             "email": user.email,
             "role": user.role,
@@ -111,27 +113,17 @@ def get_admins(request):
     return Response(admin_data)
 
 @api_view(['GET'])
-@authentication_classes([])
-@permission_classes([AllowAny])
 def get_children(request):
+    admin_id = request.GET.get("admin_id")
 
-    auth_header = request.headers.get("Authorization")
+    if not admin_id:
+        return Response({"error": "admin_id required"}, status=400)
 
-    if not auth_header:
-        return Response({"error": "No token"}, status=401)
+    children = User.objects.filter(guardian_id=admin_id, role='child')
 
-    token = auth_header.split(" ")[1]
+    data = [{"id": c.id, "username": c.username} for c in children]
 
-    try:
-        user = User.objects.get(token=token)
-        children = User.objects.filter(guardian=user, role='child')
-
-        data = [{"id": c.id, "username": c.username} for c in children]
-
-        return Response(data)
-
-    except User.DoesNotExist:
-        return Response({"error": "Invalid token"}, status=401)
+    return Response(data)
 
 @api_view(['POST'])
 def unlock_admin(request):
