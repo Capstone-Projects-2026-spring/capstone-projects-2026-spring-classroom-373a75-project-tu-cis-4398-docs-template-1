@@ -67,11 +67,19 @@ export default function AdminRegisterScreen() {
       />
 
       <Pressable
-        style={styles.button}
+        style={styles.loginButton}
         onPress={createAdmin}
       >
         <Text style={styles.buttonText}>Create Account</Text>
       </Pressable>
+
+      <Pressable style={styles.loginButton}
+                onPress={() => {
+                  router.back();
+                }}>
+              <Text style={styles.buttonText}>Back</Text>
+      </Pressable>
+
 
     </View>
   );

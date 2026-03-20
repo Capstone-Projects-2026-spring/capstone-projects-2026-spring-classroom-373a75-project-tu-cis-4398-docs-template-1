@@ -61,19 +61,19 @@ export default function LoginScreen() {
       />
 
       <Pressable
-        style={styles.loginButton}
-        onPress={login}
-      >
-        <Text style={styles.loginButtonText}>Login</Text>
-      </Pressable>
-
-      <Pressable
         style={styles.registerButton}
         onPress={() => router.replace("/registration/register")}
       >
         <Text style={styles.registerButtonText}>
           Don't have an account? Register
         </Text>
+      </Pressable>
+
+      <Pressable
+        style={styles.loginButton}
+        onPress={login}
+      >
+        <Text style={styles.loginButtonText}>Login</Text>
       </Pressable>
 
             <TouchableOpacity style={styles.loginButton} onPress={() => router.back()}>
