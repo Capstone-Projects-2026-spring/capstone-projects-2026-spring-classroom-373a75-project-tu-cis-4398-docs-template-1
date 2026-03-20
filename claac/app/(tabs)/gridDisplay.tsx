@@ -64,7 +64,7 @@ export default function Grid() {
     <View style={styles.container}>
       <SentenceBar words={sentence} onRemoveWord={removeWord} onClear={clearSentence} onSpeak={speakSentence} />
       <AACBoard onWordAdded={addWord} />
-      <PreferredWords words={words} />
+      <PreferredWords words={words} onWordAdded={addWord} />
     </View>
   );
 }

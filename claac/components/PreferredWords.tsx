@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
-import GridButton from './GridButton';
+import { View, Text, StyleSheet, FlatList, ImageSourcePropType } from 'react-native';
+import GridButton from './GridButton'
 
 const styles = StyleSheet.create({
     container: {
@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
 
 interface PreferredWordsProps {
     words: string[];
+    onWordAdded?: (word: string, image: ImageSourcePropType) => void;
 }
 
 
@@ -40,7 +41,7 @@ export default function PreferredWords( props: PreferredWordsProps) {
                         key={words[index]} 
                         word={words[index]} 
                         image={require('../assets/images/placeholder.jpg')} 
-                        onPress={() => console.log(`Selected preferred word: ${words[index]}`)} 
+                        onPress={() => props.onWordAdded?.(words[index], require('../assets/images/placeholder.jpg'))} 
                         backgroundColor="#9DC183"
                     />
                 )}
