@@ -30,7 +30,7 @@ export default function AdminProfile({
         const fetchChildren = async () => {
           try {
             const token = await AsyncStorage.getItem("token");
-            const response = await fetch(`http://127.0.0.1:8000/api/children/?admin_id=${user.id}`,);
+            const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/children/?admin_id=${user.id}`,);
             const data = await response.json();
             console.log("CHILDREN DATA:", data);
             setChildren(data);
