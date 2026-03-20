@@ -18,10 +18,18 @@ export const styles = StyleSheet.create({
     marginBottom:15,
     borderRadius:6
   },
-  button:{
-    backgroundColor:"#007AFF",
-    padding:15,
-    borderRadius:6
+  loginButton: {
+    backgroundColor: "#5a99dd",
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    borderColor: "#5a99dd",
+    borderWidth: 1,
+    minWidth: 100,
+    alignItems: "center",
+    shadowOpacity: 0.2,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
   },
   buttonText:{
     color:"white",
