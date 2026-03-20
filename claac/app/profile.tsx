@@ -30,7 +30,7 @@ export default function Profile() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/profile/", {
+      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/profile/", {
         headers: {
           Authorization: `Token ${token}`
         }

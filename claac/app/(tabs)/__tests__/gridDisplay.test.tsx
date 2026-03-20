@@ -26,7 +26,7 @@ describe('Grid Component', () => {
     })) as jest.Mock;
     render(<Grid />);
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith('http://localhost:8000/api/users/1/preferred-words/');
+      expect(global.fetch).toHaveBeenCalledWith('https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/1/preferred-words/');
     });
   });
 

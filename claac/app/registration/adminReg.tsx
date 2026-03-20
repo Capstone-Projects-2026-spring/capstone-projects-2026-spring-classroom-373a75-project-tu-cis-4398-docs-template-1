@@ -14,7 +14,7 @@ export default function AdminRegisterScreen() {
 
     try {
 
-      const response = await fetch("http://127.0.0.1:8000/api/register/admin/", { //run server from backend folder using 'python manage.py runserver'
+      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/admin/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
           "Content-Type": "application/json"
