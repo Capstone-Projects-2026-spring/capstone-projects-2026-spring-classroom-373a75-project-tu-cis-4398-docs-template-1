@@ -12,6 +12,13 @@ describe('Grid Component', () => {
     expect(getByTestId('loading-indicator')).toBeTruthy();
   });
 
+  // purposeful failure
+  it('renders both grid display and loading indicator', () => {
+    const { getByTestId } = render(<Grid />);
+    expect(getByTestId('loading-indicator')).toBeTruthy();
+    expect(getByTestId('grid-display')).toBeTruthy();
+  })
+
   it('fetches and displays preferred words', async () => {
     global.fetch = jest.fn(() => Promise.resolve({
       ok: true,
