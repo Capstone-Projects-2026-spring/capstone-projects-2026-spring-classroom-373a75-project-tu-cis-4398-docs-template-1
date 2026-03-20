@@ -65,20 +65,21 @@ export default function AdminRegisterScreen() {
         secureTextEntry
         onChangeText={setPassword}
       />
+      <View style={styles.buttonContainer}>
+        <Pressable
+          style={styles.button}
+          onPress={createAdmin}
+        >
+          <Text style={styles.buttonText}>Create Account</Text>
+        </Pressable>
 
-      <Pressable
-        style={styles.loginButton}
-        onPress={createAdmin}
-      >
-        <Text style={styles.buttonText}>Create Account</Text>
-      </Pressable>
-
-      <Pressable style={styles.loginButton}
-                onPress={() => {
-                  router.back();
-                }}>
-              <Text style={styles.buttonText}>Back</Text>
-      </Pressable>
+        <Pressable style={styles.button}
+                  onPress={() => {
+                    router.back();
+                  }}>
+                <Text style={styles.buttonText}>Back</Text>
+        </Pressable>
+      </View>
 
 
     </View>
