@@ -18,7 +18,18 @@ export const styles = StyleSheet.create({
     marginBottom:15,
     borderRadius:6
   },
-  loginButton: {
+  
+  buttonContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    width: "60%",
+    gap: 15,
+    marginTop: 20,
+    width: "100%",
+  },
+
+  button: {
     backgroundColor: "#5a99dd",
     paddingVertical: 10,
     paddingHorizontal: 20,
@@ -31,8 +42,10 @@ export const styles = StyleSheet.create({
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
   },
-  buttonText:{
-    color:"white",
-    fontWeight:"bold"
+
+  buttonText: {
+    color: "#fff",
+    fontSize: 20,
+    fontWeight: "500",
   }
 });
