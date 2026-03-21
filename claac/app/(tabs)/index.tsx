@@ -74,7 +74,7 @@ export default function Tabs() {
         options={{
           tabBarIcon: () => (
             <Image
-              source={require("../../assets/images/homeIcon.png")}
+              source={require("../../assets/images/profileIcon.png")}
               style={styles.navtab}
             />
           ),
