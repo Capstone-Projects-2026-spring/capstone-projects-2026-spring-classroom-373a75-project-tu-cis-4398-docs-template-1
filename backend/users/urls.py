@@ -10,5 +10,5 @@ urlpatterns = [
     path("profile/", profile),
     path('admins/', views.get_admins, name='get_admins'),
     path('children/', views.get_children, name='get_children'),
-    path('unlock_admin/', views.unlock_admin, name='unlock_admin')
+    path('unlock_admin/', views.unlock_admin, name='unlock_admin'),
 ]
