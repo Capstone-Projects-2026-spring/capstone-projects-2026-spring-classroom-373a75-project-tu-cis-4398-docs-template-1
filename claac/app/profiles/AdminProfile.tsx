@@ -44,7 +44,7 @@ export default function AdminProfile({
 
     return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={styles.title}>Admin Dashboard</Text>
+      <Text style={styles.title}>Administrator Dashboard</Text>
 {/*USER INFO*/}
       <View>
         <Text style={styles.name}>Name: {user.username}</Text>
@@ -95,7 +95,7 @@ export default function AdminProfile({
     </View>
 
     <TouchableOpacity style={styles.button} onPress={() => router.push("/registration/childReg")}>
-    <Text style={styles.buttonText}>Add Student Account</Text>
+    <Text style={styles.buttonText}>Add Child Account</Text>
     </TouchableOpacity>
 
     {/* ACCOUNT */}

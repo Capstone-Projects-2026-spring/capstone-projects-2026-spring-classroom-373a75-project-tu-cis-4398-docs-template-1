@@ -13,7 +13,7 @@ export default function ChildProfile({ user, selectedChild }: { user: { username
         return (
             <View>
             <Text>No child selected</Text>
-            <Text>Please select or register a child from the Admin tab.</Text>
+            <Text>Please select or register a child from the Administrator tab.</Text>
             </View>
     );}
 
