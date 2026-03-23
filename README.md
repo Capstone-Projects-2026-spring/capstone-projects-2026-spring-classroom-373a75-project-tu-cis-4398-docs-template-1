@@ -25,11 +25,11 @@ This project introduces the use of Bluetooth (BLE) beacons to facilitate fluid s
 
 ## High Level Requirement
 
-Describe the requirements – i.e., what the product does and how it does it from a user point of view – at a high level.
+This product is an AAC board that uses BLE devices to connect to users and suggests common interests between users. These common interest will then be offered to the users to make plans and faciliates a shared activity between usesrs. 
 
 ## Conceptual Design
 
-Describe the initial design concept: Hardware/software architecture, programming language, operating system, etc.
+This product will be used on Android tablets or Apple Ipads, uses TypeScript, React Native, and python. Will use excode/expo go, IOS and Android operating systems. This product will also corraborate with BLE beacons. 
 
 ## Background
 
@@ -38,6 +38,45 @@ Similar products include [TouchChat](https://www.assistiveware.com/products/prol
 ## Required Resources
 
 Discuss what you need to develop this project. This includes background information you will need to acquire, hardware resources, and software resources. If these are not part of the standard Computer Science Department lab resources, these must be identified early and discussed with the instructor.
+
+This product will be developed using simulators using excode, Android Tablets, excode/expo go, and Visual Studio Code. 
+
+## How to Run
+This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Here is the [Expo documentation](https://docs.expo.dev/):
+
+### Get started
+1. Navigate to the front end.
+   ```bash
+   cd claac/
+   ```
+
+2. Install dependencies
+
+   ```bash
+   npm install -g eas-cli
+   ```
+
+3. Create Expo account here: 
+https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&utm_source=adwords&utm_medium=ppc&hsa_acc=6617584976&hsa_cam=23485562072&hsa_grp=&hsa_ad=&hsa_src=x&hsa_tgt=&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=23490229162&gclid=EAIaIQobChMIgKiNrdHekgMVYmRHAR1thxM2EAAYASAAEgK9tvD_BwE
+    * To run from xcode on a mac device with simulators: https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components. This provides details on how to install simulators. The best performance is on an ipad simulator.
+
+5. run ```eas login``` to login to your Expo account in your terminal
+
+6. Start the app
+
+   ```bash
+   npx expo start
+   ```
+
+7. In the output, you'll find options to open the app - ***Type s*** to run in Expo Go and then ***i*** if you want to run on iOS simulator.
+
+    * If you want to run on a seperate Android device, the qr code provided after step 7 can be scanned.
+
+    * To run on as a web development, - ***Type s*** to run in Expo Go and then ***w*** .
+
+8. Press ***"control + c"*** to stop the simulation.
+
 
 ## Collaborators
 
