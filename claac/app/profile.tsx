@@ -59,6 +59,7 @@ export default function Profile() {
           user={user}
           selectedChild = {selectedChild}
           setSelectedChild = {setSelectedChild}
+          setUser={setUser}
           />
           ):( <GuestProfile />
           )}

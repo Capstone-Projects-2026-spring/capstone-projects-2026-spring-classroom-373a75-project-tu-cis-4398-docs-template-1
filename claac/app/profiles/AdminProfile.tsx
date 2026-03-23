@@ -9,22 +9,21 @@ export default function AdminProfile({
   user,
   selectedChild,
   setSelectedChild,
+  setUser
 }: {
-  user: {
-      id: any; username: string; role: string; email: string 
-};
+  user: {id: any; username: string; role: string; email: string };
   selectedChild: any | null;
   setSelectedChild: (child: any | null) => void;
+  setUser: (user: any | null) => void;
 }) {
-    type Child = {
-        id: number;
-        username: string;
-        };
+    type Child = {id: number; username: string;};
     const [children, setChildren] = useState<Child[]>([])
     const router = useRouter();
+    
     const logout = async () => {
         await AsyncStorage.removeItem("token");
-        router.replace("/profiles/GuestProfile");};
+        setUser(null);
+      };
 
       useEffect(() => {
         const fetchChildren = async () => {
