@@ -9,22 +9,21 @@ export default function AdminProfile({
   user,
   selectedChild,
   setSelectedChild,
+  setUser
 }: {
-  user: {
-      id: any; username: string; role: string; email: string 
-};
+  user: {id: any; username: string; role: string; email: string };
   selectedChild: any | null;
   setSelectedChild: (child: any | null) => void;
+  setUser: (user: any | null) => void;
 }) {
-    type Child = {
-        id: number;
-        username: string;
-        };
+    type Child = {id: number; username: string;};
     const [children, setChildren] = useState<Child[]>([])
     const router = useRouter();
+    
     const logout = async () => {
         await AsyncStorage.removeItem("token");
-        router.replace("/profiles/GuestProfile");};
+        setUser(null);
+      };
 
       useEffect(() => {
         const fetchChildren = async () => {
@@ -44,7 +43,7 @@ export default function AdminProfile({
 
     return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={styles.title}>Admin Dashboard</Text>
+      <Text style={styles.title}>Administrator Dashboard</Text>
 {/*USER INFO*/}
       <View>
         <Text style={styles.name}>Name: {user.username}</Text>
@@ -95,7 +94,7 @@ export default function AdminProfile({
     </View>
 
     <TouchableOpacity style={styles.button} onPress={() => router.push("/registration/childReg")}>
-    <Text style={styles.buttonText}>Add Student Account</Text>
+    <Text style={styles.buttonText}>Add Child Account</Text>
     </TouchableOpacity>
 
     {/* ACCOUNT */}

@@ -70,7 +70,7 @@ export default function ChildRegisterScreen() {
       <RNPickerSelect
         onValueChange={(value) => setGuardian(value)}
         items={admins.map((admin) => ({ label: admin.username, value: admin.id }))}
-        placeholder={{ label: "Select Guardian", value: null }}
+        placeholder={{ label: "Select Administrator", value: null }}
         style={{
           inputIOS: {
           fontSize: 16,
