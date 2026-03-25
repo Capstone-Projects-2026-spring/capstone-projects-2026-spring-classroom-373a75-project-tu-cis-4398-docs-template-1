@@ -31,7 +31,6 @@ export default function PreferredWords( props: PreferredWordsProps) {
     const numColumns = 4;
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Preferred Words</Text>
             <FlatList
                 key={numColumns}
                 data={words}

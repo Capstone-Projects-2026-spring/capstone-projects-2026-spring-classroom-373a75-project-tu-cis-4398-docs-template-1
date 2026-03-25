@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, FlatList, ImageSourcePropType, StyleSheet, View } from 'react-native';
+import { Button, FlatList, ImageSourcePropType, StyleSheet, View, useWindowDimensions} from 'react-native';
 import { AACNode, initialVocabulary } from '../data/vocabulary';
 import GridButton from './GridButton';
 
@@ -10,6 +10,9 @@ type AACBoardProps = {
 export default function AACBoard({ onWordAdded }: AACBoardProps) {
   const [currentWords, setCurrentWords] = useState<AACNode[]>(initialVocabulary);
   const [history, setHistory] = useState<AACNode[][]>([]);
+  console.log(useWindowDimensions().height);
+
+  const numColumns = Math.ceil(18 / Math.floor(((useWindowDimensions().height - 350) / 140)) + 1);
 
   const handlePress = (node: AACNode) => {
     if (node.type === 'category' && node.subWords) {
@@ -35,7 +38,8 @@ export default function AACBoard({ onWordAdded }: AACBoardProps) {
       <FlatList
         data={currentWords}
         keyExtractor={(item) => item.id}
-        numColumns={4}
+        numColumns={numColumns}
+        key={numColumns}
         renderItem={({ item }) => (
           <GridButton 
             word={item.word} 
