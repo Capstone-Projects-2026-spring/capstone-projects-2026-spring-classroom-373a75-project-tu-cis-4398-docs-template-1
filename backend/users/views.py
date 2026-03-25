@@ -28,6 +28,21 @@ def preferred_words(request, user_id):
         return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words})
     else:
         return JsonResponse({'status': 'error', 'message': 'Invalid request method'}, status=400)
+    
+@api_view(['POST'])
+def set_preferred_words(request, user_id):
+    try:
+        user = User.objects.get(id=user_id)
+    except User.DoesNotExist:
+        return JsonResponse({'status': 'error', 'message': 'User not found'}, status=404)
+
+    preferred_words = request.data.get('preferredWords', [])
+    interests = request.data.get('interests', [])
+    user.preferred_words = preferred_words
+    user.interests = interests
+    user.save()
+
+    return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words, 'interests': interests})
 
 @api_view(['POST'])
 def register_admin(request):

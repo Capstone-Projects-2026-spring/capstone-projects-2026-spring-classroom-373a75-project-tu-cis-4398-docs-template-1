@@ -6,15 +6,17 @@ type Props = {
     onSave?: (data: { interests: string[]; preferredWords: string[] }) => void;
 };
 
-const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books"];
+const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books", "lego", "dog"];
 
 const INTEREST_WORD_MAP: Record<string, string[]> = {
     doll: ["doll", "toy"],
-    cat: ["cat", "kitten", "meow"],
-    cars: ["car", "truck", "engine"],
+    cat: ["cat", "kitten"],
+    cars: ["car", "truck", "racecar"],
     sports: ["ball", "game", "team"],
     music: ["song", "sing", "dance"],
     books: ["book", "story", "read"],
+    lego: ["lego", "blocks", "build"],
+    dog: ["dog", "puppy"],
 };
 
 function unique(arr: string[]): string[] {
@@ -48,10 +50,31 @@ export default function ChildInterests({
             return [...prev, interest];
         });
     };
+/*
+    const saveInterests = async () { interests, preferredWords } => {
+        try {
+            const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/", //Replace with actual link
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify({ preferred_words: preferredWords }),
+                }
+            );
+            onSave({ interests, preferredWords });
+        } catch (error) {
+            console.error("Error saving interests:", error);
+        }
+    };
+*/
+    const saveInterests = () => {
+        onSave({ interests, preferredWords });
+    };
 
     const handleSave = () => {
-        onSave({ interests, preferredWords });
-  };
+        saveInterests();
+    };
 
     return (
         <View style={{ padding: 16 }}>
@@ -95,13 +118,17 @@ export default function ChildInterests({
         )}
 {/* Save Button */}
         <Pressable
-            onPress={handleSave}
+            onPress={() => {handleSave();
+            console.log("Save button pressed with interests:", interests);
+            console.log("Preferred words:", preferredWords);
+            }}
             style={{
             backgroundColor: "#2196F3",
             padding: 12,
             borderRadius: 6,
             alignItems: "center",
             }}>
+
             <Text style={{ color: "white", fontWeight: "bold" }}>Save</Text>
         </Pressable>
     </View>
