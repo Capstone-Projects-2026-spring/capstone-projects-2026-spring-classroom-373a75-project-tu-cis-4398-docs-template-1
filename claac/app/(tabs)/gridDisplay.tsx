@@ -2,17 +2,29 @@ import AACBoard from "@/components/AACBoard";
 import PreferredWords from "@/components/PreferredWords";
 import SentenceBar, { SentenceWord } from "@/components/SentenceBar";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, ImageSourcePropType, StyleSheet, View } from "react-native";
+import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
+import Profile from "../profile";
+
+const Tab = createBottomTabNavigator();
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
   },
+  navtab: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 10,
+    tintColor: "#000000",
+    width: 50,
+    height: 50,
+  },
 });
 
-export default function Grid() {
+export function Grid() {
   const [words, setWords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sentence, setSentence] = useState<SentenceWord[]>([]);
@@ -66,5 +78,36 @@ export default function Grid() {
       <AACBoard onWordAdded={addWord} />
       <PreferredWords words={words} onWordAdded={addWord} />
     </View>
+  );
+}
+
+export default function Tabs() {
+  return (
+    <Tab.Navigator>
+      <Tab.Screen 
+        name="Grid Display" 
+        component={Grid} 
+        options={{
+          tabBarIcon: () => (
+            <Image
+              source={require("../../assets/images/gridIcon.png")}
+              style={styles.navtab}
+            />
+          ),
+        }}
+      />
+      <Tab.Screen 
+        name="Profile" 
+        component={Profile} 
+        options={{
+          tabBarIcon: () => (
+            <Image
+              source={require("../../assets/images/profileIcon.png")}
+              style={styles.navtab}
+            />
+          ),
+        }}
+      />
+    </Tab.Navigator>
   );
 }

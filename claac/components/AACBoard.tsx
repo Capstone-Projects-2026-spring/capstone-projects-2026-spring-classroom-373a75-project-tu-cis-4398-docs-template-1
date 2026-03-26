@@ -11,7 +11,7 @@ export default function AACBoard({ onWordAdded }: AACBoardProps) {
   const [currentWords, setCurrentWords] = useState<AACNode[]>(initialVocabulary);
   const [history, setHistory] = useState<AACNode[][]>([]);
 
-  const numColumns = Math.ceil(18 / Math.floor(((useWindowDimensions().height - 350) / 140)) + 1);
+  const numColumns = Math.ceil(currentWords.length / Math.floor(((useWindowDimensions().height - 350) / 140)) + 1);
 
   const handlePress = (node: AACNode) => {
     if (node.type === 'category' && node.subWords) {

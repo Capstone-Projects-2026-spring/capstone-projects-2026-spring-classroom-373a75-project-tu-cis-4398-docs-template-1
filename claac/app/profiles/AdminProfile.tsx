@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { styles } from "../../styles/ProfileStyle";
 import { useRouter } from "expo-router";
 import RNPickerSelect from "react-native-picker-select";
@@ -24,7 +24,7 @@ export default function AdminProfile({
     const router = useRouter();
     const logout = async () => {
         await AsyncStorage.removeItem("token");
-        router.replace("/profiles/GuestProfile");};
+        router.replace("/profile");};
 
       useEffect(() => {
         const fetchChildren = async () => {
@@ -54,59 +54,56 @@ export default function AdminProfile({
 
 {/* CHILD MANAGEMENT */}
     <Text style={styles.section}>Child Management</Text>
+    <View style = {styles.buttonContainer}>
+      {children.length == 0 ? (
+        <Text style={styles.section}>No children registered to account yet.</Text>
+      ) : (
+        children.map((child) => (
+          <Pressable style={styles.button}
+            key={child.id}
+            onPress={() => setSelectedChild(child)}
+          >
+            <Text style={styles.buttonText}>{child.username}</Text>
+          </Pressable>
+        ))
+      )}
+      <Pressable style={styles.button}
+            onPress={() => setSelectedChild(null)}
+          >
+            <Text style={styles.buttonText}>Clear Selection</Text>
+          </Pressable>
+    </View>
 {/*These buttons should navigate to diff screens that will be later implemented*/}
     <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
-    <RNPickerSelect
-        onValueChange={(value) => {
-            const found = children.find(child => child.id === value);
-            setSelectedChild(found);
-        }}
-        items={(Array.isArray(children) ? children : []).map((child) => ({ label: child.username, value: child.id }))}
-        placeholder={{ label: "Select Child", value: null }}
-        style={{
-            inputIOS: {
-            fontSize: 16,
-            paddingVertical: 12,
-            paddingHorizontal: 10,
-            borderWidth: 1,
-            borderColor: "gray",
-            borderRadius: 6,
-            color: "black",
-            marginBottom: 10,
-            },
-            inputAndroid: {
-            fontSize: 16,
-            paddingHorizontal: 10,
-            paddingVertical: 8,
-            borderWidth: 1,
-            borderColor: "gray",
-            borderRadius: 6,
-            color: "black",},
-        }}
-        useNativeAndroidPickerStyle={false}
-        fixAndroidTouchableBug={true}
-        Icon={() => (
-            <Text style={{ fontSize: 18 }}>▼</Text>
-        )}
-      />
       {selectedChild && (
         <Text style={{ marginBottom: 10 }}>Selected Child: {selectedChild.username}</Text>
       )}
     </View>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("/registration/childReg")}>
-    <Text style={styles.buttonText}>Add Student Account</Text>
-    </TouchableOpacity>
+    <View style={styles.buttonContainer}>
+      <Pressable style={styles.button} onPress={() => router.push("/registration/childReg")}>
+      <Text style={styles.buttonText}>Add Student Account</Text>
+      </Pressable>
+    </View>
 
     {/* ACCOUNT */}
     <Text style={styles.section}>Account</Text>
-
-    <TouchableOpacity style={styles.button}>
+    <View style={styles.buttonContainer}>
+      <Pressable style={styles.button}>
         <Text style={styles.buttonText}>Settings</Text>
-    </TouchableOpacity>
+      </Pressable>
 
-    <TouchableOpacity style={[styles.button, styles.logout]} onPress={logout}>
+      <Pressable style={styles.Logoutbutton} onPress={logout}>
         <Text style={styles.buttonText}>Logout</Text>
-    </TouchableOpacity>
+      </Pressable>
+    </View>
+
+    <View style={styles.buttonContainer}>
+      <Pressable style={styles.button} onPress={() => router.push("/(tabs)/gridDisplay")}>
+      <Text style={styles.buttonText}>To AAC Board</Text>
+      </Pressable>
+    </View>
+
+
     </ScrollView>
 );}

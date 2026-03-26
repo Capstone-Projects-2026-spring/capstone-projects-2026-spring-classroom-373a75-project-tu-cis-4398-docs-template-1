@@ -7,9 +7,7 @@ import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
 import Profile from "../profile";
 
-const bottomTab = createBottomTabNavigator();
-
-export function HomeScreen() {
+export default function HomeScreen() {
   return (
     <View style={styles.container}>
       <Text style = {styles.title}>Welcome to Co-Location Aware AAC (CLAAC)!</Text>
@@ -37,49 +35,16 @@ export function HomeScreen() {
         <Text style={styles.buttonText}>Register</Text>
       </Pressable>
       </View>
+      <View style={styles.buttonContainer}>
+        <Pressable style={styles.button}
+        onPress={() => {
+          console.log("Continue as Guest button pressed");
+          router.push("/gridDisplayGuest");
+        }}>
+        <Text style={styles.buttonText}>Continue as Guest</Text>
+      </Pressable>
+      </View>
     </View>
   );
 }
 
-export default function Tabs() {
-  return (
-    <bottomTab.Navigator>
-      <bottomTab.Screen 
-        name="Home" 
-        component={HomeScreen}
-        options={{
-          tabBarIcon: () => (
-            <Image
-              source={require("../../assets/images/homeIcon.png")}
-              style={styles.navtab}
-            />
-          ),
-        }}
-      />
-      <bottomTab.Screen 
-        name="Grid Display" 
-        component={GridDisplayScreen} 
-        options={{
-          tabBarIcon: () => (
-            <Image
-              source={require("../../assets/images/gridIcon.png")}
-              style={styles.navtab}
-            />
-          ),
-        }}
-      />
-      <bottomTab.Screen 
-        name="Profile" 
-        component={Profile} 
-        options={{
-          tabBarIcon: () => (
-            <Image
-              source={require("../../assets/images/profileIcon.png")}
-              style={styles.navtab}
-            />
-          ),
-        }}
-      />
-    </bottomTab.Navigator>
-  );
-}
