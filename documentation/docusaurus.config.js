@@ -64,7 +64,7 @@ const config = {
   markdown: {
     mermaid: true,
   },
-  themes: ['@docusaurus/theme-live-codeblock','@docusaurus/theme-mermaid'],
+  themes: ['@docusaurus/theme-live-codeblock','@docusaurus/theme-mermaid', 'docusaurus-theme-plantuml'],
   presets: [
     [
       'classic',
@@ -104,6 +104,11 @@ const config = {
             id: 'using-single-yaml',
             spec: 'static/openapi.yml.yaml',
             route: '/api/',
+          },
+          {
+            id: 'question-api',
+            spec: 'static/question-api.yaml',
+            route: '/api/question/',
           },
         ],
         // Theme Options for modifying how redoc renders them

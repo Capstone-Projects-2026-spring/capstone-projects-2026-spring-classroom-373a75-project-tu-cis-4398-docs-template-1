@@ -1,0 +1,172 @@
+import { PrismaClient, GameStatus, ProblemDifficulty } from "@prisma/client";
+import { auth } from "../src/lib/auth";
+import { PrismaPg } from "@prisma/adapter-pg";
+import * as csv from "csv";
+import * as fs from "node:fs";
+import * as path from "node:path";
+
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL!,
+});
+
+export const prisma = new PrismaClient({
+  adapter,
+});
+
+function parseDifficulty(val: string): ProblemDifficulty {
+  const normalized = val.trim().toUpperCase();
+  if (normalized === "EASY") return ProblemDifficulty.EASY;
+  if (normalized === "MEDIUM") return ProblemDifficulty.MEDIUM;
+  if (normalized === "HARD") return ProblemDifficulty.HARD;
+  throw new Error(`Unknown difficulty: "${val}"`);
+}
+
+async function main() {
+  console.log("Starting seed...");
+
+  // ── Users via better-auth ──
+  const userDefs = [
+    { name: "Alice", email: "alice@test.com" },
+    { name: "Bob", email: "bob@test.com" },
+    { name: "Charlie", email: "charlie@test.com" },
+    { name: "Diana", email: "diana@test.com" },
+  ];
+
+  for (const u of userDefs) {
+    await auth.api
+      .signUpEmail({ body: { ...u, password: "password123" } })
+      .catch(() => console.log(`${u.name} already exists, skipping...`));
+  }
+
+  const [alice, bob, charlie, diana] = await Promise.all(
+    userDefs.map((u) => prisma.user.findUniqueOrThrow({ where: { email: u.email } }))
+  );
+
+  console.log("Users created");
+
+  // ── Problems from CSV ──
+  const csvPath = path.join(__dirname, "../public/dataset.csv");
+  const parser = fs.createReadStream(csvPath).pipe(
+    csv.parse({
+      delimiter: ",",
+      trim: true,
+      columns: true,
+      skip_empty_lines: true,
+    })
+  );
+
+  const problemsData: {
+    title: string;
+    slug: string;
+    description: string;
+    topics: string[];
+    difficulty: ProblemDifficulty;
+    successRate: number;
+    totalSubmissions: number;
+    totalAccepted: number;
+    likes: number;
+    dislikes: number;
+    hints: string;
+  }[] = [];
+
+  const seenSlugs = new Set<string>();
+
+  for await (const row of parser) {
+    const slug = row["Question Slug"];
+    if (seenSlugs.has(slug)) {
+      console.warn(`Duplicate slug skipped: "${slug}" (title: "${row["Question Title"]}")`);
+      continue;
+    }
+    seenSlugs.add(slug);
+
+    problemsData.push({
+      title: row["Question Title"],
+      slug,
+      description: row["Question Text"],
+      topics: row["Topic Tagged text"]
+        ? row["Topic Tagged text"].split(",").map((t: string) => t.trim())
+        : [],
+      difficulty: parseDifficulty(row["Difficulty Level"]),
+      successRate: parseFloat(row["Success Rate"]),
+      totalSubmissions: parseInt(row["total submission"], 10),
+      totalAccepted: parseInt(row["total accepted"], 10),
+      likes: parseInt(row["Likes"], 10),
+      dislikes: parseInt(row["Dislikes"], 10),
+      hints: row["Hints"],
+    });
+  }
+
+  await prisma.problem.createMany({ data: problemsData });
+  console.log(`Problems created: ${problemsData.length}`);
+
+  // ── Game Room (completed, using first easy problem) ──
+  const easyProblem = await prisma.problem.findFirstOrThrow({
+    where: { difficulty: ProblemDifficulty.EASY },
+  });
+
+  const gameRoom = await prisma.gameRoom.create({
+    data: {
+      status: GameStatus.FINISHED,
+      problemId: easyProblem.id,
+      endedAt: new Date(),
+    },
+  });
+
+  console.log("Game room created");
+
+  // ── Teams (Alice + Charlie vs Bob + Diana) ──
+  const team1 = await prisma.team.create({
+    data: {
+      gameRoomId: gameRoom.id,
+      players: {
+        create: [{ userId: alice.id }, { userId: charlie.id }],
+      },
+    },
+  });
+
+  await prisma.team.create({
+    data: {
+      gameRoomId: gameRoom.id,
+      players: {
+        create: [{ userId: bob.id }, { userId: diana.id }],
+      },
+    },
+  });
+
+  console.log("Teams created");
+
+  // ── Game Result (Team 1 won) ──
+  await prisma.gameResult.create({
+    data: {
+      gameRoomId: gameRoom.id,
+      winningTeamId: team1.id,
+      bestCode: `function solution(nums, target) {
+  const map = {};
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i];
+    if (map[complement] !== undefined) return [map[complement], i];
+    map[nums[i]] = i;
+  }
+}`,
+      timeToPassMs: 287,
+    },
+  });
+
+  console.log("Game result created");
+  console.log("Seeding complete!");
+  console.log("");
+  console.log("   alice@test.com   / password123");
+  console.log("   bob@test.com     / password123");
+  console.log("   charlie@test.com / password123");
+  console.log("   diana@test.com   / password123");
+}
+
+main()
+  .catch((e) => {
+    console.error("Seed failed:", e);
+    process.exit(1);
+  })
+  .finally(async () => {
+    console.log("Disconnecting...");
+    await prisma.$disconnect();
+  });
