@@ -1,12 +1,64 @@
-#from django.shortcuts import render
-import token
 import uuid
+from datetime import datetime, timezone
+
+from django.conf import settings
 from django.http import JsonResponse
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+
+from .auth import get_user_from_token
 from .models import User
 from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
-from rest_framework.permissions import AllowAny, IsAuthenticated
+
+APP_ACTIVITY_LOG_PATH = settings.BASE_DIR / "logs" / "app_activity.log"
+
+
+def build_log_timestamp():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+
+def normalize_log_value(value):
+    if value is None:
+        return ""
+
+    normalized_value = " ".join(str(value).strip().split())
+    return normalized_value.replace("|", "/")
+
+
+def get_client_ip(request):
+    forwarded_for = request.META.get("HTTP_X_FORWARDED_FOR")
+
+    if forwarded_for:
+        return normalize_log_value(forwarded_for.split(",")[0])
+
+    return normalize_log_value(request.META.get("REMOTE_ADDR", ""))
+
+
+def build_app_event_log_line(event_label, event_type, actor_type, guest_id="", user=None, ip_address=""):
+    parts = [
+        f"[{build_log_timestamp()}]",
+        normalize_log_value(actor_type) or "guest",
+        normalize_log_value(event_type) or "unknown",
+        normalize_log_value(event_label) or "unspecified_event",
+    ]
+
+    if actor_type == "user" and user is not None:
+        parts.append(f"user={normalize_log_value(f'{user.username}#{user.id}')}")
+    elif guest_id:
+        parts.append(f"guest={normalize_log_value(guest_id)}")
+
+    if ip_address:
+        parts.append(f"ip={normalize_log_value(ip_address)}")
+
+    return " | ".join(parts)
+
+
+def append_app_event_log(log_line):
+    APP_ACTIVITY_LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+    with APP_ACTIVITY_LOG_PATH.open("a", encoding="utf-8") as log_file:
+        log_file.write(f"{log_line}\n")
 
 # Create your views here.
 @api_view(['POST', 'GET'])
@@ -17,15 +69,18 @@ def preferred_words(request, user_id):
         return JsonResponse({'status': 'error', 'message': 'User not found'}, status=404)
     if request.method == 'POST':
         preferred_words = request.data.get('preferredWords',[])
-        print(f"Returning preferred words for user {user_id}: {preferred_words}")
         interests = request.data.get('interests', [])
         user.preferred_words = preferred_words
         user.interests = interests
         user.save()
         return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words, 'interests': interests})
     elif request.method == 'GET':
-        print(f"Returning preferred words for user {user_id}: {preferred_words}")
-        return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words})
+        return JsonResponse({
+            'status': 'success',
+            'user_id': user_id,
+            'preferred_words': user.preferred_words,
+            'interests': user.interests,
+        })
     else:
         return JsonResponse({'status': 'error', 'message': 'Invalid request method'}, status=400)
     
@@ -152,3 +207,33 @@ def unlock_admin(request):
     if user.check_password(password):
         return Response({"success": True})
     return Response({"success": False})
+
+
+@api_view(['POST'])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def log_app_event(request):
+    event_label = normalize_log_value(request.data.get("eventLabel"))
+    event_type = normalize_log_value(request.data.get("eventType"))
+    guest_id = normalize_log_value(request.data.get("guestId"))
+
+    if not event_label or not event_type or not guest_id:
+        return Response(
+            {"error": "eventLabel, eventType, and guestId are required"},
+            status=400,
+        )
+
+    user = get_user_from_token(request)
+    actor_type = "user" if user else "guest"
+
+    log_line = build_app_event_log_line(
+        event_label=event_label,
+        event_type=event_type,
+        actor_type=actor_type,
+        guest_id=guest_id,
+        user=user,
+        ip_address=get_client_ip(request),
+    )
+    append_app_event_log(log_line)
+
+    return Response({"status": "logged", "actorType": actor_type}, status=201)
