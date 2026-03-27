@@ -13,7 +13,7 @@ export default function ChildProfile({ user, selectedChild }: { user: { username
         return (
             <View>
             <Text>No child selected</Text>
-            <Text>Please select or register a child from the Admin tab.</Text>
+            <Text>Please select or register a child from the Administrator tab.</Text>
             </View>
     );}
 
@@ -24,12 +24,16 @@ export default function ChildProfile({ user, selectedChild }: { user: { username
 {/* CHILD MANAGEMENT */}
     <Text style={styles.section}>Child Management</Text>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/editChildGoals")}>
+    <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/ChildGoals")}>
     <Text style={styles.buttonText}>Edit Child Goals</Text>
     </TouchableOpacity>
 
     <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/editChildProfile")}>
     <Text style={styles.buttonText}>Edit Child Profile</Text>
+    </TouchableOpacity>
+
+    <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/ChildInterests")}>
+    <Text style={styles.buttonText}>Edit Child Interests</Text>
     </TouchableOpacity>
 
 {/* MONITORING */}

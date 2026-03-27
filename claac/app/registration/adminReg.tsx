@@ -45,7 +45,7 @@ export default function AdminRegisterScreen() {
   return (
     <View style={styles.container}>
 
-      <Text style={styles.title}>Create Guardian Account</Text>
+      <Text style={styles.title}>Create Administrator Account</Text>
 
       <TextInput
         style={styles.input}
