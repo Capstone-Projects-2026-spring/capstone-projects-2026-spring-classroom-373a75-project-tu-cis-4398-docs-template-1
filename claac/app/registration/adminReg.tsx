@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+import { View, Text, TextInput, Pressable } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
+import { buildApiUrl } from "@/utils/api";
 import { styles } from "../../styles/registerPageStyle";
+import { logAppEvent } from "@/utils/logging";
 
 export default function AdminRegisterScreen() {
 
@@ -11,10 +13,10 @@ export default function AdminRegisterScreen() {
   const [password, setPassword] = useState("");
   const router = useRouter();
   const createAdmin = async () => {
-
     try {
+      await logAppEvent("admin_register_submit", "registration_attempt");
 
-      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/admin/", { //run server from backend folder using 'python manage.py runserver'
+      const response = await fetch(buildApiUrl("/register/admin/"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -28,18 +30,17 @@ export default function AdminRegisterScreen() {
       });
 
       const data = await response.json();
-      console.log("SERVER RESPONSE:", data);
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
+        await logAppEvent("admin_register_success", "registration_result");
         router.replace("/profile");
-        console.log("Admin created:", data);
       } else {
-        console.log("Registration error:", data);
+        await logAppEvent("admin_register_failed", "registration_result");
       }
     } catch (error) {
+      void logAppEvent("admin_register_request_failed", "registration_result");
       console.error("Error creating admin:", error);
-    } 
-
+    }
   };
 
   return (
@@ -75,6 +76,7 @@ export default function AdminRegisterScreen() {
 
         <Pressable style={styles.button}
                   onPress={() => {
+                    void logAppEvent("admin_register_go_back", "navigation");
                     router.back();
                   }}>
                 <Text style={styles.buttonText}>Back</Text>

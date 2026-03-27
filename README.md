@@ -45,6 +45,26 @@ This product will be developed using simulators using excode, Android Tablets, e
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 Here is the [Expo documentation](https://docs.expo.dev/):
 
+### Local backend without Docker
+1. Start the Django API locally.
+
+   ```bash
+   cd backend
+   ./run_local.sh
+   ```
+
+   This uses SQLite automatically for local development and serves the API at `http://127.0.0.1:8000/api`.
+
+2. Point the Expo app at the local API.
+
+   Copy `claac/.env.example` to `claac/.env.local` if needed, then make sure it contains:
+
+   ```bash
+   EXPO_PUBLIC_API_BASE_URL=http://127.0.0.1:8000/api
+   ```
+
+   If you are testing on a physical phone or tablet, replace `127.0.0.1` with your Mac's LAN IP.
+
 ### Get started
 1. Navigate to the front end.
    ```bash
