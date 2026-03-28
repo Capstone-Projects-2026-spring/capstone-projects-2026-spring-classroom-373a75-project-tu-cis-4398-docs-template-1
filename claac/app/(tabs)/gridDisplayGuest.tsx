@@ -5,7 +5,7 @@ import React, { useEffect, useState } from "react";
 import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
-import Profile from "../profile";
+import Profile from "../profiles/GuestProfile";
 
 const Tab = createBottomTabNavigator();
 

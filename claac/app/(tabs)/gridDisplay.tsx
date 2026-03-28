@@ -5,9 +5,7 @@ import React, { useEffect, useState } from "react";
 import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
-import Profile from "../profile";
-
-const Tab = createBottomTabNavigator();
+import { GridGuest } from "./gridDisplayGuest";
 
 const styles = StyleSheet.create({
   container: {
@@ -24,7 +22,7 @@ const styles = StyleSheet.create({
   },
 });
 
-export function Grid() {
+export default function Grid({selectedChild}: {selectedChild: any}) {
   const [words, setWords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sentence, setSentence] = useState<SentenceWord[]>([]);
@@ -41,15 +39,23 @@ export function Grid() {
 
   // just for proof of concept right now
   // obviously we will change this once auth and profile management is implemented
-  const userId = 1;
+  let userId = 0;
+
+  if (selectedChild) {
+    userId = 1; // Replace with actual user ID from selectedChild when available
+  }
 
   useEffect(() => {
-    fetchPreferredWords();
-  }, []);
+    if (selectedChild) {
+      fetchPreferredWords();
+    } else {
+      setLoading(false);
+    }
+  }, [selectedChild]);
 
   const fetchPreferredWords = async () => {
     try {
-      console.log("Fetching preferred words for user:", userId);
+      console.log("Fetching preferred words for user:", selectedChild, "User ID:", userId);
       const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/${userId}/preferred-words/`);
       const data = await response.json();
       if (!response.ok) {
@@ -72,42 +78,16 @@ export function Grid() {
     );
   }
 
+  if (userId === 0) {
+    console.log("No user authenticated, showing guest grid");
+    return <GridGuest />;
+  }
+
   return (
     <View style={styles.container}>
       <SentenceBar words={sentence} onRemoveWord={removeWord} onClear={clearSentence} onSpeak={speakSentence} />
       <AACBoard onWordAdded={addWord} />
       <PreferredWords words={words} onWordAdded={addWord} />
     </View>
-  );
-}
-
-export default function Tabs() {
-  return (
-    <Tab.Navigator>
-      <Tab.Screen 
-        name="Grid Display" 
-        component={Grid} 
-        options={{
-          tabBarIcon: () => (
-            <Image
-              source={require("../../assets/images/gridIcon.png")}
-              style={styles.navtab}
-            />
-          ),
-        }}
-      />
-      <Tab.Screen 
-        name="Profile" 
-        component={Profile} 
-        options={{
-          tabBarIcon: () => (
-            <Image
-              source={require("../../assets/images/profileIcon.png")}
-              style={styles.navtab}
-            />
-          ),
-        }}
-      />
-    </Tab.Navigator>
   );
 }

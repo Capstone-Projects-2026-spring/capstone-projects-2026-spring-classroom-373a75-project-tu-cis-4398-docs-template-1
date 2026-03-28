@@ -106,6 +106,13 @@ export default function ChildRegisterScreen() {
         <Text style={styles.buttonText}>Create Account</Text>
       </Pressable>
 
+      <Pressable
+        style={styles.button}
+        onPress={() => router.back()}
+      >
+        <Text style={styles.buttonText}>Back to Profile Page</Text>
+      </Pressable>
+
     </View>
   );
 }

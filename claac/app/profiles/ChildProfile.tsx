@@ -21,7 +21,6 @@ export default function ChildProfile({ user, selectedChild }: { user: { username
     <View>
     <Text>{selectedChild.username}'s Profile</Text>
 
-{/* CHILD MANAGEMENT */}
     <Text style={styles.section}>Child Management</Text>
 
     <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/ChildGoals")}>
@@ -35,8 +34,7 @@ export default function ChildProfile({ user, selectedChild }: { user: { username
     <TouchableOpacity style={styles.button} onPress={() => router.push("/childManage/ChildInterests")}>
     <Text style={styles.buttonText}>Edit Child Interests</Text>
     </TouchableOpacity>
-
-{/* MONITORING */}
+    
     <Text style={styles.section}>Monitoring</Text>
 
     <TouchableOpacity style={styles.button}>

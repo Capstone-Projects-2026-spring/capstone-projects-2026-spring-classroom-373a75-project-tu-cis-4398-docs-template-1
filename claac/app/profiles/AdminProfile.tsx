@@ -22,7 +22,9 @@ export default function AdminProfile({
     
     const logout = async () => {
         await AsyncStorage.removeItem("token");
+        setSelectedChild(null);
         setUser(null);
+        router.dismissAll();
       };
 
       useEffect(() => {
@@ -44,14 +46,13 @@ export default function AdminProfile({
     return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text style={styles.title}>Administrator Dashboard</Text>
-{/*USER INFO*/}
+
       <View>
         <Text style={styles.name}>Name: {user.username}</Text>
         <Text style={styles.role}>Role: {user.role}</Text>
         <Text style={styles.email}>Email: {user.email}</Text>
       </View>
 
-{/* CHILD MANAGEMENT */}
     <Text style={styles.section}>Child Management</Text>
     <View style = {styles.buttonContainer}>
       {children.length == 0 ? (
@@ -72,34 +73,29 @@ export default function AdminProfile({
             <Text style={styles.buttonText}>Clear Selection</Text>
           </Pressable>
     </View>
-{/*These buttons should navigate to diff screens that will be later implemented*/}
-    <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
-      {selectedChild && (
-        <Text style={{ marginBottom: 10 }}>Selected Child: {selectedChild.username}</Text>
-      )}
-    </View>
 
     <View style={styles.buttonContainer}>
       <Pressable style={styles.button} onPress={() => router.push("/registration/childReg")}>
-      <Text style={styles.buttonText}>Add Student Account</Text>
+        <Text style={styles.buttonText}>Add Student Account</Text>
       </Pressable>
     </View>
+      {selectedChild && (
+        <View style={{width: "100%", marginTop: 20}}>
+          <Text style={styles.section}>Selected Child: {selectedChild.username}</Text>
+          <Pressable style={styles.button} onPress={() => router.push("/childManage/ChildInterests")}>
+            <Text style={styles.buttonText}>Edit Child Interests</Text>
+          </Pressable>
+        </View>
+      )}
 
-    {/* ACCOUNT */}
     <Text style={styles.section}>Account</Text>
     <View style={styles.buttonContainer}>
-      <Pressable style={styles.button}>
+      {/* <Pressable style={styles.button}>
         <Text style={styles.buttonText}>Settings</Text>
-      </Pressable>
+      </Pressable> */}
 
       <Pressable style={styles.Logoutbutton} onPress={logout}>
         <Text style={styles.buttonText}>Logout</Text>
-      </Pressable>
-    </View>
-
-    <View style={styles.buttonContainer}>
-      <Pressable style={styles.button} onPress={() => router.push("/(tabs)/gridDisplay")}>
-      <Text style={styles.buttonText}>To AAC Board</Text>
       </Pressable>
     </View>
 

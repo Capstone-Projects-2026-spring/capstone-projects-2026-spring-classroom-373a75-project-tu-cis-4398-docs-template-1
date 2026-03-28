@@ -5,7 +5,7 @@ import GridDisplayScreen from "./gridDisplay";
 import { styles } from "../../styles/homePageStyle";
 import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
-import Profile from "../profile";
+import Profile from "./profile";
 
 export default function HomeScreen() {
   return (
