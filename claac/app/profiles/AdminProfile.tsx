@@ -4,6 +4,8 @@ import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-nativ
 import { styles } from "../../styles/ProfileStyle";
 import { useRouter } from "expo-router";
 import RNPickerSelect from "react-native-picker-select";
+import { buildApiUrl } from "@/utils/api";
+import { logAppEvent } from "@/utils/logging";
 
 export default function AdminProfile({
   user,
@@ -21,6 +23,7 @@ export default function AdminProfile({
     const router = useRouter();
     
     const logout = async () => {
+        await logAppEvent("logout", "session");
         await AsyncStorage.removeItem("token");
         setSelectedChild(null);
         setUser(null);
@@ -30,18 +33,18 @@ export default function AdminProfile({
       useEffect(() => {
         const fetchChildren = async () => {
           try {
-            const token = await AsyncStorage.getItem("token");
-            const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/children/?admin_id=${user.id}`,);
+            const response = await fetch(buildApiUrl(`/children/?admin_id=${user.id}`));
             const data = await response.json();
-            console.log("CHILDREN DATA:", data);
             setChildren(data);
+            void logAppEvent("admin_children_loaded", "data_load");
           } catch (error) {
+            void logAppEvent("admin_children_load_failed", "data_load");
             console.error("Error fetching children:", error);
           }
         };
     
         fetchChildren();
-      }, []);
+      }, [user.id]);
 
     return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>

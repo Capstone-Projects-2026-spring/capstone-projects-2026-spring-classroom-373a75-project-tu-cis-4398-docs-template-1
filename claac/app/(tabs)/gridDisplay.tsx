@@ -1,11 +1,13 @@
 import AACBoard from "@/components/AACBoard";
 import PreferredWords from "@/components/PreferredWords";
 import SentenceBar, { SentenceWord } from "@/components/SentenceBar";
+import { buildApiUrl } from "@/utils/api";
 import React, { useEffect, useState } from "react";
 import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
 import { GridGuest } from "./gridDisplayGuest";
+import { logAppEvent } from "@/utils/logging";
 
 const styles = StyleSheet.create({
   container: {
@@ -33,7 +35,11 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
   const clearSentence = () => setSentence([]);
   const speakSentence = () => {
     const text = sentence.map(s => s.word).join(' ');
-    console.log(`Speaking: ${text}`);
+    if (!text) {
+      return;
+    }
+
+    void logAppEvent("grid_speak_sentence", "speech");
     Speech.speak(text, { rate: 0.8 });
   };
 
@@ -55,15 +61,15 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
 
   const fetchPreferredWords = async () => {
     try {
-      console.log("Fetching preferred words for user:", selectedChild, "User ID:", userId);
-      const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/${userId}/preferred-words/`);
+      const response = await fetch(buildApiUrl(`/users/${userId}/preferred-words/`));
       const data = await response.json();
       if (!response.ok) {
-        throw new Error(data.detail);
+        throw new Error(data.detail ?? "Unable to load preferred words");
       }
       setWords(data.preferred_words);
-      console.log("Preferred words fetched:", data.preferred_words);
+      void logAppEvent("grid_preferred_words_loaded", "data_load");
     } catch (error) {
+      void logAppEvent("grid_preferred_words_load_failed", "data_load");
       console.error("Error fetching preferred words:", error);
     } finally {
       setLoading(false);

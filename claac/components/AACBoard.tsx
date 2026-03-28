@@ -18,7 +18,6 @@ export default function AACBoard({ onWordAdded }: AACBoardProps) {
       setHistory([...history, currentWords]);
       setCurrentWords(node.subWords);
     } else {
-      console.log(`Speaking: ${node.word}`);
       onWordAdded?.(node.word, node.image);
     }
   };
