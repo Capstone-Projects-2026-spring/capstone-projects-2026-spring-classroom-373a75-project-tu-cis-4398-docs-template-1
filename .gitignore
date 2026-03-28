@@ -1,9 +1,19 @@
 # Generated files
 .docusaurus
-
+.env
+node_modules
 # Misc
 .DS_Store
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
+node_modules
+package.json
+service-account-key.json
+*.pem
+*.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
