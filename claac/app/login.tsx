@@ -1,10 +1,10 @@
 import React, { useState } from "react";
-import { Text, View, Pressable, TextInput } from "react-native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { Text, View, Image, StyleSheet, Pressable, TextInput, TouchableOpacity } from "react-native";
 import { styles } from "../styles/loginPageStyle";
-import { useRouter } from "expo-router";
+import { Button } from "@react-navigation/elements";
+import { router, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { buildApiUrl } from "@/utils/api";
-import { logAppEvent } from "@/utils/logging";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -13,10 +13,10 @@ export default function LoginScreen() {
   const router = useRouter();
 
   const login = async () => {
-    try {
-      await logAppEvent("login_submit", "auth_attempt");
 
-      const response = await fetch(buildApiUrl("/login/admin/"), {
+    try {
+
+      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/login/admin/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -26,22 +26,21 @@ export default function LoginScreen() {
           password: password
         })
       });
-
+      
       const data = await response.json();
+      console.log("LOGIN RESPONSE:", data);
 
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
-        await logAppEvent("login_success", "auth_result");
         router.replace("/profile");
       } else {
-        await logAppEvent("login_invalid_credentials", "auth_result");
         alert("Invalid login");
       }
 
     } catch (error) {
-      void logAppEvent("login_request_failed", "auth_result");
       console.error("Login error:", error);
     }
+
   };
   return (
     <View style={styles.container}>
@@ -63,13 +62,10 @@ export default function LoginScreen() {
 
       <Pressable
         style={styles.registerButton}
-        onPress={() => {
-          void logAppEvent("login_open_register", "navigation");
-          router.replace("/registration/register");
-        }}
+        onPress={() => router.replace("/registration/register")}
       >
         <Text style={styles.registerButtonText}>
-          Do not have an account? Register
+          Don't have an account? Register
         </Text>
       </Pressable>
 
@@ -81,13 +77,7 @@ export default function LoginScreen() {
           <Text style={styles.loginButtonText}>Login</Text>
         </Pressable>
 
-        <Pressable
-          style={styles.loginButton}
-          onPress={() => {
-            void logAppEvent("login_go_back", "navigation");
-            router.back();
-          }}
-        >
+        <Pressable style={styles.loginButton} onPress={() => router.back()}>
           <Text style={styles.loginButtonText}>Back</Text>
         </Pressable>
       </View>

@@ -1,9 +1,0 @@
-.git
-.gitignore
-.pytest_cache
-.venv
-__pycache__
-*.pyc
-db.sqlite3
-logs
-test
