@@ -48,6 +48,7 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
 
   useEffect(() => {
     if (selectedChild) {
+      console.log("Selected Child:", selectedChild);
       fetchPreferredWords();
     } else {
       setLoading(false);
