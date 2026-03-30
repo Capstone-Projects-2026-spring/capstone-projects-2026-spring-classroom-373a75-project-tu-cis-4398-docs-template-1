@@ -1,43 +1,45 @@
 <div align="center">
 
-# Project Name
+# Smart Lang
 [![Report Issue on Jira](https://img.shields.io/badge/Report%20Issues-Jira-0052CC?style=flat&logo=jira-software)](https://temple-cis-projects-in-cs.atlassian.net/jira/software/c/projects/DT/issues)
 [![Deploy Docs](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml)
-[![Documentation Website Link](https://img.shields.io/badge/-Documentation%20Website-brightgreen)](https://applebaumian.github.io/tu-cis-4398-docs-template/)
+[![Documentation Website Link](https://img.shields.io/badge/-Documentation%20Website-brightgreen)](https://capstone-projects-2026-spring.github.io/project-smart-lang/)
+[![Completed Jira Tickets](https://img.shields.io/badge/Completed_Tickets-Jira-blue)](https://temple-cis-projects-in-cs.atlassian.net/jira/software/c/projects/LE/list?filter=StatusCategory%20%3D%20%27Complete%27)
 
+## Online Hosting
+
+You can access this app online without having to run or install anything at https://smartlangaac.netlify.app/
 
 </div>
 
+## Project Overview
 
-## Keywords
+### Introduction
 
-Section #, as well as any words that quickly give your peers insights into the application like programming language, development platform, type of application, etc.
+Smart Lang AAC is an augmentative and alternative communication (AAC) web application designed to help users build and speak phrases using configurable symbol grids.
 
-## Project Abstract
+- The project is implemented as an offline-first progressive web application (PWA):
+- The UI is built with Vue and custom grid components.
+- Local data persistence is handled with PouchDB.
+- Optional cloud sync is supported through CouchDB and superlogin-client.
+- Speech output is provided through browser SpeechSynthesis and ResponsiveVoice.
 
-This document proposes a novel application of a text message (SMS or Email) read-out and hands-free call interacted between an Android Smartphone and an infotainment platform (headunit) in a car environment. When a phone receives an SMS or Email, the text message is transferred from the phone to the headunit through a Bluetooth connection. On the headunit, user can control which and when the received SMS or E-mail to be read out through the in-vehicle audio system. The user may press one button on the headunit to activate the hands-free feature to call back the SMS sender.
+## Running the Application Locally:
+1. Download and extract the zip file
+2. Install yarn `npm install --global yarn` if necessary
+3. In a terminal within the project folder, type `yarn install` followed by `yarn run start`
+It might take a bit to start up. Just give it a few minutes.
 
-## High Level Requirement
-
-Describe the requirements – i.e., what the product does and how it does it from a user point of view – at a high level.
-
-## Conceptual Design
-
-Describe the initial design concept: Hardware/software architecture, programming language, operating system, etc.
-
-## Background
-
-The background will contain a more detailed description of the product and a comparison to existing similar projects/products. A literature search should be conducted and the results listed. Proper citation of sources is required. If there are similar open-source products, you should state whether existing source will be used and to what extent. If there are similar closed-source/proprietary products, you should state how the proposed product will be similar and different.
-
-## Required Resources
-
-Discuss what you need to develop this project. This includes background information you will need to acquire, hardware resources, and software resources. If these are not part of the standard Computer Science Department lab resources, these must be identified early and discussed with the instructor.
+## Testing
+To run tests:
+1. Install dependencies if you haven't with `yarn install`
+2. In a terminal within the project folder, type `yarn test`
 
 ## Collaborators
 
 <div align="center">
 
 [//]: # (Replace with your collaborators)
-[Ian Tyler Applebaum](https://github.com/ApplebaumIan) • [Kyle Dragon Lee](https://github.com/leekd99)
+[Jeeae Chae](https://github.com/jeeae3/) • [Jason Jaya](https://github.com/jason-jaya/) • [Cameron Kerestus](https://github.com/Teamk09/) • [Egi Rama](https://github.com/egirama/) • [Abdulrazig Mohammed](https://github.com/Abdu9991/) • [Oswayne Smith](https://github.com/oswaynesmith)
 
 </div>
