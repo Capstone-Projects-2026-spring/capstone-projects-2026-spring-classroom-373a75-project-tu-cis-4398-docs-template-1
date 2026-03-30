@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Pressable, TextInput } from "react-native";
 import { useRouter } from "expo-router";
-import { buildApiUrl } from "@/utils/api";
 import { styles } from "../../styles/registerPageStyle";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNPickerSelect from "react-native-picker-select";
-import { logAppEvent } from "@/utils/logging";
 
 export default function ChildRegisterScreen() {
   const [username, setName] = useState("");
@@ -15,12 +14,10 @@ export default function ChildRegisterScreen() {
   useEffect(() => {
     const fetchAdmins = async () => {
       try {
-        const response = await fetch(buildApiUrl("/admins/"));
+        const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/admins/");
         const data = await response.json();
         setAdmins(data);
-        void logAppEvent("child_register_admins_loaded", "data_load");
       } catch (error) {
-        void logAppEvent("child_register_admins_load_failed", "data_load");
         console.error("Error fetching admins:", error);
       }
     };
@@ -29,10 +26,9 @@ export default function ChildRegisterScreen() {
   }, []);
 
   const createChild = async () => {
-    try {
-      await logAppEvent("child_register_submit", "registration_attempt");
 
-      const response = await fetch(buildApiUrl("/register/child/"), {
+    try {
+      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -45,16 +41,18 @@ export default function ChildRegisterScreen() {
       });
 
       const data = await response.json();
+      console.log("SERVER RESPONSE:", data);
       if (data.user) {
-        await logAppEvent("child_register_success", "registration_result");
+        console.log("Child created successfully, token received:", data.token);
         router.replace("/profile");
+        console.log("Child created:", data);
       } else {
-        await logAppEvent("child_register_failed", "registration_result");
+        console.log("Registration error:", data);
       }
     } catch (error) {
-      void logAppEvent("child_register_request_failed", "registration_result");
       console.error("Error creating child:", error);
-    }
+    } 
+
   };
 
   return (

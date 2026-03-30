@@ -1,7 +1,8 @@
 import { useRouter } from "expo-router";
-import { Pressable, Text, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useEffect, useState } from "react";
+import { Pressable, Text, TouchableOpacity, View } from "react-native";
 import { styles } from "../../styles/loginPageStyle";
-import { logAppEvent } from "@/utils/logging";
 
 export default function GuestProfile() {
 

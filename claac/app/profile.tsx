@@ -1,14 +1,16 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
-import { Text } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { styles } from "../styles/ProfileStyle";
+import { useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { createMaterialTopTabNavigator } from "@react-navigation/material-top-tabs";
-import { buildApiUrl } from "@/utils/api";
-import { logAppEvent } from "@/utils/logging";
+
+const Tab = createMaterialTopTabNavigator();
+
 import AdminProfile from "./profiles/AdminProfile";
 import ChildProfile from "./profiles/ChildProfile";
 import GuestProfile from "./profiles/GuestProfile";
-
-const Tab = createMaterialTopTabNavigator();
 
 export default function Profile() {
 
@@ -24,29 +26,21 @@ export default function Profile() {
 
     if (!token) {
       setUser(null);
-      void logAppEvent("profile_loaded_guest", "session");
       return;
     }
 
     try {
-      const response = await fetch(buildApiUrl("/profile/"), {
+      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/profile/", {
         headers: {
           Authorization: `Token ${token}`
         }
       });
 
-      if (!response.ok) {
-        setUser(null);
-        void logAppEvent("profile_loaded_guest", "session");
-        return;
-      }
-
       const data = await response.json();
+      console.log("PROFILE DATA:", data);
       setUser(data);
-      void logAppEvent("profile_loaded_user", "session");
     } catch {
       setUser(null);
-      void logAppEvent("profile_load_failed", "session");
     }
   };
   if (user === undefined) return <Text>Loading...</Text>;

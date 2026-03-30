@@ -1,11 +1,11 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import { Text, View, Image, Pressable } from "react-native";
+import { Text, View, Image, StyleSheet, Pressable } from "react-native";
 import GridDisplayScreen from "./gridDisplay";
 import { styles } from "../../styles/homePageStyle";
-import { router } from "expo-router";
-import Profile from "./profile";
-import { logAppEvent } from "@/utils/logging";
+import { Button } from "@react-navigation/elements";
+import { router, useRouter } from "expo-router";
+import Profile from "../profile";
 
 export default function HomeScreen() {
   return (
@@ -22,14 +22,14 @@ export default function HomeScreen() {
       <View style={styles.buttonContainer}>
         <Pressable style={styles.button}
           onPress={() => {
-            void logAppEvent("home_open_login", "navigation");
+            console.log("Login button pressed");
             router.push("/login");
           }}>
         <Text style={styles.buttonText}>Login</Text>
       </Pressable>
       <Pressable style={styles.button}
         onPress={() => {
-          void logAppEvent("home_open_register", "navigation");
+          console.log("Register button pressed");
           router.push("/registration/register");
         }}>
         <Text style={styles.buttonText}>Register</Text>

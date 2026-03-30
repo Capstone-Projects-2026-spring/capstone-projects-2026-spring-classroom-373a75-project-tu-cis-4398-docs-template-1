@@ -1,25 +1,23 @@
 import React from 'react';
 import { render, waitFor } from '@testing-library/react-native';
-import { buildApiUrl } from '@/utils/api';
 import Grid from '../gridDisplay';
 
 jest.mock('@/components/AACBoard', () => 'AACBoard');
 jest.mock('@/components/PreferredWords', () => 'PreferredWords');
 jest.mock('@/components/SentenceBar', () => 'SentenceBar');
-jest.mock('@/utils/logging', () => ({
-  logAppEvent: jest.fn(() => Promise.resolve()),
-}));
 
 describe('Grid Component', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
   it('renders loading indicator initially', () => {
-    global.fetch = jest.fn(() => new Promise(() => {})) as jest.Mock;
     const { getByTestId } = render(<Grid />);
     expect(getByTestId('loading-indicator')).toBeTruthy();
   });
+
+  // purposeful failure
+  it('renders both grid display and loading indicator', () => {
+    const { getByTestId } = render(<Grid />);
+    expect(getByTestId('loading-indicator')).toBeTruthy();
+    expect(getByTestId('grid-display')).toBeTruthy();
+  })
 
   it('fetches and displays preferred words', async () => {
     global.fetch = jest.fn(() => Promise.resolve({
@@ -28,7 +26,7 @@ describe('Grid Component', () => {
     })) as jest.Mock;
     render(<Grid />);
     await waitFor(() => {
-      expect(global.fetch).toHaveBeenCalledWith(buildApiUrl('/users/1/preferred-words/'));
+      expect(global.fetch).toHaveBeenCalledWith('https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/1/preferred-words/');
     });
   });
 

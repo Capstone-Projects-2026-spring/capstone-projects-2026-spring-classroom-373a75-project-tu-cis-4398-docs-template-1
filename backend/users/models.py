@@ -14,8 +14,6 @@ class User(models.Model):
     token = models.CharField(max_length=255, null=True, blank=True)
 
     guardian = models.ForeignKey('self', null=True, blank=True, on_delete=models.SET_NULL, limit_choices_to={'role': 'admin'})
-    likes = models.JSONField(default=list)
-    dislikes = models.JSONField(default=list)
     interests = models.JSONField(default=list)
     preferred_words = models.JSONField(default=list)
 

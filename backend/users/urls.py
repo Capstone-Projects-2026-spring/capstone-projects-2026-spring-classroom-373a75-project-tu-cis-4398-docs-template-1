@@ -6,7 +6,6 @@ urlpatterns = [
     path('register/admin/', register_admin, name='register_admin'),
     path('register/child/', register_child, name='register_child'),
     path('login/admin/', views.login_admin, name='login_admin'),
-    path('logs/app-events/', views.log_app_event, name='log_app_event'),
     path('users/<int:user_id>/preferred-words/', views.preferred_words, name='preferred_words'),
     path("profile/", profile),
     path('admins/', views.get_admins, name='get_admins'),
