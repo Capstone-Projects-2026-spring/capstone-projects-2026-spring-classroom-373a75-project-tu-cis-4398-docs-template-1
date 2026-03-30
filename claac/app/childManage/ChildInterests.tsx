@@ -53,7 +53,7 @@ export default function ChildInterests({
 /*
     const saveInterests = async () { interests, preferredWords } => {
         try {
-            const response = await fetch("/api/", // Replace with the actual endpoint path when this flow is wired up.
+            const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/", //Replace with actual link
                 {
                     method: "POST",
                     headers: {

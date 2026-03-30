@@ -57,12 +57,7 @@ app-example
 __pycache__/
 *.pyc
 db.sqlite3
-.venv/
 
 # secrets for kubernetes deployment (production)
 django-secret.yaml
 db-secret.yaml
-
-# runtime logs
-backend/logs/*.log
-!backend/logs/.gitkeep
