@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Button, FlatList, ImageSourcePropType, StyleSheet, View, useWindowDimensions} from 'react-native';
 import { AACNode, initialVocabulary } from '../data/vocabulary';
 import GridButton from './GridButton';
+import { File, Paths } from 'expo-file-system';
+import { sendLogToMac } from '@/utils/logger';
 
 type AACBoardProps = {
   onWordAdded?: (word: string, image: ImageSourcePropType) => void;
@@ -19,6 +21,8 @@ export default function AACBoard({ onWordAdded }: AACBoardProps) {
       setCurrentWords(node.subWords);
     } else {
       console.log(`Speaking: ${node.word}`);
+      sendLogToMac(`Selected word: ${node.word}`);
+      
       onWordAdded?.(node.word, node.image);
     }
   };
