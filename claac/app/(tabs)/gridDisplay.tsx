@@ -2,17 +2,28 @@ import AACBoard from "@/components/AACBoard";
 import PreferredWords from "@/components/PreferredWords";
 import SentenceBar, { SentenceWord } from "@/components/SentenceBar";
 import React, { useEffect, useState } from "react";
-import { ActivityIndicator, ImageSourcePropType, StyleSheet, View } from "react-native";
+import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
+import { GridGuest } from "./gridDisplayGuest";
+
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 10,
   },
+  navtab: {
+    flexDirection: "row",
+    alignItems: "center",
+    padding: 10,
+    tintColor: "#000000",
+    width: 50,
+    height: 50,
+  },
 });
 
-export default function Grid() {
+export default function Grid({selectedChild}: {selectedChild: any}) {
   const [words, setWords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sentence, setSentence] = useState<SentenceWord[]>([]);
@@ -29,11 +40,20 @@ export default function Grid() {
 
   // just for proof of concept right now
   // obviously we will change this once auth and profile management is implemented
-  const userId = 1;
+  let userId = 0;
+
+  if (selectedChild) {
+    userId = 1; // Replace with actual user ID from selectedChild when available
+  }
 
   useEffect(() => {
-    fetchPreferredWords();
-  }, []);
+    if (selectedChild) {
+      console.log("Selected Child:", selectedChild);
+      fetchPreferredWords();
+    } else {
+      setLoading(false);
+    }
+  }, [selectedChild]);
 
   const fetchPreferredWords = async () => {
     try {
@@ -58,6 +78,11 @@ export default function Grid() {
         <ActivityIndicator testID="loading-indicator" size="large" color="#0000ff" />
       </View>
     );
+  }
+
+  if (userId === 0) {
+    console.log("No user authenticated, showing guest grid");
+    return <GridGuest />;
   }
 
   return (

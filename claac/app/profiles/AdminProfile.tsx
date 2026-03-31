@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useState } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { styles } from "../../styles/ProfileStyle";
 import { useRouter } from "expo-router";
 import RNPickerSelect from "react-native-picker-select";
@@ -22,7 +22,9 @@ export default function AdminProfile({
     
     const logout = async () => {
         await AsyncStorage.removeItem("token");
+        setSelectedChild(null);
         setUser(null);
+        router.dismissAll();
       };
 
       useEffect(() => {
@@ -44,68 +46,59 @@ export default function AdminProfile({
     return (
     <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text style={styles.title}>Administrator Dashboard</Text>
-{/*USER INFO*/}
+
       <View>
         <Text style={styles.name}>Name: {user.username}</Text>
         <Text style={styles.role}>Role: {user.role}</Text>
         <Text style={styles.email}>Email: {user.email}</Text>
       </View>
 
-{/* CHILD MANAGEMENT */}
     <Text style={styles.section}>Child Management</Text>
-{/*These buttons should navigate to diff screens that will be later implemented*/}
-    <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
-    <RNPickerSelect
-        onValueChange={(value) => {
-            const found = children.find(child => child.id === value);
-            setSelectedChild(found);
-        }}
-        items={(Array.isArray(children) ? children : []).map((child) => ({ label: child.username, value: child.id }))}
-        placeholder={{ label: "Select Child", value: null }}
-        style={{
-            inputIOS: {
-            fontSize: 16,
-            paddingVertical: 12,
-            paddingHorizontal: 10,
-            borderWidth: 1,
-            borderColor: "gray",
-            borderRadius: 6,
-            color: "black",
-            marginBottom: 10,
-            },
-            inputAndroid: {
-            fontSize: 16,
-            paddingHorizontal: 10,
-            paddingVertical: 8,
-            borderWidth: 1,
-            borderColor: "gray",
-            borderRadius: 6,
-            color: "black",},
-        }}
-        useNativeAndroidPickerStyle={false}
-        fixAndroidTouchableBug={true}
-        Icon={() => (
-            <Text style={{ fontSize: 18 }}>▼</Text>
-        )}
-      />
-      {selectedChild && (
-        <Text style={{ marginBottom: 10 }}>Selected Child: {selectedChild.username}</Text>
+    <View style = {styles.buttonContainer}>
+      {children.length == 0 ? (
+        <Text style={styles.section}>No children registered to account yet.</Text>
+      ) : (
+        children.map((child) => (
+          <Pressable style={styles.button}
+            key={child.id}
+            onPress={() => setSelectedChild(child)}
+          >
+            <Text style={styles.buttonText}>{child.username}</Text>
+          </Pressable>
+        ))
       )}
+      <Pressable style={styles.button}
+            onPress={() => setSelectedChild(null)}
+          >
+            <Text style={styles.buttonText}>Clear Selection</Text>
+          </Pressable>
     </View>
 
-    <TouchableOpacity style={styles.button} onPress={() => router.push("/registration/childReg")}>
-    <Text style={styles.buttonText}>Add Child Account</Text>
-    </TouchableOpacity>
+    <View style={styles.buttonContainer}>
+      <Pressable style={styles.button} onPress={() => router.push("/registration/childReg")}>
+        <Text style={styles.buttonText}>Add Student Account</Text>
+      </Pressable>
+    </View>
+      {selectedChild && (
+        <View style={{width: "100%", marginTop: 20}}>
+          <Text style={styles.section}>Selected Child: {selectedChild.username}</Text>
+          <Pressable style={styles.button} onPress={() => router.push("/childManage/ChildInterests")}>
+            <Text style={styles.buttonText}>Edit Child Interests</Text>
+          </Pressable>
+        </View>
+      )}
 
-    {/* ACCOUNT */}
     <Text style={styles.section}>Account</Text>
-
-    <TouchableOpacity style={styles.button}>
+    <View style={styles.buttonContainer}>
+      {/* <Pressable style={styles.button}>
         <Text style={styles.buttonText}>Settings</Text>
-    </TouchableOpacity>
+      </Pressable> */}
 
-    <TouchableOpacity style={[styles.button, styles.logout]} onPress={logout}>
+      <Pressable style={styles.Logoutbutton} onPress={logout}>
         <Text style={styles.buttonText}>Logout</Text>
-    </TouchableOpacity>
+      </Pressable>
+    </View>
+
+
     </ScrollView>
 );}

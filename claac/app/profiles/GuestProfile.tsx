@@ -14,12 +14,8 @@ export default function GuestProfile() {
       <Text style={styles.title}>Welcome Guest</Text>
       
       <View style={styles.buttonContainer}>
-        <Pressable style={styles.loginButton} onPress={() => router.push("/login")}>
-          <Text style={styles.loginButtonText}>Login</Text>
-        </Pressable>
-
-        <Pressable style={styles.loginButton} onPress={() => router.push("/registration/register")}>
-          <Text style={styles.loginButtonText}>Create Account</Text>
+        <Pressable style={styles.loginButton} onPress={() => router.dismissAll()}>
+          <Text style={styles.loginButtonText}>Return to Start Screen</Text>
         </Pressable>
       </View>
 

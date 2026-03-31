@@ -32,7 +32,7 @@ export default function LoginScreen() {
 
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
-        router.replace("/profile");
+        router.replace("/(tabs)/profile");
       } else {
         alert("Invalid login");
       }

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
+import { useRouter, router } from "expo-router";
 
 type Props = {
     initialInterests?: string[];
@@ -130,6 +131,18 @@ export default function ChildInterests({
             }}>
 
             <Text style={{ color: "white", fontWeight: "bold" }}>Save</Text>
+        </Pressable>
+
+        <Pressable
+            onPress={() => router.back()}
+            style={{
+            backgroundColor: "#2196F3",
+            padding: 12,
+            borderRadius: 6,
+            alignItems: "center",
+            }}>
+
+            <Text style={{ color: "white", fontWeight: "bold" }}>Back to Profile Page</Text>
         </Pressable>
     </View>
   );
