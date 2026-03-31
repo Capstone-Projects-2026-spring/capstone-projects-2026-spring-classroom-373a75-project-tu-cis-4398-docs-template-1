@@ -21,14 +21,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# SECRET_KEY = 'django-insecure-acgt4r@j0tua4d)%$!r-ofq7f&c6na==4ju^8@kxfkyshv$&ql'
+SECRET_KEY = 'django-insecure-acgt4r@j0tua4d)%$!r-ofq7f&c6na==4ju^8@kxfkyshv$&ql'
 
-SECRET_KEY = os.environ["SECRET_KEY"]
-DATABASE_URL = os.environ["DATABASE_URL"]
+# for production
+# SECRET_KEY = os.environ["SECRET_KEY"]
+# DATABASE_URL = os.environ["DATABASE_URL"]
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
+
+# for production
+# DEBUG = False
 
 ALLOWED_HOSTS = ['*']
 
@@ -84,14 +88,23 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASES = {
     'default': {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ["POSTGRES_DB"],
-        "USER": os.environ["POSTGRES_USER"],
-        "PASSWORD": os.environ["POSTGRES_PASSWORD"],
-        "HOST": os.environ["POSTGRES_HOST"],
-        "PORT": "5432",
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+
+
+# for production
+# DATABASES = {
+#     'default': {
+#         "ENGINE": "django.db.backends.postgresql",
+#         "NAME": os.environ["POSTGRES_DB"],
+#         "USER": os.environ["POSTGRES_USER"],
+#         "PASSWORD": os.environ["POSTGRES_PASSWORD"],
+#         "HOST": os.environ["POSTGRES_HOST"],
+#         "PORT": "5432",
+#     }
+# }
 
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': [
