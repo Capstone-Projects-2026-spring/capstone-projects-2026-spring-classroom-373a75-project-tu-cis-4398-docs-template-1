@@ -163,7 +163,6 @@ def unlock_admin(request):
 @permission_classes([AllowAny])
 def takingAlog(request):
     log_message = request.body.decode("utf-8", errors="replace")
-    print(f"Received log: {log_message}")
     base_dir = settings.BASE_DIR
     log_file_path = os.path.join(base_dir, '..', 'claac', 'logs', 'log.txt')
     with open(log_file_path, "a") as f:
