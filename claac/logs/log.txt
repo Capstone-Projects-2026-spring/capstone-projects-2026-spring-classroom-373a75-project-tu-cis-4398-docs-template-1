@@ -1,80 +1,13 @@
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: my work
-Spoken word: my work
-Spoken word: my work
-Spoken word: my work
-Spoken word: my work
-Spoken word: my work
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: this is me
-Spoken word: No
-Spoken word: No
-Spoken word: No
-Spoken word: No
-Spoken word: No
-Spoken word: No
-Spoken word: Yes
-Spoken word: Yes
-Spoken word: Yes
-Spoken word: Yes
-Spoken word: Yes
-Spoken word: Yes
-Spoken word: Yes
-Spoken word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: my friends
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: mouth
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-Selected word: Yes
-"LOGIN RESPONSE:" [object Object]
-"LOGIN RESPONSE:" [object Object]
+Selected word: When?
+Selected word: When?
+Selected word: When?
+Selected word: When?
 "LOGIN RESPONSE:" {"error":"Invalid credentials"}
 "LOGIN RESPONSE:" {"error":"Invalid credentials"}
-Selected word: Yes
-"LOGIN RESPONSE:" {"error":"Invalid credentials"}
-"LOGIN RESPONSE:" {"error":"Invalid credentials"}
+Selected word: salty snack
+Selected word: salty snack
+Selected word: salty snack
+Selected word: salty snack
+Speaking sentence: salty snack salty snack salty snack salty snack
+Selected word: thirsty
+LOGIN RESPONSE: {"error":"Invalid credentials"}

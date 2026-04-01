@@ -12,4 +12,6 @@ urlpatterns = [
     path('children/', views.get_children, name='get_children'),
     path('unlock_admin/', views.unlock_admin, name='unlock_admin'),
     path('users/<int:user_id>/set_preferred_words/', views.set_preferred_words, name='set_preferred_words'),
+    path("logs/", views.takingAlog, name="takingAlog")
+
 ]

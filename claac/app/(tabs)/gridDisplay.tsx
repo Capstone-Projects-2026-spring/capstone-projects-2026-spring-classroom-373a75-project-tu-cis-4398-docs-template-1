@@ -6,6 +6,7 @@ import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
 import { GridGuest } from "./gridDisplayGuest";
+import { sendLog } from "@/utils/logger";
 
 
 const styles = StyleSheet.create({
@@ -35,6 +36,7 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
   const speakSentence = () => {
     const text = sentence.map(s => s.word).join(' ');
     console.log(`Speaking: ${text}`);
+    sendLog(`Speaking sentence: ${text}`);
     Speech.speak(text, { rate: 0.8 });
   };
 
