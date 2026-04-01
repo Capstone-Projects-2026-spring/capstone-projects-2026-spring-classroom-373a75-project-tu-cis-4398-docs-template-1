@@ -8,5 +8,6 @@ export const sendLog = (message:string) => {
     })
     .catch((error) => {
         console.error('Error sending log:', error);
+        sendLog(`Error sending log: ${JSON.stringify(error)}`);
     });
 };
