@@ -1,4 +1,4 @@
-export const sendLogToMac = (message:string) => {
+export const sendLog = (message:string) => {
     fetch('http://127.0.0.1:8085', {
         method: 'POST',
         headers: {

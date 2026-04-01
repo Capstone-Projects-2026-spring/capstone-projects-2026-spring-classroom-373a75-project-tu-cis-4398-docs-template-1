@@ -64,3 +64,17 @@ Selected word: mouth
 Selected word: mouth
 Selected word: mouth
 Selected word: mouth
+Selected word: Yes
+Selected word: Yes
+Selected word: Yes
+Selected word: Yes
+Selected word: Yes
+Selected word: Yes
+Selected word: Yes
+"LOGIN RESPONSE:" [object Object]
+"LOGIN RESPONSE:" [object Object]
+"LOGIN RESPONSE:" {"error":"Invalid credentials"}
+"LOGIN RESPONSE:" {"error":"Invalid credentials"}
+Selected word: Yes
+"LOGIN RESPONSE:" {"error":"Invalid credentials"}
+"LOGIN RESPONSE:" {"error":"Invalid credentials"}
