@@ -75,7 +75,7 @@ export default function AdminProfile({
     </View>
 
     <View style={styles.buttonContainer}>
-      <Pressable style={styles.button} onPress={() => router.push("/registration/childReg")}>
+      <Pressable style={styles.button} onPress={() => router.push({ pathname: "/registration/childReg", params: { adminId: user.id } })}>
         <Text style={styles.buttonText}>Add Student Account</Text>
       </Pressable>
     </View>
