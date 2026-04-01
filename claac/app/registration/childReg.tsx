@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { styles } from "../../styles/registerPageStyle";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNPickerSelect from "react-native-picker-select";
+import { sendLog } from "@/utils/logger";
 
 export default function ChildRegisterScreen() {
   const [username, setName] = useState("");
@@ -19,7 +20,8 @@ export default function ChildRegisterScreen() {
         const data = await response.json();
         setAdmins(data);
       } catch (error) {
-        console.error("Error fetching admins:", error);
+        console.error("Error fetching admins:", error);\
+        sendLog(`Error fetching admins: ${JSON.stringify(error)}`);
       }
     };
 
@@ -44,15 +46,20 @@ export default function ChildRegisterScreen() {
 
       const data = await response.json();
       console.log("SERVER RESPONSE:", data);
+      sendLog(`SERVER RESPONSE: ${JSON.stringify(data)}`);
       if (data.user) {
         console.log("Child created successfully, token received:", data.token);
+        sendLog(`Child created successfully, token received: ${data.token}`);
         router.replace("/profile");
         console.log("Child created:", data);
+        sendLog(`Child created: ${JSON.stringify(data)}`);
       } else {
         console.log("Registration error:", data);
+        sendLog(`Registration error: ${JSON.stringify(data)}`);
       }
     } catch (error) {
       console.error("Error creating child:", error);
+      sendLog(`Error creating child: ${JSON.stringify(error)}`);
     } 
 
   };

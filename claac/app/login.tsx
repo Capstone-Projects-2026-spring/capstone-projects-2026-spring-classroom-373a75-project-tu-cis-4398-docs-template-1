@@ -44,6 +44,7 @@ export default function LoginScreen() {
 
     } catch (error) {
       console.error("Login error:", error);
+      sendLog(`Login error: ${JSON.stringify(error)}`);
     }
 
   };

@@ -6,6 +6,7 @@ import { styles } from "../../styles/homePageStyle";
 import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
 import Profile from "../profile";
+import { sendLog } from "@/utils/logger";
 
 export default function HomeScreen() {
   return (
@@ -23,6 +24,7 @@ export default function HomeScreen() {
         <Pressable style={styles.button}
           onPress={() => {
             console.log("Login button pressed");
+            sendLog("Login button pressed");
             router.push("/login");
           }}>
         <Text style={styles.buttonText}>Login</Text>
@@ -30,6 +32,7 @@ export default function HomeScreen() {
       <Pressable style={styles.button}
         onPress={() => {
           console.log("Register button pressed");
+          sendLog("Register button pressed");
           router.push("/registration/register");
         }}>
         <Text style={styles.buttonText}>Register</Text>
@@ -39,6 +42,7 @@ export default function HomeScreen() {
         <Pressable style={styles.button}
         onPress={() => {
           console.log("Continue as Guest button pressed");
+          sendLog("Continue as Guest button pressed");
           router.push("/gridDisplayGuest");
         }}>
         <Text style={styles.buttonText}>Continue as Guest</Text>

@@ -43,6 +43,7 @@ export default function AdminRegisterScreen() {
       }
     } catch (error) {
       console.error("Error creating admin:", error);
+      sendLog(`Error creating admin: ${JSON.stringify(error)}`);
     } 
 
   };

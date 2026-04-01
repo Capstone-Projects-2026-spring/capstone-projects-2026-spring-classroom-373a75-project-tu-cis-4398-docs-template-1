@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter, router } from "expo-router";
+import { sendLog } from "@/utils/logger";
 
 type Props = {
     initialInterests?: string[];
@@ -122,7 +123,9 @@ export default function ChildInterests({
         <Pressable
             onPress={() => {handleSave();
             console.log("Save button pressed with interests:", interests);
+            sendLog(`Save button pressed with interests: ${JSON.stringify(interests)}`);
             console.log("Preferred words:", preferredWords);
+            sendLog(`Preferred words: ${JSON.stringify(preferredWords)}`);
             }}
             style={{
             backgroundColor: "#2196F3",

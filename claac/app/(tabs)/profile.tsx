@@ -12,6 +12,7 @@ const Tab = createBottomTabNavigator();;
 import AdminProfile from "../profiles/AdminProfile";
 import ChildProfile from "../profiles/ChildProfile";
 import GuestProfile from "../profiles/GuestProfile";
+import { sendLog } from "@/utils/logger";
 
 export default function Profile() {
 
@@ -40,6 +41,7 @@ export default function Profile() {
 
       const data = await response.json();
       console.log("PROFILE DATA:", data);
+      sendLog(`PROFILE DATA: ${JSON.stringify(data)}`);
       setUser(data);
     } catch {
       setUser(null);

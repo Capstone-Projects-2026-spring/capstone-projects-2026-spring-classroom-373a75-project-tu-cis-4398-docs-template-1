@@ -4,6 +4,7 @@ import { Pressable, ScrollView, Text, TouchableOpacity, View } from "react-nativ
 import { styles } from "../../styles/ProfileStyle";
 import { useRouter } from "expo-router";
 import RNPickerSelect from "react-native-picker-select";
+import { sendLog } from "@/utils/logger";
 
 export default function AdminProfile({
   user,
@@ -35,9 +36,11 @@ export default function AdminProfile({
             const response = await fetch(`http://localhost:8000/api/children/?admin_id=${user.id}`,);
             const data = await response.json();
             console.log("CHILDREN DATA:", data);
+            sendLog(`CHILDREN DATA: ${JSON.stringify(data)}`);
             setChildren(data);
           } catch (error) {
             console.error("Error fetching children:", error);
+            sendLog(`Error fetching children: ${JSON.stringify(error)}`);
           }
         };
     
