@@ -5,6 +5,7 @@ import { styles } from "../styles/loginPageStyle";
 import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { sendLog } from "@/utils/logger";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
@@ -29,6 +30,10 @@ export default function LoginScreen() {
       
       const data = await response.json();
       console.log("LOGIN RESPONSE:", data);
+      sendLog(`"LOGIN RESPONSE:" ${JSON.stringify(data)}`);
+
+
+      
 
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
