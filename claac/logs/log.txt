@@ -12,3 +12,12 @@ Speaking sentence: salty snack salty snack salty snack salty snack
 Selected word: thirsty
 LOGIN RESPONSE: {"error":"Invalid credentials"}
 LOGIN RESPONSE: {"error":"Invalid credentials"}
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Continue as Guest button pressed
+Selected word: No
+Selected word: No
+Selected word: No
+Selected word: No
+Selected word: No
+Speaking sentence: No No No No No

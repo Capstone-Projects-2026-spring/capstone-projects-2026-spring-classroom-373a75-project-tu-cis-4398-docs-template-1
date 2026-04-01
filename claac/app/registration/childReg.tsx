@@ -21,7 +21,7 @@ export default function ChildRegisterScreen() {
         const data = await response.json();
         setAdmins(data);
       } catch (error) {
-        console.error("Error fetching admins:", error);\
+        console.error("Error fetching admins:", error);
         sendLog(`Error fetching admins: ${JSON.stringify(error)}`);
       }
     };
