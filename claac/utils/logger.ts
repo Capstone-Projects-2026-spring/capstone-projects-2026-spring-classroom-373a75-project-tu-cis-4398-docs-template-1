@@ -1,5 +1,5 @@
 export const sendLog = (message:string) => {
-    fetch('http://127.0.0.1:8085', {
+    fetch('http://localhost:8000/api/logs/', {
         method: 'POST',
         headers: {
             'Content-Type': 'text/plain',
@@ -7,6 +7,6 @@ export const sendLog = (message:string) => {
         body: message,
     })
     .catch((error) => {
-        console.error('Error sending log to Mac:', error);
+        console.error('Error sending log:', error);
     });
 };

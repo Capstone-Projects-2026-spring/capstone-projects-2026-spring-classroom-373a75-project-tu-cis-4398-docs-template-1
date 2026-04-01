@@ -30,7 +30,7 @@ export default function LoginScreen() {
       
       const data = await response.json();
       console.log("LOGIN RESPONSE:", data);
-      sendLog(`"LOGIN RESPONSE:" ${JSON.stringify(data)}`);
+      sendLog(`LOGIN RESPONSE: ${JSON.stringify(data)}`);
 
 
       

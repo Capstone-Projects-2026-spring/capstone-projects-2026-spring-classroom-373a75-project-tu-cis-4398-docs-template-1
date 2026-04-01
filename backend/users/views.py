@@ -1,9 +1,12 @@
 #from django.shortcuts import render
+import os
 import token
 import uuid
 from django.http import JsonResponse
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.response import Response
+
+from django.conf import settings
 from .models import User
 from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -159,3 +162,18 @@ def unlock_admin(request):
     if user.check_password(password):
         return Response({"success": True})
     return Response({"success": False})
+
+
+
+@api_view(['POST'])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def takingAlog(request):
+    log_message = request.body.decode("utf-8", errors="replace")
+    print(f"Received log: {log_message}")
+    base_dir = settings.BASE_DIR
+    log_file_path = os.path.join(base_dir, '..', 'claac', 'logs', 'log.txt')
+    with open(log_file_path, "a") as f:
+        f.write(f"{log_message}\n")
+    return Response({"ok": True}, status=200)
+
