@@ -11,3 +11,4 @@ Selected word: salty snack
 Speaking sentence: salty snack salty snack salty snack salty snack
 Selected word: thirsty
 LOGIN RESPONSE: {"error":"Invalid credentials"}
+LOGIN RESPONSE: {"error":"Invalid credentials"}
