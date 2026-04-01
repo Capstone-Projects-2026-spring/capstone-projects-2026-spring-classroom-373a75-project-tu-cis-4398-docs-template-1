@@ -54,7 +54,8 @@ export default function ChildInterests({
 /*
     const saveInterests = async () { interests, preferredWords } => {
         try {
-            const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/", //Replace with actual link
+            // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/
+            const response = await fetch("http://localhost:8000/api/", //Replace with actual link
                 {
                     method: "POST",
                     headers: {
