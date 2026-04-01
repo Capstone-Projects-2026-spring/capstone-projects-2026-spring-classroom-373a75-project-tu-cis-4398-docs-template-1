@@ -15,8 +15,8 @@ export default function LoginScreen() {
   const login = async () => {
 
     try {
-
-      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/login/admin/", {
+      // production URL - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/login/admin/
+      const response = await fetch("http://localhost:8000/api/login/admin/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

@@ -31,7 +31,8 @@ export default function Profile() {
     }
 
     try {
-      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/profile/", {
+      // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/profile/
+      const response = await fetch("http://localhost:8000/api/profile/", {
         headers: {
           Authorization: `Token ${token}`
         }

@@ -15,7 +15,8 @@ export default function ChildRegisterScreen() {
   useEffect(() => {
     const fetchAdmins = async () => {
       try {
-        const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/admins/");
+        // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/admins/
+        const response = await fetch("http://localhost:8000/api/admins/");
         const data = await response.json();
         setAdmins(data);
       } catch (error) {
@@ -35,7 +36,8 @@ export default function ChildRegisterScreen() {
   const createChild = async () => {
 
     try {
-      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
+      // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/child/
+      const response = await fetch("http://loclhost:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
           "Content-Type": "application/json",
