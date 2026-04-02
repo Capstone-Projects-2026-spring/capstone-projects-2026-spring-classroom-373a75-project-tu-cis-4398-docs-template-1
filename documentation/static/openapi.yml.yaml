@@ -16,6 +16,7 @@ externalDocs:
   url: http://swagger.io
 servers:
   - url: https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api
+    description: Always running backend server through rasberry pi and docker. 
 tags:
   - name: login
     description: Handles getting access to an already established account. 
