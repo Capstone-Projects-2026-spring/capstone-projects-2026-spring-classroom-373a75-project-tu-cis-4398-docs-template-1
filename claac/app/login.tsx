@@ -62,7 +62,7 @@ export default function LoginScreen() {
 
       <Pressable
         style={styles.registerButton}
-        onPress={() => router.replace("/registration/register")}
+        onPress={() => router.replace("/registration/adminReg")}
       >
         <Text style={styles.registerButtonText}>
           Don't have an account? Register
