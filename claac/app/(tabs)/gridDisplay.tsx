@@ -40,11 +40,7 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
 
   // just for proof of concept right now
   // obviously we will change this once auth and profile management is implemented
-  let userId = 0;
-
-  if (selectedChild) {
-    userId = 1; // Replace with actual user ID from selectedChild when available
-  }
+  let userId = selectedChild ? selectedChild.id : 0; // Default to 0 for guests
 
   useEffect(() => {
     if (selectedChild) {
@@ -52,6 +48,7 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
       fetchPreferredWords();
     } else {
       setLoading(false);
+      setSentence([]);
     }
   }, [selectedChild]);
 
