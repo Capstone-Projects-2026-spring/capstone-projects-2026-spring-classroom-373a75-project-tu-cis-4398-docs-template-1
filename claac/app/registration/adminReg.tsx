@@ -1,9 +1,9 @@
-import React, { useState } from "react";
-import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
+import { sendLog } from "@/utils/logger";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
+import React, { useState } from "react";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { styles } from "../../styles/registerPageStyle";
-import { sendLog } from "@/utils/logger";
 
 export default function AdminRegisterScreen() {
 
@@ -30,20 +30,19 @@ export default function AdminRegisterScreen() {
 
       const data = await response.json();
       console.log("SERVER RESPONSE:", data);
-      sendLog(`SERVER RESPONSE: ${data}`);
+      //sendLog(`SERVER RESPONSE: ${JSON.stringify(data)}`);
 
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
         router.replace("/profile");
         console.log("Admin created:", data);
-        sendLog(`Admin created: ${data}`);
+        //sendLog(`Admin created: ${JSON.stringify(data)}`);
       } else {
         console.log("Registration error:", data);
-        sendLog(`Registration error: ${data}`);
       }
     } catch (error) {
       console.error("Error creating admin:", error);
-      sendLog(`Error creating admin: ${JSON.stringify(error)}`);
+      //sendLog(`Error creating admin: ${JSON.stringify(error)}`);
     } 
 
   };

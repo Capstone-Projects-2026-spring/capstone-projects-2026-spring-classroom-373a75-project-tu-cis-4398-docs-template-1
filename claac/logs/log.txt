@@ -22,3 +22,46 @@ Selected word: No
 Selected word: No
 Speaking sentence: No No No No No
 Login button pressed
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Register button pressed
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+Register button pressed
+Registration error: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Error creating admin: {}
+Error creating admin: {}
+Register button pressed
+Login button pressed
