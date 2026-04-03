@@ -69,7 +69,7 @@ class AACWord {
     -playAudio()
 }
 ```
-This component will be built out in React Native, and must meet functional requirements that allow a user to click a word (or more accurately an icon) on the AAC board and hear the sound of that word. A series of these words should then be able to connect into a sentence that can also be played. Other functional requirements that must be met by the frontend include the ability to ***see*** the recommended words, select a user under a specific administrator, update profile (ideally restricted to administrator via login) to include favorite words, and allow navigation for use both with and without bluetooth connection.
+The frontend will be built out in React Native, and must meet functional requirements that allow a user to select a word on the AAC board and hear the sound of that word. A series of selected words should connect into a sentence that can also be played aloud. Other functional requirements that must be met by the frontend include the ability to see recommended words, select a user under a specific administrator, update profile (ideally restricted to administrator via login) to include favorite words, and allow navigation for use both with and without bluetooth connection.
 
 ## Backend
 ```mermaid
@@ -107,7 +107,7 @@ class UserProfile {
 }
 ```
 
-The backend serves other functional purposes, primarily as a driver to access user data such as location (via BluetoothLocator) and profile info (via UserProfile). It is interfacing with our databases at various points to store, access, and change data. This is also primarily where we are selecting the words to recommend comparing different user preferences. This choice is then served to the frontend, which displays the socially aware words in a special container.
+The backend serves primarily as a driver to access user data such as location (via BluetoothLocator) and profile info (via UserProfile). It  interfaces with our databases at various points to store, access, and change data. This is also primarily where we select the words to recommend by comparing different user preferences. This choice is then served to the frontend, which displays the socially aware words in a special container.
 
 # Use-Case Sequence Diagrams
 ## Use Case 1: Admin Profile
