@@ -15,34 +15,41 @@ def preferred_words(request, user_id):
         user = User.objects.get(id=user_id)
     except User.DoesNotExist:
         return JsonResponse({'status': 'error', 'message': 'User not found'}, status=404)
+    
+    # For POST requests, which happen in ChildInterests.tsx
     if request.method == 'POST':
-        preferred_words = request.data.get('preferredWords',[])
-        print(f"Returning preferred words for user {user_id}: {preferred_words}")
+        print(f"Received preferred words for user {user_id}: {request.data.get('preferred_words', [])}")
+        preferred_words = request.data.get('preferred_words',[])
         interests = request.data.get('interests', [])
+
         user.preferred_words = preferred_words
         user.interests = interests
         user.save()
-        return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words, 'interests': interests})
+
+        return JsonResponse({
+            'status': 'success', 
+            'user_id': user_id, 
+            'preferred_words': preferred_words, 
+            'interests': interests
+        })
+
+    # For GET requests
     elif request.method == 'GET':
+        preferred_words = user.preferred_words if user.preferred_words else []
+        interests = user.interests if user.interests else []
         print(f"Returning preferred words for user {user_id}: {preferred_words}")
-        return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words})
+        return JsonResponse({
+            'status': 'success', 
+            'user_id': user_id, 
+            'preferred_words': preferred_words,
+            'interests': interests
+        })
     else:
-        return JsonResponse({'status': 'error', 'message': 'Invalid request method'}, status=400)
-    
-@api_view(['POST'])
-def set_preferred_words(request, user_id):
-    try:
-        user = User.objects.get(id=user_id)
-    except User.DoesNotExist:
-        return JsonResponse({'status': 'error', 'message': 'User not found'}, status=404)
-
-    preferred_words = request.data.get('preferredWords', [])
-    interests = request.data.get('interests', [])
-    user.preferred_words = preferred_words
-    user.interests = interests
-    user.save()
-
-    return JsonResponse({'status': 'success', 'user_id': user_id, 'preferred_words': preferred_words, 'interests': interests})
+        return JsonResponse({
+            'status': 'error', 
+            'message': 'Invalid request method'}, 
+            status=400
+        )
 
 @api_view(['POST'])
 def register_admin(request):

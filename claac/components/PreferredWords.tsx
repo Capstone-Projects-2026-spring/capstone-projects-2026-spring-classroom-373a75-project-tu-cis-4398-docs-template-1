@@ -9,15 +9,6 @@ const styles = StyleSheet.create({
         backgroundColor: '#f0f0f0',
         borderRadius: 8,
     },
-    title: {
-        fontSize: 18,
-        fontWeight: 'bold',
-        marginBottom: 10,
-    },
-    word: {
-        fontSize: 16,
-        marginBottom: 5,
-    },
 });
 
 interface PreferredWordsProps {

@@ -6,7 +6,6 @@ import { styles } from "../../styles/homePageStyle";
 import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
 
-
 export default function HomeScreen() {
   return (
     <View style={styles.container}>

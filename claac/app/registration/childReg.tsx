@@ -37,7 +37,7 @@ export default function ChildRegisterScreen() {
 
     try {
       // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/child/
-      const response = await fetch("http://loclhost:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
+      const response = await fetch("http://localhost:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
           "Content-Type": "application/json",

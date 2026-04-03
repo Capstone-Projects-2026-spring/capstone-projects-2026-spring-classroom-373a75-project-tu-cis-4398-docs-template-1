@@ -38,10 +38,6 @@ export function GridGuest() {
     Speech.speak(text, { rate: 0.8 });
   };
 
-  // just for proof of concept right now
-  // obviously we will change this once auth and profile management is implemented
-  const userId = 1;
-
   return (
     <View style={styles.container}>
       <SentenceBar words={sentence} onRemoveWord={removeWord} onClear={clearSentence} onSpeak={speakSentence} />
