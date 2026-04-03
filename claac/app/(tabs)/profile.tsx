@@ -66,7 +66,7 @@ export default function Profile() {
               source={require("../../assets/images/gridIcon.png")}
               style={styles.navtab}
             />
-          ),
+          )
         }}
       />
       <Tab.Screen

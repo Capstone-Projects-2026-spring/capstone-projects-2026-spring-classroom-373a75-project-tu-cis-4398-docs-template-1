@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
-import { useRouter, router } from "expo-router";
+import { useRouter, router, useLocalSearchParams } from "expo-router";
 import { StyleSheet } from "react-native";
-import PreferredWords from "@/components/PreferredWords";
 
 const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books", "lego", "dog"];
 
@@ -62,17 +61,20 @@ const styles = StyleSheet.create({
     },
 });
 
-interface ChildInterestsProps {
-    initialInterests?: string[];
-    selectedChild?: { id: number; name: string };
-    onSave?: (data: { interests: string[]; preferredWords: string[] }) => void;
-}
+type Props = {
+    initialInterests: string[];
+    onSave(data: { interests: string[]; preferredWords: string[] }): void;
+};
 
 export default function ChildInterests({ 
-    initialInterests = [], 
-    selectedChild = { id: 0, name: "Guest" }, 
+    initialInterests = [],
     onSave = () => {} 
-}: ChildInterestsProps) {
+}: Props) {
+
+    const params = useLocalSearchParams();
+    // Access the childId from the URL parameters in AdminProfile.tsx
+    const userId = params.childId;
+
     const [interests, setInterests] = useState<string[]>(() =>
     unique(initialInterests)
   );
@@ -95,10 +97,7 @@ export default function ChildInterests({
             }
             return [...prev, interest];
         });
-    };
-
-    const userId = selectedChild.id; // Replace with actual user ID when available
-    console.log("ChildInterests component initialized with userId:", userId);
+    };;
     
     const savePreferredWords = async () => {
         try {

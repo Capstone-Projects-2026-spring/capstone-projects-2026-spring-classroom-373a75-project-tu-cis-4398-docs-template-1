@@ -83,7 +83,7 @@ export default function AdminProfile({
       {selectedChild && (
         <View style={{width: "100%", marginTop: 20}}>
           <Text style={styles.section}>Selected Child: {selectedChild.username}</Text>
-          <Pressable style={styles.button} onPress={() => router.push("/childManage/ChildInterests")}>
+          <Pressable style={styles.button} onPress={() => router.push({ pathname: "/childManage/ChildInterests", params: { childId: selectedChild.id } })}>
             <Text style={styles.buttonText}>Edit Child Interests</Text>
           </Pressable>
         </View>

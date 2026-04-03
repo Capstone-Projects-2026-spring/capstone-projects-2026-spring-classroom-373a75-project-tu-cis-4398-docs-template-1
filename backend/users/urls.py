@@ -3,7 +3,6 @@ from . import views
 
 urlpatterns = [
     path('users/<int:user_id>/preferred-words/', views.preferred_words, name='preferred_words'),
-    path('users/<int:user_id>/profile/', views.profile, name='profile'),
     path("profile/", views.profile),
     path('admins/', views.get_admins, name='get_admins'),
     path('children/', views.get_children, name='get_children'),
