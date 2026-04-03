@@ -10,7 +10,6 @@ urlpatterns = [
     path('register/admin/', views.register_admin, name='register_admin'),
     path('register/child/', views.register_child, name='register_child'),
     path('login/admin/', views.login_admin, name='login_admin'),
-    path('users/<int:user_id>/set_preferred_words/', views.set_preferred_words, name='set_preferred_words'),
     path("logs/", views.takingAlog, name="takingAlog")
 
 ]

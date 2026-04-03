@@ -21,3 +21,4 @@ Selected word: No
 Selected word: No
 Selected word: No
 Speaking sentence: No No No No No
+Login button pressed
