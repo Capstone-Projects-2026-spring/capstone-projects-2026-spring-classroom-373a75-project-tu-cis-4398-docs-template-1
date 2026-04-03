@@ -19,3 +19,15 @@ class User(models.Model):
 
     def __str__(self):
         return self.email
+    
+    def set_password(self, raw_password):
+        from django.contrib.auth.hashers import make_password
+        self.password = make_password(raw_password)
+
+    def set_unusable_password(self):
+        from django.contrib.auth.hashers import make_password
+        self.password = make_password(None)
+
+    def check_password(self, raw_password):
+        from django.contrib.auth.hashers import check_password
+        return check_password(raw_password, self.password)

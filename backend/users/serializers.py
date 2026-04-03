@@ -9,7 +9,15 @@ class AdminRegisterSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         validated_data['role'] = 'admin'
-        return User.objects.create(**validated_data)
+        password = validated_data.pop('password', None)
+        user = User(**validated_data)
+        # Hashing the password here, using the set_password method of the User model
+        if password:
+            user.set_password(password)
+        else:
+            user.set_unusable_password()
+        user.save()
+        return user
     
 class ChildRegisterSerializer(serializers.ModelSerializer):
 

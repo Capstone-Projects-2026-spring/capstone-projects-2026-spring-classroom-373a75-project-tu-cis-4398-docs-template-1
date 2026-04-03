@@ -8,6 +8,7 @@ from .models import User
 from .serializers import AdminRegisterSerializer, ChildRegisterSerializer
 from rest_framework.permissions import AllowAny, IsAuthenticated
 
+
 # Create your views here.
 @api_view(['POST', 'GET'])
 def preferred_words(request, user_id):
@@ -121,7 +122,8 @@ def login_admin(request):
 
     try:
         user = User.objects.get(email=email, role='admin')
-        if user.password == password:
+        # This uses django's built in password hashing and checking mechanism, so it should be secure as long as the password is hashed when set
+        if user.check_password(password):
             return Response({
             "message": "Login successful",
             "user_id": user.id,
