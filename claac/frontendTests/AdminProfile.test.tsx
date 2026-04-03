@@ -1,6 +1,8 @@
 import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import AdminProfile from "../app/profiles/AdminProfile";
 
+const mockDismissAll = jest.fn();
+
 jest.mock("@react-native-async-storage/async-storage", () => ({
     __esModule: true,
     default: {
@@ -10,21 +12,21 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
 }));
 
 jest.mock("expo-router", () => ({
-    __esModule: true,
     useRouter: () => ({
         push: jest.fn(),
-        dismissAll: jest.fn(),
+        dismissAll: mockDismissAll,
     }),
 }));
 
 beforeEach(() => {
-    jest.resetAllMocks();
-    (global as any).fetch = jest.fn().mockResolvedValue({
+    jest.clearAllMocks();
+
+    global.fetch = jest.fn().mockResolvedValue({
         ok: true,
-        json: jest.fn().mockResolvedValue([
+        json: async () => [
             { id: 1, username: "Child1" },
             { id: 2, username: "Child2" },
-        ]),
+        ],
     });
 });
 
@@ -77,10 +79,12 @@ describe("AdminProfile", () => {
             />
         );
 
-        const childButton = await findByText("Child1");
-        fireEvent.press(childButton);
+        fireEvent.press(await findByText("Child1"));
 
-        expect(mockSetChild).toHaveBeenCalledWith({ id: 1, username: "Child1" });
+        expect(mockSetChild).toHaveBeenCalledWith({
+            id: 1,
+            username: "Child1",
+        });
     });
 
     it("logs out correctly", async () => {

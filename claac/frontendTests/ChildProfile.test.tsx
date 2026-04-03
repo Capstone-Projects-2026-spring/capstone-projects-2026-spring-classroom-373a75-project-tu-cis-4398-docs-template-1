@@ -1,5 +1,7 @@
-import { render, fireEvent } from "@testing-library/react-native";
+import { render } from "@testing-library/react-native";
 import ChildProfile from "../app/profiles/ChildProfile";
+
+const mockDismissAll = jest.fn();
 
 jest.mock("@react-native-async-storage/async-storage", () => ({
     __esModule: true,
@@ -10,17 +12,21 @@ jest.mock("@react-native-async-storage/async-storage", () => ({
 }));
 
 jest.mock("expo-router", () => ({
-    __esModule: true,
     useRouter: () => ({
         push: jest.fn(),
-        dismissAll: jest.fn(),
+        dismissAll: mockDismissAll,
     }),
 }));
 
 describe("ChildProfile", () => {
+    beforeEach(() => jest.clearAllMocks());
+
     it("shows message when no child selected", () => {
         const { getByText } = render(
-            <ChildProfile user={{ username: "admin", role: "admin" }} selectedChild={null} />
+            <ChildProfile
+                user={{ username: "admin", role: "admin" }}
+                selectedChild={null}
+            />
         );
 
         expect(getByText("No child selected")).toBeTruthy();
