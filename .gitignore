@@ -61,3 +61,6 @@ db.sqlite3
 # secrets for kubernetes deployment (production)
 django-secret.yaml
 db-secret.yaml
+
+#dawg this my logging
+claac/logs/log.txt
