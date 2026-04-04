@@ -18,3 +18,5 @@ The accaptance test are as follows:
 
 
 [Download File for Acceptance Test](https://docs.google.com/spreadsheets/d/e/2PACX-1vRbC22VBxzBuis-rBOap61ERenhLuMZGVwtTx4UQYCy37KUZtN4E78G-AajmYZwjA/pub?output=xlsx)
+
+Must be logging into a Temple University Account to download link.
