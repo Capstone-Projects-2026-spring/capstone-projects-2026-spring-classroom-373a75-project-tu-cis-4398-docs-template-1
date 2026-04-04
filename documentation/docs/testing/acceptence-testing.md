@@ -17,4 +17,4 @@ The accaptance test are as follows:
 9. Log back in
 
 
-documentation/docs/testing/CLAAC_AcceptanceTest.xlsx
+[Download File for Acceptance Test](https://docs.google.com/spreadsheets/d/e/2PACX-1vRbC22VBxzBuis-rBOap61ERenhLuMZGVwtTx4UQYCy37KUZtN4E78G-AajmYZwjA/pub?output=xlsx)
