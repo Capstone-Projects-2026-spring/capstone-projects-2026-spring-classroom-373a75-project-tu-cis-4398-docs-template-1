@@ -10,6 +10,11 @@ The accaptance test are as follows:
 2. Create Admin Account
 3. Create Child Account
 4. Make sure AAC grid loads as expected
-5. Make sure AAC board has suggested words (hard coded as of 3/23/26)
-6. Log out
-7. Log back in
+5. Select created child
+6. Add interest for child
+7. Make sure AAC board has suggested words
+8. Log out
+9. Log back in
+
+
+documentation/docs/testing/CLAAC_AcceptanceTest.xlsx
