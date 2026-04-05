@@ -45,34 +45,35 @@ export default function AdminProfile({
       }, []);
 
     return (
-    <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center' }}>
+    <ScrollView style={{ flex: 1, backgroundColor: "#d2e6f8" }} 
+        contentContainerStyle={styles.scrollContent}>
       <Text style={styles.title}>Administrator Dashboard</Text>
 
-      <View>
+      <View style={styles.card}>
         <Text style={styles.name}>Name: {user.username}</Text>
         <Text style={styles.role}>Role: {user.role}</Text>
         <Text style={styles.email}>Email: {user.email}</Text>
       </View>
 
     <Text style={styles.section}>Child Management</Text>
-    <View style = {styles.buttonContainer}>
-      {children.length == 0 ? (
-        <Text style={styles.section}>No children registered to account yet.</Text>
-      ) : (
-        children.map((child) => (
-          <Pressable style={styles.button}
-            key={child.id}
-            onPress={() => setSelectedChild(child)}
-          >
-            <Text style={styles.buttonText}>{child.username}</Text>
-          </Pressable>
-        ))
-      )}
-      <Pressable style={styles.button}
-            onPress={() => setSelectedChild(null)}
-          >
-            <Text style={styles.buttonText}>Clear Selection</Text>
-          </Pressable>
+    <View style={styles.childSelectionContainer}>
+        {children.length == 0 ? (
+          <Text style={styles.section}>No children registered to account yet.</Text>
+        ) : (
+          children.map((child) => (
+            <Pressable style={styles.childButton}
+              key={child.id}
+              onPress={() => setSelectedChild(child)}
+            >
+              <Text style={styles.childButtonText}>{child.username}</Text>
+            </Pressable>
+          ))
+        )}
+        <Pressable style={styles.childButton}
+              onPress={() => setSelectedChild(null)}
+            >
+              <Text style={styles.childButtonText}>Clear Selection</Text>
+            </Pressable>
     </View>
 
     <View style={styles.buttonContainer}>
@@ -81,15 +82,15 @@ export default function AdminProfile({
       </Pressable>
     </View>
       {selectedChild && (
-        <View style={{width: "100%", marginTop: 20}}>
-          <Text style={styles.section}>Selected Child: {selectedChild.username}</Text>
+        <View style={styles.selectedCard}>
+          <Text style={styles.selectedCardTitle}>Selected Child: {selectedChild.username}</Text>
           <Pressable style={styles.button} onPress={() => router.push({ pathname: "/childManage/ChildInterests", params: { childId: selectedChild.id } })}>
             <Text style={styles.buttonText}>Edit Child Interests</Text>
           </Pressable>
         </View>
       )}
 
-    <Text style={styles.section}>Account</Text>
+    
     <View style={styles.buttonContainer}>
       {/* <Pressable style={styles.button}>
         <Text style={styles.buttonText}>Settings</Text>
