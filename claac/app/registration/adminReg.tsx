@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
-import { styles } from "../../styles/registerPageStyle";
+import { styles } from "../../styles/loginPageStyle";
 
 export default function AdminRegisterScreen() {
 
@@ -67,17 +67,17 @@ export default function AdminRegisterScreen() {
       />
       <View style={styles.buttonContainer}>
         <Pressable
-          style={styles.button}
+          style={styles.loginButton}
           onPress={createAdmin}
         >
-          <Text style={styles.buttonText}>Create Account</Text>
+          <Text style={styles.loginButtonText}>Create Account</Text>
         </Pressable>
 
-        <Pressable style={styles.button}
+        <Pressable style={styles.loginButton}
                   onPress={() => {
                     router.back();
                   }}>
-                <Text style={styles.buttonText}>Back</Text>
+                <Text style={styles.loginButtonText}>Back</Text>
         </Pressable>
       </View>
 
