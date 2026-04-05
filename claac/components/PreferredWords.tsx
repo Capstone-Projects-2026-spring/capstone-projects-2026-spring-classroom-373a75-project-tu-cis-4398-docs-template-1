@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
 
 interface PreferredWordsProps {
     words: string[];
+    images: ImageSourcePropType[];
     onWordAdded?: (word: string, image: ImageSourcePropType) => void;
 }
 
@@ -30,8 +31,8 @@ export default function PreferredWords( props: PreferredWordsProps) {
                     <GridButton 
                         key={words[index]} 
                         word={words[index]} 
-                        image={require('../assets/images/placeholder.jpg')} 
-                        onPress={() => props.onWordAdded?.(words[index], require('../assets/images/placeholder.jpg'))} 
+                        image={props.images[index]} 
+                        onPress={() => props.onWordAdded?.(words[index], props.images[index])} 
                         backgroundColor="#9DC183"
                     />
                 )}
