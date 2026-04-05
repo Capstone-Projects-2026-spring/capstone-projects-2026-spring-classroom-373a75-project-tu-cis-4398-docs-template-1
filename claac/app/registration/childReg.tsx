@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Pressable, TextInput } from "react-native";
 import { useRouter, useLocalSearchParams } from "expo-router";
-import { styles } from "../../styles/registerPageStyle";
+import { styles } from "../../styles/loginPageStyle";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNPickerSelect from "react-native-picker-select";
 
@@ -107,20 +107,21 @@ export default function ChildRegisterScreen() {
         )}
       />
       </View> */}
+      <View style={styles.buttonContainer}>
+        <Pressable
+          style={styles.loginButton}
+          onPress={createChild}
+        >
+          <Text style={styles.loginButtonText}>Create Account</Text>
+        </Pressable>
 
-      <Pressable
-        style={styles.button}
-        onPress={createChild}
-      >
-        <Text style={styles.buttonText}>Create Account</Text>
-      </Pressable>
-
-      <Pressable
-        style={styles.button}
-        onPress={() => router.back()}
-      >
-        <Text style={styles.buttonText}>Back to Profile Page</Text>
-      </Pressable>
+        <Pressable
+          style={styles.loginButton}
+          onPress={() => router.back()}
+        >
+          <Text style={styles.loginButtonText}>Back</Text>
+        </Pressable>
+      </View>
 
     </View>
   );

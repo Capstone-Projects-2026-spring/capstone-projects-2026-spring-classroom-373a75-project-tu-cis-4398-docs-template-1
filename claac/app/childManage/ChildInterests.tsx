@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter, router, useLocalSearchParams } from "expo-router";
-import { StyleSheet } from "react-native";
+import { styles } from "../../styles/childInterestPageStyle";
 
 const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books", "lego", "dog"];
 
@@ -19,47 +19,6 @@ const INTEREST_WORD_MAP: Record<string, string[]> = {
 function unique(arr: string[]): string[] {
     return Array.from(new Set(arr));
 }
-
-const styles = StyleSheet.create({
-    heading: {
-        fontSize: 20,
-        fontWeight: "bold",
-        marginBottom: 5,
-        fontFamily: "Helvetica",
-    },
-    subheading: {
-        fontSize: 14,
-        marginBottom: 15,
-        fontFamily: "Helvetica",
-    },
-    PreferredWord: {
-        fontStyle: "italic",
-        fontSize: 16,
-        marginBottom: 5,
-        fontFamily: "Helvetica",
-    },
-    buttonContainer: {
-        flexDirection: "row",
-        flexWrap: "wrap",
-        justifyContent: "space-between",
-    },
-    saveButton: {
-        width: "48%",
-        backgroundColor: "#2196F3",
-        padding: 12,
-        borderRadius: 6,
-        alignItems: "center",
-        marginTop: 10,
-    },
-    backButton: {
-        width: "48%",
-        backgroundColor: "#888",
-        padding: 12,
-        borderRadius: 6,
-        alignItems: "center",
-        marginTop: 10,
-    },
-});
 
 type Props = {
     initialInterests: string[];
@@ -136,7 +95,8 @@ export default function ChildInterests({
     };
 
     return (
-        <View style={{ padding: 50 }}>
+    <View style={styles.container}>
+    
         <Text style={styles.heading}>
             Preset User Interests
         </Text>
@@ -144,20 +104,21 @@ export default function ChildInterests({
             Here are some common interests that you can select to help us suggest words for you. You can select multiple interests, and we'll use them to recommend words that match your preferences.
         </Text>
 {/* Interest buttons */}
-        <View style={{ marginBottom: 20 }}>
+        <View style={styles.interestsContainer}>
             {INTEREST_OPTIONS.map((opt) => {
                 const selected = interests.includes(opt);
             return (
             <Pressable
                 key={opt}
                 onPress={() => toggleInterest(opt)}
-                style={{
-                    padding: 10,
-                    marginVertical: 4,
-                    borderRadius: 6,
-                    backgroundColor: selected ? "#4CAF50" : "#ddd",
-                }}>
-            <Text style={{ color: selected ? "white" : "black" }}>
+                style={[
+                    styles.interestButton,
+                    { backgroundColor: selected ? "#5a99dd" : "#e6f0fa" }
+                ]}>
+            <Text style={[
+                styles.interestButtonText,
+                {color: selected ? "white" : "#3e3e3e" }
+            ]}>
                 {opt}
             </Text>
         </Pressable>
@@ -174,11 +135,11 @@ export default function ChildInterests({
         ) : (
             <View style={{ marginBottom: 20 }}>
             {preferredWords.map((word) => (
-                <Text key={word}>• {word}</Text>
+                <Text key={word} style={styles.interestButtonText}>• {word}</Text>
             ))}
             </View>
         )}
-        <View style={styles.buttonContainer}>
+        <View style={styles.saveButtonContainer}>
 {/* Save Button */}
             <Pressable
                 onPress={() => {handleSave();
@@ -187,7 +148,7 @@ export default function ChildInterests({
                 }}
                 style={styles.saveButton}>
 
-                <Text style={{ color: "white", fontWeight: "bold" }}>Save</Text>
+                <Text style={styles.backButtonText}>Save</Text>
             </Pressable>
 {/* Back Button */}
             <Pressable
@@ -197,7 +158,7 @@ export default function ChildInterests({
                 }
                 style={styles.backButton}>
 
-                <Text style={{ color: "white", fontWeight: "bold" }}>Back to Profile Page</Text>
+                <Text style={styles.backButtonText}>Back</Text>
             </Pressable>
         </View>
     </View>
