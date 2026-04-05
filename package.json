@@ -1,0 +1,8 @@
+{
+  "name": "project-structuring-unstructured-data",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix bolt_slack install && npm --prefix mongo_storage install",
+    "test": "npm --prefix bolt_slack test -- --passWithNoTests && npm --prefix mongo_storage test -- --passWithNoTests"
+  }
+}
