@@ -38,39 +38,3 @@ sidebar_position: 5
 * The app should help patients communicate symptoms, discomfort, and medical needs quickly and clearly.
 * The medical vocabulary available at each location should be customizable by healthcare staff or administrators.
 
----
-
-### Use Case 4 - Using Vocabulary for Communication
-
-<i>As a user, I want to quickly select words from my personalized vocabulary so that I can communicate efficiently.</i>
-
-1. The user connects to a beacon in a room.
-2. The user views the vocabulary set displayed on their device.
-3. The user selects words or phrases from the list.
-4. The application outputs the selected words through text or speech.
-5. The user continues selecting words as needed to complete communication.
-
----
-
-### Use Case 5 - Updating Favorite Words
-
-<i>As an admin user, I want to update my frequently used words so that the system reflects my communication needs.</i>
-
-1. The user navigates to their vocabulary preferences page.
-2. The user selects a vocabulary set linked to a specific room or general usage.
-3. The user adds new words or removes unused words.
-4. The user saves their updates.
-5. The system synchronizes the updated vocabulary with associated beacons.
-
----
-
-### Use Case 6 - Beacon Connection Failure Handling
-
-<i>As a user, I want to be notified if a beacon connection fails so that I can still access my communication tools.</i>
-
-1. The child user attempts to connect to a beacon when entering a room.
-2. The system fails to detect or connect to the beacon.
-3. The admin user receives a notification explaining the connection failure.
-4. The application automatically loads a default or previously used vocabulary set.
-5. The child user continues communication without interruption.
-
