@@ -5,7 +5,6 @@ import GridDisplayScreen from "./gridDisplay";
 import { styles } from "../../styles/homePageStyle";
 import { Button } from "@react-navigation/elements";
 import { router, useRouter } from "expo-router";
-import Profile from "../profile";
 
 export default function HomeScreen() {
   return (
@@ -30,7 +29,7 @@ export default function HomeScreen() {
       <Pressable style={styles.button}
         onPress={() => {
           console.log("Register button pressed");
-          router.push("/registration/register");
+          router.push("/registration/adminReg");
         }}>
         <Text style={styles.buttonText}>Register</Text>
       </Pressable>

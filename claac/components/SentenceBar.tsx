@@ -25,11 +25,12 @@ export default function SentenceBar({ words, onRemoveWord, onClear, onSpeak }: S
         showsHorizontalScrollIndicator={false}
       >
         {words.length === 0 ? (
-          <Text style={styles.placeholder}>Select a word</Text>
+          <Text testID="sentence-placeholder" style={styles.placeholder}>Select a word</Text>
         ) : (
           words.map((item, index) => (
             <Pressable
               key={index}
+              testID={`word-chip-${index}`}
               style={({ pressed }) => [styles.chip, pressed && styles.chipPressed]}
               onPress={() => onRemoveWord(index)}
             >
@@ -41,12 +42,14 @@ export default function SentenceBar({ words, onRemoveWord, onClear, onSpeak }: S
       {words.length > 0 && (
         <View style={styles.actions}>
           <Pressable
+            testID="speak-button"
             style={({ pressed }) => [styles.actionButton, { backgroundColor: pressed ? '#248A3D' : '#34C759' }]}
             onPress={onSpeak}
           >
             <Ionicons name="volume-high" size={20} color="#FFF" />
           </Pressable>
           <Pressable
+            testID="clear-button"
             style={({ pressed }) => [styles.actionButton, { backgroundColor: pressed ? '#C0392B' : '#FF3B30' }]}
             onPress={onClear}
           >

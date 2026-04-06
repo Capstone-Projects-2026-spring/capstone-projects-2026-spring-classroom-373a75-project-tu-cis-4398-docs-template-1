@@ -10,12 +10,13 @@ type GridButtonProps = {
 
 export default function GridButton({ word, image, onPress, backgroundColor }: GridButtonProps) {
   return (
-    <Pressable 
+    <Pressable
+      testID="grid-button"
       style={({ pressed }) => [
         styles.box,
-        { backgroundColor: backgroundColor || '#007AFF' }, 
-        pressed && styles.pressed 
-      ]} 
+        { backgroundColor: backgroundColor || '#007AFF' },
+        pressed && styles.pressed
+      ]}
       onPress={onPress}
     >
       <Image source={image} style={styles.icon} contentFit="contain" />

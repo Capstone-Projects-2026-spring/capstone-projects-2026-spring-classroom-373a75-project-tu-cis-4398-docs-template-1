@@ -1,0 +1,84 @@
+import React from 'react';
+import { render, fireEvent, waitFor } from '@testing-library/react-native';
+import ChildRegisterScreen from '../childReg';
+
+const mockReplace = jest.fn();
+const mockBack = jest.fn();
+
+jest.mock('@react-native-async-storage/async-storage', () => ({
+    __esModule: true,
+    default: {
+        setItem: jest.fn(() => Promise.resolve()),
+    },
+}));
+
+jest.mock('expo-router', () => ({
+    useRouter: () => ({
+        replace: mockReplace,
+        back: mockBack,
+    }),
+    useLocalSearchParams: () => ({}),
+}));
+
+beforeEach(() => {
+    jest.clearAllMocks();
+    global.fetch = jest.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [],
+    }) as jest.Mock;
+});
+
+describe('ChildRegisterScreen', () => {
+    it('renders the form', () => {
+        const { getByText, getByPlaceholderText } = render(<ChildRegisterScreen />);
+        expect(getByText('Create Child Account')).toBeTruthy();
+        expect(getByPlaceholderText('Child Name')).toBeTruthy();
+        expect(getByText('Create Account')).toBeTruthy();
+    });
+
+    it('fetches admins on mount', async () => {
+        render(<ChildRegisterScreen />);
+        await waitFor(() => {
+            expect(global.fetch).toHaveBeenCalledWith(
+                expect.stringContaining('/api/admins/')
+            );
+        });
+    });
+
+    it('navigates back on Back press', () => {
+        const { getByText } = render(<ChildRegisterScreen />);
+        fireEvent.press(getByText('Back'));
+        expect(mockBack).toHaveBeenCalled();
+    });
+
+    it('submits form on Create Account press', async () => {
+        global.fetch = jest.fn()
+            .mockResolvedValueOnce({ ok: true, json: async () => [] })
+            .mockResolvedValueOnce({ ok: true, json: async () => ({ user: { id: 1 } }) }) as jest.Mock;
+
+        const { getByPlaceholderText, getByText } = render(<ChildRegisterScreen />);
+        fireEvent.changeText(getByPlaceholderText('Child Name'), 'Test Child');
+        fireEvent.press(getByText('Create Account'));
+
+        await waitFor(() => {
+            expect(global.fetch).toHaveBeenCalledWith(
+                expect.stringContaining('/api/register/child/'),
+                expect.objectContaining({ method: 'POST' })
+            );
+        });
+    });
+
+    it('handles fetch error gracefully', async () => {
+        global.fetch = jest.fn()
+            .mockResolvedValueOnce({ ok: true, json: async () => [] })
+            .mockRejectedValueOnce(new Error('Network error')) as jest.Mock;
+        const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+        const { getByText } = render(<ChildRegisterScreen />);
+        fireEvent.press(getByText('Create Account'));
+
+        await waitFor(() => {
+            expect(errorSpy).toHaveBeenCalledWith('Error creating child:', expect.any(Error));
+        });
+    });
+});

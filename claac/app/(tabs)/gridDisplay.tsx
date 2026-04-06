@@ -1,9 +1,9 @@
 import AACBoard from "@/components/AACBoard";
 import PreferredWords from "@/components/PreferredWords";
 import SentenceBar, { SentenceWord } from "@/components/SentenceBar";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
+import { useFocusEffect } from '@react-navigation/native';
 import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
 import { GridGuest } from "./gridDisplayGuest";
 
@@ -23,10 +23,15 @@ const styles = StyleSheet.create({
   },
 });
 
-export default function Grid({selectedChild}: {selectedChild: any}) {
+interface GridProps {
+  selectedChild: any;
+}
+
+export default function Grid( {selectedChild} : GridProps) {
   const [words, setWords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sentence, setSentence] = useState<SentenceWord[]>([]);
+  const [preferredImages, setPreferredImages] = useState<ImageSourcePropType[]>([]);
 
   const addWord = (word: string, image: ImageSourcePropType) =>
     setSentence(prev => [...prev, { word, image }]);
@@ -40,20 +45,41 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
 
   // just for proof of concept right now
   // obviously we will change this once auth and profile management is implemented
-  let userId = 0;
+  let userId = selectedChild ? selectedChild.id : 0; // Default to 0 for guests
 
-  if (selectedChild) {
-    userId = 1; // Replace with actual user ID from selectedChild when available
+
+  useFocusEffect(
+    useCallback(() => {
+      if (selectedChild) {
+        console.log("Selected Child:", selectedChild);
+        fetchPreferredWords();
+      } else {
+        setLoading(false);
+        setSentence([]);
+      }
+    }, [selectedChild])
+  );
+
+  async function getPreferredWordImage(word: string): Promise<void> {
+    // Returns the image associated with the word
+    console.log(`Fetching image for word: ${word}`);
+
+    // fetching the best image from the arasaac api
+    const response = await fetch(`https://api.arasaac.org/api/pictograms/en/bestsearch/${word}`)
+    const data = await response.json();
+    if (data.length > 0) {
+        
+        // and if there is an image, use the _id field to get the image from the same api
+        console.log(`Image found for word "${word}": id = ${data[0]._id}`);
+        const imageUri = `https://api.arasaac.org/api/pictograms/${data[0]._id}`
+        setPreferredImages(prev => [...prev, { uri: imageUri }]);
+        
+    } else {
+        console.log(`No image found for word: ${word}`);
+        setPreferredImages(prev => [...prev, require('../../assets/images/placeholder.jpg')]);
+    }
   }
 
-  useEffect(() => {
-    if (selectedChild) {
-      console.log("Selected Child:", selectedChild);
-      fetchPreferredWords();
-    } else {
-      setLoading(false);
-    }
-  }, [selectedChild]);
 
   const fetchPreferredWords = async () => {
     try {
@@ -66,6 +92,11 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
       }
       setWords(data.preferred_words);
       console.log("Preferred words fetched:", data.preferred_words);
+      // Clear previous images before fetching new ones
+      setPreferredImages([]);
+      for (const word of data.preferred_words) {
+        await getPreferredWordImage(word);
+      }
     } catch (error) {
       console.error("Error fetching preferred words:", error);
     } finally {
@@ -90,7 +121,7 @@ export default function Grid({selectedChild}: {selectedChild: any}) {
     <View style={styles.container}>
       <SentenceBar words={sentence} onRemoveWord={removeWord} onClear={clearSentence} onSpeak={speakSentence} />
       <AACBoard onWordAdded={addWord} />
-      <PreferredWords words={words} onWordAdded={addWord} />
+      <PreferredWords words={words} images={preferredImages} onWordAdded={addWord} />
     </View>
   );
 }

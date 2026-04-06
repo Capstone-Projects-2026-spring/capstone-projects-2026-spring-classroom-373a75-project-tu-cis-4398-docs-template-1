@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, Pressable, TextInput } from "react-native";
-import { useRouter } from "expo-router";
-import { styles } from "../../styles/registerPageStyle";
+import { useRouter, useLocalSearchParams } from "expo-router";
+import { styles } from "../../styles/loginPageStyle";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RNPickerSelect from "react-native-picker-select";
 
@@ -10,6 +10,7 @@ export default function ChildRegisterScreen() {
   const [guardian, setGuardian] = useState("");
   const [admins, setAdmins] = useState<any[]>([]);
   const router = useRouter();
+  const params = useLocalSearchParams();
 
   useEffect(() => {
     const fetchAdmins = async () => {
@@ -24,13 +25,19 @@ export default function ChildRegisterScreen() {
     };
 
     fetchAdmins();
+
+    if (params.adminId) {
+      const adminId = Array.isArray(params.adminId) ? params.adminId[0] : params.adminId;
+      console.log("Received adminId from params:", adminId);
+      setGuardian(adminId);
+    }
   }, []);
 
   const createChild = async () => {
 
     try {
       // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/child/
-      const response = await fetch("http://loclhost:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
+      const response = await fetch("http://localhost:8000/api/register/child/", { //run server from backend folder using 'python manage.py runserver'
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -68,9 +75,9 @@ export default function ChildRegisterScreen() {
         onChangeText={setName}
       />
 
-      <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
+      {/* <View style={{ zIndex: 1000, width: "100%", elevation: 5 }}>
       <RNPickerSelect
-        onValueChange={(value) => setGuardian(value)}
+        onValueChange={(value) => { setGuardian(value); console.log("Selected Guardian:", value); }}
         items={admins.map((admin) => ({ label: admin.username, value: admin.id }))}
         placeholder={{ label: "Select Administrator", value: null }}
         style={{
@@ -99,21 +106,22 @@ export default function ChildRegisterScreen() {
           <Text style={{ fontSize: 18 }}>▼</Text>
         )}
       />
+      </View> */}
+      <View style={styles.buttonContainer}>
+        <Pressable
+          style={styles.loginButton}
+          onPress={createChild}
+        >
+          <Text style={styles.loginButtonText}>Create Account</Text>
+        </Pressable>
+
+        <Pressable
+          style={styles.loginButton}
+          onPress={() => router.back()}
+        >
+          <Text style={styles.loginButtonText}>Back</Text>
+        </Pressable>
       </View>
-
-      <Pressable
-        style={styles.button}
-        onPress={createChild}
-      >
-        <Text style={styles.buttonText}>Create Account</Text>
-      </Pressable>
-
-      <Pressable
-        style={styles.button}
-        onPress={() => router.back()}
-      >
-        <Text style={styles.buttonText}>Back to Profile Page</Text>
-      </Pressable>
 
     </View>
   );
