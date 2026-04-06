@@ -63,19 +63,28 @@ https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&u
 
 5. run ```eas login``` to login to your Expo account in your terminal
 
-6. Start the app
+6. Start the backend server (in a separate terminal)
+
+   ```bash
+   cd backend
+   python manage.py runserver
+   ```
+
+   (Use `python3` instead of `python` if needed)
+
+7. Start the app (in the original terminal)
 
    ```bash
    npx expo start
    ```
 
-7. In the output, you'll find options to open the app - ***Type s*** to run in Expo Go and then ***i*** if you want to run on iOS simulator.
+8. In the output, you'll find options to open the app - ***Type s*** to run in Expo Go and then ***i*** if you want to run on iOS simulator.
 
     * If you want to run on a seperate Android device, the qr code provided after step 7 can be scanned.
 
     * To run on as a web development, - ***Type s*** to run in Expo Go and then ***w*** .
 
-8. Press ***"control + c"*** to stop the simulation.
+9. Press ***"control + c"*** to stop the simulation.
 
 
 ## Collaborators

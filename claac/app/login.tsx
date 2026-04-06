@@ -48,12 +48,14 @@ export default function LoginScreen() {
       <Text style={styles.title}>Login</Text>
 
       <TextInput
+        testID="login-email-input"
         style={styles.input}
         placeholder="Email"
         onChangeText={setEmail}
       />
 
       <TextInput
+        testID="login-password-input"
         style={styles.input}
         placeholder="Password"
         secureTextEntry
@@ -61,6 +63,7 @@ export default function LoginScreen() {
       />
 
       <Pressable
+        testID="login-register-button"
         style={styles.registerButton}
         onPress={() => router.replace("/registration/adminReg")}
       >
@@ -71,6 +74,7 @@ export default function LoginScreen() {
 
       <View style={styles.buttonContainer}>
         <Pressable
+          testID="login-button"
           style={styles.loginButton}
           onPress={login}
         >
