@@ -47,7 +47,8 @@ const ROOM_CONTEXTS = {
     emoji: '🚿',
     arasaacId: 15905,
     color: '#54A0FF',
-    beaconId: 'A5A71902-2CFC-47BA-4220-661DA2DFD3AC',
+    beaconId: '7777772E-6B6B-6D63-6E2E-636F6D000002',
+    rssiThreshold: -60,
     suggestions: [
       { label: 'Toilet' },
       { label: 'Wash hands' },
@@ -67,9 +68,8 @@ const ROOM_CONTEXTS = {
     emoji: '🛏️',
     arasaacId: 33068,
     color: '#5F27CD',
-    beaconId: '76BD86D3-F85B-C47B-2F32-EA3B86D6AC22',
-    beaconMajor: 3838,
-    beaconMinor: 4949,
+    beaconId: '7777772E-6B6B-6D63-6E2E-636F6D000001',
+    rssiThreshold: -65,
     suggestions: [
       { label: 'Tired' },
       { label: 'Drink', arasaacId: '6061' },
@@ -92,7 +92,8 @@ const ROOM_CONTEXTS = {
     emoji: '🛋️',
     arasaacId: 33074,
     color: '#10AC84',
-    beaconId: 'beacon-livingroom-001',
+    beaconId: '6E4DF426-8278-4B65-94BA-EC2242693DAA',
+    rssiThreshold: -72,
     suggestions: [
       { label: 'Watch TV' },
       { label: 'Play' },
@@ -115,7 +116,8 @@ const ROOM_CONTEXTS = {
     emoji: '🏫',
     arasaacId: 33072,
     color: '#EE5A24',
-    beaconId: 'beacon-classroom-001',
+    beaconId: '426C7565-4368-6172-6D42-6561636F6E01',
+    rssiThreshold: -68,
     suggestions: [
       { label: 'Teacher' },
       { label: 'Question' },
@@ -138,7 +140,8 @@ const ROOM_CONTEXTS = {
     emoji: '🌳',
     arasaacId: 33064,
     color: '#2ECC71',
-    beaconId: 'beacon-outside-001',
+    beaconId: '426C7565-4368-6172-6D42-6561636F6E02',
+    rssiThreshold: -80,
     suggestions: [
       { label: 'Walk', arasaacId: '6044' },
       { label: 'Run', arasaacId: '6465' },
