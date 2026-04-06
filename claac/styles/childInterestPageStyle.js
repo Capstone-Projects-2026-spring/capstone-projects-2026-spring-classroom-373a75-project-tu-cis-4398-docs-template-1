@@ -1,6 +1,10 @@
 import {StyleSheet} from 'react-native';
 
 export const styles = StyleSheet.create({
+    scrollView: {
+        flex: 1,
+        backgroundColor: "#d2e6f8",
+    },
     container: {
         flex: 1,
         backgroundColor: "#d2e6f8",
