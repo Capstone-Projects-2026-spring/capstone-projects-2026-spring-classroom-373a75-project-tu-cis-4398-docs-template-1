@@ -144,6 +144,71 @@ const styles = StyleSheet.create({
   settingsMenuOptionSpaced: {
     marginTop: 10,
   },
+  settingsRadiusCard: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#e6e8ef',
+  },
+  settingsRadiusHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 10,
+  },
+  settingsRadiusValue: {
+    color: '#155e54',
+    fontWeight: '700',
+  },
+  settingsRadiusDescription: {
+    color: '#5a6178',
+    marginTop: 8,
+    lineHeight: 18,
+  },
+  settingsRadiusMeterRow: {
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 12,
+  },
+  settingsRadiusMeterSegment: {
+    flex: 1,
+    height: 8,
+    borderRadius: 999,
+    backgroundColor: '#d8dcea',
+  },
+  settingsRadiusMeterSegmentActive: {
+    backgroundColor: '#2a7c6f',
+  },
+  settingsRadiusControls: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 14,
+    gap: 12,
+  },
+  settingsRadiusButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 12,
+    backgroundColor: '#1a1a2e',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsRadiusButtonDisabled: {
+    opacity: 0.35,
+  },
+  settingsRadiusButtonText: {
+    color: '#fff',
+    fontWeight: '700',
+  },
+  settingsRadiusLabels: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  settingsRadiusCaption: {
+    color: '#5a6178',
+    fontWeight: '600',
+  },
   adminAccessOverlay: {
     marginTop: 28,
   },

@@ -58,7 +58,17 @@ function MainContent() {
   const { signOut, profile } = useAuth();
   const isAdmin = profile?.role === "admin";
 
-  const { currentRoom, allRooms, setRoomManually } = useLocationDetection();
+  const {
+    currentRoom,
+    allRooms,
+    roomDetectionRadius,
+    roomDetectionRadiusDescription,
+    roomDetectionRadiusLabel,
+    roomDetectionRadiusMax,
+    roomDetectionRadiusMin,
+    setRoomDetectionRadius,
+    setRoomManually,
+  } = useLocationDetection();
   const {
     analytics,
     clearAdminSession,
@@ -126,6 +136,20 @@ function MainContent() {
     setIsSettingsVisible(false);
     setIsLogsVisible(true);
   }, []);
+
+  const handleDecreaseRoomDetectionRadius = useCallback(() => {
+    setRoomDetectionRadius(roomDetectionRadius - 1);
+    logButtonPress('decrease_room_detection_radius', {
+      roomDetectionRadius: Math.max(roomDetectionRadiusMin, roomDetectionRadius - 1),
+    });
+  }, [logButtonPress, roomDetectionRadius, roomDetectionRadiusMin, setRoomDetectionRadius]);
+
+  const handleIncreaseRoomDetectionRadius = useCallback(() => {
+    setRoomDetectionRadius(roomDetectionRadius + 1);
+    logButtonPress('increase_room_detection_radius', {
+      roomDetectionRadius: Math.min(roomDetectionRadiusMax, roomDetectionRadius + 1),
+    });
+  }, [logButtonPress, roomDetectionRadius, roomDetectionRadiusMax, setRoomDetectionRadius]);
 
   const handleCloseLogs = useCallback(() => {
     setIsLogsVisible(false);
@@ -195,7 +219,14 @@ function MainContent() {
 
       <SettingsMenuOverlay
         visible={isSettingsVisible}
+        roomDetectionRadius={roomDetectionRadius}
+        roomDetectionRadiusDescription={roomDetectionRadiusDescription}
+        roomDetectionRadiusLabel={roomDetectionRadiusLabel}
+        roomDetectionRadiusMax={roomDetectionRadiusMax}
+        roomDetectionRadiusMin={roomDetectionRadiusMin}
         onClose={handleCloseSettings}
+        onDecreaseRoomDetectionRadius={handleDecreaseRoomDetectionRadius}
+        onIncreaseRoomDetectionRadius={handleIncreaseRoomDetectionRadius}
         onOpenAdminAnalytics={handleOpenAdminAnalytics}
         onViewLogs={handleOpenLogsFromSettings}
         uiScale={uiScale}
