@@ -22,16 +22,158 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#666',
   },
+  roomSwitchNoticeWrap: {
+    paddingHorizontal: 16,
+    marginBottom: 8,
+  },
+  roomSwitchNoticePill: {
+    alignSelf: 'center',
+    backgroundColor: '#1f7a6b',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  roomSwitchNoticeText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '700',
+  },
   viewLogsButton: {
     backgroundColor: '#1a1a2e',
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderRadius: 10,
   },
+  headerActions: {
+    flexDirection: 'column',
+    alignItems: 'flex-end',
+    gap: 6,
+  },
+  autoBeaconButton: {
+    backgroundColor: '#f0f0f0',
+    borderColor: '#d3d3d3',
+    borderWidth: 1,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 10,
+  },
+  autoBeaconButtonEnabled: {
+    backgroundColor: '#dff7f2',
+    borderColor: '#2a7c6f',
+  },
+  autoBeaconButtonText: {
+    color: '#555',
+    fontWeight: '600',
+    fontSize: 11,
+  },
+  autoBeaconButtonTextEnabled: {
+    color: '#155e54',
+  },
   viewLogsButtonText: {
     color: '#fff',
     fontWeight: '600',
     fontSize: 12,
+  },
+  settingsIconButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    backgroundColor: 'transparent',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsIconText: {
+    color: '#1a1a2e',
+    fontWeight: '700',
+  },
+  settingsBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(17, 18, 28, 0.55)',
+    paddingHorizontal: 16,
+    justifyContent: 'flex-start',
+    paddingTop: 56,
+  },
+  settingsOverlay: {
+    backgroundColor: '#f8f9fa',
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: '#e6e8ef',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.15,
+    shadowRadius: 14,
+    elevation: 7,
+  },
+  settingsHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 14,
+  },
+  settingsMenuTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    color: '#1a1a2e',
+  },
+  settingsCloseButton: {
+    backgroundColor: '#e7e7ef',
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  settingsCloseButtonText: {
+    color: '#1a1a2e',
+    fontWeight: '700',
+    fontSize: 16,
+  },
+  settingsMenuOption: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#e6e8ef',
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  settingsMenuOptionText: {
+    color: '#1a1a2e',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  settingsMenuOptionSpaced: {
+    marginTop: 10,
+  },
+  adminAccessOverlay: {
+    marginTop: 28,
+  },
+  adminAccessDescription: {
+    color: '#50556b',
+    marginBottom: 12,
+    lineHeight: 20,
+  },
+  adminAccessInput: {
+    backgroundColor: '#fff',
+    borderWidth: 1,
+    borderColor: '#d9ddea',
+    color: '#1a1a2e',
+  },
+  adminAccessErrorText: {
+    color: '#b42318',
+    marginTop: 10,
+    marginBottom: 2,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  adminAccessActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 10,
+    marginTop: 16,
+  },
+  adminAccessButton: {
+    minWidth: 92,
+    alignItems: 'center',
   },
   sentenceBar: {
     backgroundColor: '#fff',
@@ -46,11 +188,15 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   sentenceScroll: {
-    maxHeight: 40,
+    paddingVertical: 6,
   },
   sentenceContent: {
     alignItems: 'center',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 6,
+    rowGap: 6,
+    columnGap: 6,
   },
   sentencePlaceholder: {
     color: '#aaa',
@@ -95,6 +241,7 @@ const styles = StyleSheet.create({
   gridScroll: {
     flex: 1,
     marginTop: 12,
+  
   },
   grid: {
     flexDirection: 'row',
@@ -102,6 +249,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     gap: 10,
     paddingBottom: 12,
+    
+   
   },
   tile: {
     width: '30%',
@@ -228,6 +377,164 @@ const styles = StyleSheet.create({
   },
   logEntryLine: {
     fontSize: 13,
+    color: '#444',
+    marginBottom: 2,
+  },
+  analyticsSubtitle: {
+    color: '#666',
+    fontSize: 12,
+    marginTop: 2,
+  },
+  analyticsStatGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginBottom: 18,
+  },
+  analyticsStatCard: {
+    width: '47%',
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderColor: '#e6e8ef',
+  },
+  analyticsStatValue: {
+    color: '#1a1a2e',
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  analyticsStatLabel: {
+    color: '#666',
+    fontSize: 12,
+    marginTop: 4,
+  },
+  analyticsSection: {
+    marginBottom: 18,
+  },
+  analyticsSectionTitle: {
+    color: '#1a1a2e',
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 10,
+  },
+  analyticsEmptyText: {
+    color: '#666',
+    fontSize: 13,
+  },
+  analyticsRankRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginBottom: 8,
+    borderWidth: 1,
+    borderColor: '#e6e8ef',
+  },
+  analyticsRankLabel: {
+    color: '#1a1a2e',
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  analyticsRankValue: {
+    color: '#1a1a2e',
+    fontSize: 14,
+    fontWeight: '700',
+  },
+
+  beaconPanelWrap: {
+    flex: 1,
+    marginTop: 12,
+    paddingHorizontal: 12,
+    paddingBottom: 12,
+  },
+  beaconPanelHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  beaconPanelTitle: {
+    fontSize: 19,
+    fontWeight: '700',
+    color: '#1a1a2e',
+  },
+  beaconScanButton: {
+    backgroundColor: '#1a1a2e',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 10,
+  },
+  beaconScanButtonStop: {
+    backgroundColor: '#d64545',
+  },
+  beaconScanButtonText: {
+    color: '#fff',
+    fontWeight: '600',
+    fontSize: 12,
+  },
+  beaconPanelHint: {
+    fontSize: 12,
+    color: '#555',
+    marginBottom: 8,
+  },
+  beaconErrorText: {
+    fontSize: 12,
+    color: '#b00020',
+    marginBottom: 10,
+  },
+  beaconListScroll: {
+    flex: 1,
+  },
+  beaconList: {
+    gap: 10,
+    paddingBottom: 8,
+  },
+  beaconEmptyText: {
+    fontSize: 14,
+    color: '#666',
+    textAlign: 'center',
+    marginTop: 24,
+    paddingHorizontal: 18,
+  },
+  beaconCard: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.06,
+    shadowRadius: 5,
+    elevation: 2,
+  },
+  beaconCardTopRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+    gap: 8,
+  },
+  beaconName: {
+    flex: 1,
+    fontSize: 15,
+    fontWeight: '700',
+    color: '#1a1a2e',
+  },
+  beaconTag: {
+    fontSize: 11,
+    fontWeight: '700',
+    color: '#fff',
+    backgroundColor: '#2a7c6f',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  beaconMeta: {
+    fontSize: 12,
     color: '#444',
     marginBottom: 2,
   },
