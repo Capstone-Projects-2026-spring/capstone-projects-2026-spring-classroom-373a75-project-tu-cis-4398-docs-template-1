@@ -48,7 +48,7 @@ function mergeUniqueWords(primaryWords, secondaryWords) {
 
 // --- Main Application Content ---
 
-function MainContent({ navigation }) {
+function MainContent() {
   const [adminAccessCode, setAdminAccessCode] = useState("");
   const [isAdminAccessVisible, setIsAdminAccessVisible] = useState(false);
   const [isAdminAnalyticsVisible, setIsAdminAnalyticsVisible] = useState(false);
@@ -77,8 +77,7 @@ function MainContent({ navigation }) {
 
   const handleLogout = useCallback(async () => {
     await signOut();
-    navigation.replace("Login");
-  }, [signOut, navigation]);
+  }, [signOut]);
 
   const handleOpenSettings = useCallback(() => {
     logButtonPress("open_settings");
@@ -242,14 +241,16 @@ function AppNavigator() {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Navigator
+        key={user ? "authenticated" : "unauthenticated"}
+        screenOptions={{ headerShown: false }}
+      >
         {user ? (
           <Stack.Screen name="Main" component={MainContent} />
         ) : (
           <>
             <Stack.Screen name="Login" component={LoginScreen} />
             <Stack.Screen name="Register" component={RegisterScreen} />
-            <Stack.Screen name="Main" component={MainContent} />
           </>
         )}
       </Stack.Navigator>
