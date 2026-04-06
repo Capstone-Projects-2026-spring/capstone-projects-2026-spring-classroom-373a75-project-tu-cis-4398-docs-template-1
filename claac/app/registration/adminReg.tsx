@@ -13,8 +13,8 @@ export default function AdminRegisterScreen() {
   const createAdmin = async () => {
 
     try {
-      // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/admin/
-      const response = await fetch("http://localhost:8000/api/register/admin/", { //run server from backend folder using 'python manage.py runserver'
+      // local url - http://localhost:8000/api/register/admin/
+      const response = await fetch("https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/admin/", {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
