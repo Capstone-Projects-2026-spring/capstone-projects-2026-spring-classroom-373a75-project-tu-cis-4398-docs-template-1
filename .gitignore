@@ -61,3 +61,5 @@ db.sqlite3
 # secrets for kubernetes deployment (production)
 django-secret.yaml
 db-secret.yaml
+
+backend/venv
