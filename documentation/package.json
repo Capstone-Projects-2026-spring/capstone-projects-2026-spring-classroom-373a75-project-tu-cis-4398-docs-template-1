@@ -25,7 +25,7 @@
     "clsx": "^2.0.0",
     "docusaurus-plugin-remote-content": "^4.0.0",
     "docusaurus2-dotenv-2": "^1.4.1",
-    "plugin-image-zoom": "flexanalytics/plugin-image-zoom",
+    "plugin-image-zoom": "git+https://github.com/flexanalytics/plugin-image-zoom.git#8e1b866c79ed6d42cefc4c52f851f1dfd1d0c7de",
     "prism-react-renderer": "^2.3.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
