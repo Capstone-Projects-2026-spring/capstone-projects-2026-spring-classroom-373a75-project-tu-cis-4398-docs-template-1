@@ -76,12 +76,17 @@ export async function updateRoomRadius(roomId, radius) {
     .from(ROOMS_TABLE)
     .update({ radius })
     .eq('id', roomId)
-    .select(ROOM_SELECT)
-    .single();
+    .select(ROOM_SELECT);
 
   if (error) {
     throw error;
   }
 
-  return mapRoomRow(data);
+  if (!Array.isArray(data) || data.length !== 1) {
+    throw new Error(
+      'Unable to save beacon radius. Confirm the room exists and that Supabase row-level policies allow updates for this client.'
+    );
+  }
+
+  return mapRoomRow(data[0]);
 }

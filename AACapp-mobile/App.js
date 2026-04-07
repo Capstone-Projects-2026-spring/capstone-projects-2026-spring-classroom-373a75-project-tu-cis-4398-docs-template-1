@@ -63,8 +63,10 @@ function MainContent() {
   const {
     currentRoom,
     allRooms,
+    beaconDistancesByRoomId,
     clearRoomRadiusSaveError,
     roomRadiusSaveError,
+    roomRadiusSaveSuccessMessage,
     saveRoomRadius,
     savingRoomRadiusId,
     setRoomManually,
@@ -226,7 +228,9 @@ function MainContent() {
       <AdminBeaconRadiusModal
         visible={isBeaconRadiusVisible}
         rooms={allRooms}
+        beaconDistancesByRoomId={beaconDistancesByRoomId}
         errorMessage={roomRadiusSaveError}
+        successMessage={roomRadiusSaveSuccessMessage}
         savingRoomId={savingRoomRadiusId}
         onClose={handleCloseBeaconRadiusSettings}
         onSaveRoomRadius={saveRoomRadius}

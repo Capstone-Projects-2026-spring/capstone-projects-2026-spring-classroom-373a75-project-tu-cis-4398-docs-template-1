@@ -26,6 +26,14 @@ function formatRadius(value) {
   return `${roundRadius(value)} m`;
 }
 
+function formatDetectedDistance(value) {
+  if (!Number.isFinite(value) || value <= 0) {
+    return 'Unavailable';
+  }
+
+  return `${roundRadius(value)} m`;
+}
+
 function normalizeRadius(value) {
   const parsed = Number.parseFloat(String(value));
   if (!Number.isFinite(parsed) || parsed <= 0) {
@@ -36,6 +44,7 @@ function normalizeRadius(value) {
 }
 
 function BeaconRoomCard({
+  detectedDistance,
   draftValue,
   isSaving,
   room,
@@ -58,6 +67,9 @@ function BeaconRoomCard({
       <View style={styles.adminBeaconValueWrap}>
         <Text style={[styles.adminBeaconValue, { fontSize: Math.round(28 * uiScale) }]}>
           {formatRadius(draftValue)}
+        </Text>
+        <Text style={[styles.analyticsSubtitle, { fontSize: Math.round(13 * uiScale) }]}>
+          Current detected distance: {formatDetectedDistance(detectedDistance)}
         </Text>
         <Text style={[styles.settingsRadiusDescription, { fontSize: Math.round(13 * uiScale) }]}>
           Treat this room as in range when the beacon distance is at or below this value.
@@ -111,9 +123,11 @@ function BeaconRoomCard({
 }
 
 export default function AdminBeaconRadiusModal({
+  beaconDistancesByRoomId,
   visible,
   rooms,
   errorMessage,
+  successMessage,
   savingRoomId,
   onClose,
   onSaveRoomRadius,
@@ -167,6 +181,10 @@ export default function AdminBeaconRadiusModal({
             </Pressable>
           </View>
 
+          {successMessage ? (
+            <Text style={styles.adminAccessSuccessText}>{successMessage}</Text>
+          ) : null}
+
           {errorMessage ? (
             <Text style={styles.adminAccessErrorText}>{errorMessage}</Text>
           ) : null}
@@ -182,6 +200,7 @@ export default function AdminBeaconRadiusModal({
               contentContainerStyle={styles.logsListContent}
               renderItem={({ item }) => (
                 <BeaconRoomCard
+                  detectedDistance={beaconDistancesByRoomId[item.id]}
                   room={item}
                   draftValue={drafts[item.id] ?? MIN_RADIUS}
                   isSaving={savingRoomId === item.id}

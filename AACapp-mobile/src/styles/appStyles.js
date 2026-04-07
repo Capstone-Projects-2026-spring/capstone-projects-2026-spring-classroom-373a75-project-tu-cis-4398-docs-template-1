@@ -230,6 +230,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
   },
+  adminAccessSuccessText: {
+    color: '#157347',
+    marginTop: 10,
+    marginBottom: 2,
+    fontSize: 12,
+    fontWeight: '600',
+  },
   adminAccessActions: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
