@@ -1,8 +1,8 @@
 import {
-  FlatList,
   Platform,
   Pressable,
   SafeAreaView,
+  ScrollView,
   StatusBar,
   Text,
   View,
@@ -100,40 +100,44 @@ export default function AdminAnalyticsModal({
 
           {errorMessage ? <Text style={styles.adminAccessErrorText}>{errorMessage}</Text> : null}
 
-          <View style={styles.analyticsStatGrid}>
-            <StatCard label="Interactions" value={totals.interactions} />
-            <StatCard label="Devices" value={totals.devices} />
-            <StatCard label="Rooms" value={totals.rooms} />
-            <StatCard label="Buttons" value={totals.buttons} />
-          </View>
+          <ScrollView
+            contentContainerStyle={styles.logsListContent}
+            showsVerticalScrollIndicator={false}
+          >
+            <View style={styles.analyticsStatGrid}>
+              <StatCard label="Interactions" value={totals.interactions} />
+              <StatCard label="Devices" value={totals.devices} />
+              <StatCard label="Rooms" value={totals.rooms} />
+              <StatCard label="Buttons" value={totals.buttons} />
+            </View>
 
-          <RankedList
-            title="Top Buttons"
-            emptyLabel="No interaction data in the selected window."
-            items={topButtons}
-            renderLabel={(item) => item.buttonName}
-          />
+            <RankedList
+              title="Top Buttons"
+              emptyLabel="No interaction data in the selected window."
+              items={topButtons}
+              renderLabel={(item) => item.buttonName}
+            />
 
-          <RankedList
-            title="Top Rooms"
-            emptyLabel="No room activity recorded yet."
-            items={topRooms}
-            renderLabel={(item) => item.roomLabel}
-          />
+            <RankedList
+              title="Top Rooms"
+              emptyLabel="No room activity recorded yet."
+              items={topRooms}
+              renderLabel={(item) => item.roomLabel}
+            />
 
-          <View style={styles.analyticsSection}>
-            <Text style={styles.analyticsSectionTitle}>Recent Activity</Text>
-            {recentLogs.length === 0 ? (
-              <Text style={styles.analyticsEmptyText}>No recent interactions found.</Text>
-            ) : (
-              <FlatList
-                data={recentLogs}
-                keyExtractor={(item, index) => `${item.id ?? item.pressedAt}-${index}`}
-                contentContainerStyle={styles.logsListContent}
-                renderItem={renderRecentLog}
-              />
-            )}
-          </View>
+            <View style={styles.analyticsSection}>
+              <Text style={styles.analyticsSectionTitle}>Recent Activity</Text>
+              {recentLogs.length === 0 ? (
+                <Text style={styles.analyticsEmptyText}>No recent interactions found.</Text>
+              ) : (
+                recentLogs.map((item, index) => (
+                  <View key={`${item.id ?? item.pressedAt}-${index}`}>
+                    {renderRecentLog({ item })}
+                  </View>
+                ))
+              )}
+            </View>
+          </ScrollView>
         </View>
       </SafeAreaView>
     </View>
