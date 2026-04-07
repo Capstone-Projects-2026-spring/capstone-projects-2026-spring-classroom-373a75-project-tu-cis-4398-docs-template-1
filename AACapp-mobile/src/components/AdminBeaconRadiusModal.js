@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   FlatList,
-  Modal,
   Platform,
   Pressable,
   SafeAreaView,
@@ -165,8 +164,12 @@ export default function AdminBeaconRadiusModal({
     await onSaveRoomRadius(room.id, normalizeRadius(drafts[room.id]));
   };
 
+  if (!visible) {
+    return null;
+  }
+
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+    <View style={styles.screenOverlay}>
       <SafeAreaView style={styles.logsModalSafeArea}>
         <View style={[styles.logsModalContainer, { paddingTop: topPadding }]}>
           <View style={styles.logsHeaderRow}>
@@ -214,6 +217,6 @@ export default function AdminBeaconRadiusModal({
           )}
         </View>
       </SafeAreaView>
-    </Modal>
+    </View>
   );
 }
