@@ -106,6 +106,16 @@ const styles = StyleSheet.create({
     left: 0,
     backgroundColor: 'rgba(17, 18, 28, 0.55)',
   },
+  screenOverlay: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    backgroundColor: '#F8F9FA',
+    zIndex: 1100,
+    elevation: 1100,
+  },
   settingsOverlay: {
     backgroundColor: '#f8f9fa',
     borderRadius: 18,

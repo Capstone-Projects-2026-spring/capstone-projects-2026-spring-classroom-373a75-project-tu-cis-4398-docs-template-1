@@ -1,6 +1,5 @@
 import {
   FlatList,
-  Modal,
   Platform,
   Pressable,
   SafeAreaView,
@@ -68,8 +67,12 @@ export default function AdminAnalyticsModal({
   const topButtons = analytics?.topButtons ?? [];
   const topRooms = analytics?.topRooms ?? [];
 
+  if (!visible) {
+    return null;
+  }
+
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+    <View style={styles.screenOverlay}>
       <SafeAreaView style={styles.logsModalSafeArea}>
         <View style={[styles.logsModalContainer, { paddingTop: topPadding }]}>
           <View style={styles.logsHeaderRow}>
@@ -133,6 +136,6 @@ export default function AdminAnalyticsModal({
           </View>
         </View>
       </SafeAreaView>
-    </Modal>
+    </View>
   );
 }
