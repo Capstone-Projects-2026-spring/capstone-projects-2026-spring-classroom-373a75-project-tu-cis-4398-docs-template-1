@@ -2,18 +2,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { NativeModules, NativeEventEmitter, PermissionsAndroid, Platform } from 'react-native';
 import { getAllRooms } from '../data/roomContexts';
-import { fetchRoomsWithSuggestions } from '../services/roomRepository';
+import { fetchRoomsWithSuggestions, updateRoomRadius } from '../services/roomRepository';
 
 const { BLEBeaconModule } = NativeModules;
-
-const BEACON_ROOM_MAP = [
-  { major: 1, minor: 1, roomId: 'bedroom' },
-  { major: 1, minor: 2, roomId: 'kitchen' },
-  { major: 1, minor: 3, roomId: 'bathroom' },
-  { major: 1, minor: 4, roomId: 'living_room' },
-  { major: 3838, minor: 4949, roomId: 'classroom' },
-  { major: 3839, minor: 4948, roomId: 'outside' },
-];
 
 const ROOM_RADIUS_STORAGE_KEY = 'roomDetectionRadius';
 const DEFAULT_ROOM_RADIUS = 3;
@@ -51,12 +42,37 @@ export function getRssiThresholdForRoomRadius(roomRadius) {
   return getRoomRadiusPreset(roomRadius).rssiThreshold;
 }
 
-function beaconToRoomId(major, minor, rssi, rssiThreshold) {
-  if (rssi < rssiThreshold) return null;
+function normalizeBeaconId(value) {
+  return String(value || '').trim().toLowerCase();
+}
 
-  return BEACON_ROOM_MAP.find(
-    (entry) => entry.major === major && entry.minor === minor
-  )?.roomId ?? null;
+function getConfiguredRadius(room) {
+  if (!room || room.radius == null || room.radius === '') {
+    return null;
+  }
+
+  const parsed = Number.parseFloat(String(room.radius));
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+function estimateDistance(rssi, txPower) {
+  if (!Number.isFinite(rssi) || !Number.isFinite(txPower)) {
+    return null;
+  }
+
+  return Math.pow(10, (txPower - rssi) / 20);
+}
+
+function findRoomByBeaconId(rooms, beaconId) {
+  const normalizedBeaconId = normalizeBeaconId(beaconId);
+
+  if (!normalizedBeaconId) {
+    return null;
+  }
+
+  return (
+    rooms.find((room) => normalizeBeaconId(room.beaconId) === normalizedBeaconId) ?? null
+  );
 }
 
 async function requestBLEPermissions() {
@@ -78,6 +94,8 @@ export default function useLocationDetection() {
   const [allRooms, setAllRooms] = useState(getAllRooms);
   const [detectionMode, setDetectionMode] = useState('manual');
   const [roomDetectionRadius, setRoomDetectionRadiusState] = useState(DEFAULT_ROOM_RADIUS);
+  const [roomRadiusSaveError, setRoomRadiusSaveError] = useState('');
+  const [savingRoomRadiusId, setSavingRoomRadiusId] = useState(null);
   const allRoomsRef = useRef(allRooms);
   const hasLoadedStoredRadiusRef = useRef(false);
   const roomDetectionPreset = getRoomRadiusPreset(roomDetectionRadius);
@@ -175,19 +193,33 @@ export default function useLocationDetection() {
       let bestRSSI = -Infinity;
 
       ids.forEach((uuid) => {
-        const { rssis, major, minor } = devices[uuid];
+        const { distances, major, minor, rssis, txPower } = devices[uuid];
         const avg = rssis.reduce((sum, value) => sum + value, 0) / rssis.length;
-        const roomId = beaconToRoomId(major, minor, avg, rssiThreshold);
-        const tag = roomId ? roomId : 'unknown';
+        const room = findRoomByBeaconId(allRoomsRef.current, uuid);
+        const radius = getConfiguredRadius(room);
+        const avgDistance =
+          distances.length > 0
+            ? distances.reduce((sum, value) => sum + value, 0) / distances.length
+            : null;
+        const isInRange =
+          room &&
+          (radius != null && avgDistance != null
+            ? avgDistance <= radius
+            : avg >= rssiThreshold);
+        const tag = room ? room.label : 'unknown';
 
         console.log(
           `[BLE] ${tag} | uuid=${uuid} major=${major} minor=${minor}` +
-          ` avg=${avg.toFixed(1)}dBm n=${rssis.length}`
+          ` avg=${avg.toFixed(1)}dBm n=${rssis.length}` +
+          (avgDistance != null ? ` distance=${avgDistance.toFixed(2)}m` : '') +
+          (radius != null ? ` radius=${radius}m` : '') +
+          (Number.isFinite(txPower) ? ` tx=${txPower}` : '') +
+          ` ${isInRange ? '✔' : '✖'}`
         );
 
-        if (roomId && avg > bestRSSI) {
+        if (room && isInRange && avg > bestRSSI) {
           bestRSSI = avg;
-          bestRoomId = roomId;
+          bestRoomId = room.id;
         }
       });
 
@@ -213,15 +245,34 @@ export default function useLocationDetection() {
 
       const emitter = new NativeEventEmitter(BLEBeaconModule);
       listeners = [
-        emitter.addListener('onBeaconDetected', ({ uuid, major, minor, rssi }) => {
-          if (rssi < rssiThreshold) return;
+        emitter.addListener('onBeaconDetected', ({ distance, major, minor, rssi, txPower, uuid }) => {
+          if (!Number.isFinite(rssi)) return;
 
           if (!windowData.current[uuid]) {
-            windowData.current[uuid] = { rssis: [], major, minor };
+            windowData.current[uuid] = {
+              distances: [],
+              major,
+              minor,
+              rssis: [],
+              txPower,
+            };
             console.log(`[BLE] New beacon this window: uuid=${uuid} major=${major} minor=${minor}`);
           }
 
           windowData.current[uuid].rssis.push(rssi);
+
+          if (Number.isFinite(txPower)) {
+            windowData.current[uuid].txPower = txPower;
+          }
+
+          const nextDistance =
+            Number.isFinite(distance) && distance > 0
+              ? distance
+              : estimateDistance(rssi, txPower);
+
+          if (Number.isFinite(nextDistance) && nextDistance > 0) {
+            windowData.current[uuid].distances.push(nextDistance);
+          }
         }),
         emitter.addListener('onBeaconError', ({ message }) => {
           console.warn('[BLE]', message);
@@ -254,8 +305,34 @@ export default function useLocationDetection() {
     setRoomDetectionRadiusState(clampRoomRadius(nextRadius));
   }, []);
 
+  const saveRoomRadius = useCallback(async (roomId, radius) => {
+    setRoomRadiusSaveError('');
+    setSavingRoomRadiusId(roomId);
+
+    try {
+      const updatedRoom = await updateRoomRadius(roomId, radius);
+
+      setAllRooms((prevRooms) =>
+        prevRooms.map((room) => (room.id === roomId ? updatedRoom : room))
+      );
+      setCurrentRoom((prevRoom) => (prevRoom?.id === roomId ? updatedRoom : prevRoom));
+
+      return updatedRoom;
+    } catch (error) {
+      setRoomRadiusSaveError(error?.message || 'Failed to save beacon radius.');
+      return null;
+    } finally {
+      setSavingRoomRadiusId(null);
+    }
+  }, []);
+
+  const clearRoomRadiusSaveError = useCallback(() => {
+    setRoomRadiusSaveError('');
+  }, []);
+
   return {
     allRooms,
+    clearRoomRadiusSaveError,
     currentRoom,
     detectionMode,
     roomDetectionRadius,
@@ -263,6 +340,9 @@ export default function useLocationDetection() {
     roomDetectionRadiusLabel: roomDetectionPreset.label,
     roomDetectionRadiusMax: ROOM_RADIUS_PRESETS[ROOM_RADIUS_PRESETS.length - 1].value,
     roomDetectionRadiusMin: ROOM_RADIUS_PRESETS[0].value,
+    roomRadiusSaveError,
+    saveRoomRadius,
+    savingRoomRadiusId,
     setRoomDetectionRadius,
     setRoomManually,
   };

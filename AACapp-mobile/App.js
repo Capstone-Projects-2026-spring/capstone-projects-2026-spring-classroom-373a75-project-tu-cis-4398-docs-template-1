@@ -18,6 +18,7 @@ import useInteractionLogger from "./src/hooks/useInteractionLogger";
 // Components
 import AdminAccessModal from "./src/components/AdminAccessModal";
 import AdminAnalyticsModal from "./src/components/AdminAnalyticsModal";
+import AdminBeaconRadiusModal from "./src/components/AdminBeaconRadiusModal";
 import RoomSelector from "./src/components/RoomSelector";
 import AppHeader from "./src/components/AppHeader";
 import SettingsMenuOverlay from "./src/components/SettingsMenuOverlay";
@@ -52,6 +53,7 @@ function MainContent() {
   const [adminAccessCode, setAdminAccessCode] = useState("");
   const [isAdminAccessVisible, setIsAdminAccessVisible] = useState(false);
   const [isAdminAnalyticsVisible, setIsAdminAnalyticsVisible] = useState(false);
+  const [isBeaconRadiusVisible, setIsBeaconRadiusVisible] = useState(false);
   const [isLogsVisible, setIsLogsVisible] = useState(false);
   const [isSettingsVisible, setIsSettingsVisible] = useState(false);
   const { width, height } = useWindowDimensions();
@@ -61,12 +63,10 @@ function MainContent() {
   const {
     currentRoom,
     allRooms,
-    roomDetectionRadius,
-    roomDetectionRadiusDescription,
-    roomDetectionRadiusLabel,
-    roomDetectionRadiusMax,
-    roomDetectionRadiusMin,
-    setRoomDetectionRadius,
+    clearRoomRadiusSaveError,
+    roomRadiusSaveError,
+    saveRoomRadius,
+    savingRoomRadiusId,
     setRoomManually,
   } = useLocationDetection();
   const {
@@ -103,6 +103,17 @@ function MainContent() {
     setIsAdminAccessVisible(true);
   }, []);
 
+  const handleOpenBeaconRadiusSettings = useCallback(() => {
+    clearRoomRadiusSaveError();
+    setIsSettingsVisible(false);
+    setIsBeaconRadiusVisible(true);
+  }, [clearRoomRadiusSaveError]);
+
+  const handleCloseBeaconRadiusSettings = useCallback(() => {
+    clearRoomRadiusSaveError();
+    setIsBeaconRadiusVisible(false);
+  }, [clearRoomRadiusSaveError]);
+
   const handleCloseAdminAccess = useCallback(() => {
     clearAdminSession();
     setIsAdminAccessVisible(false);
@@ -136,20 +147,6 @@ function MainContent() {
     setIsSettingsVisible(false);
     setIsLogsVisible(true);
   }, []);
-
-  const handleDecreaseRoomDetectionRadius = useCallback(() => {
-    setRoomDetectionRadius(roomDetectionRadius - 1);
-    logButtonPress('decrease_room_detection_radius', {
-      roomDetectionRadius: Math.max(roomDetectionRadiusMin, roomDetectionRadius - 1),
-    });
-  }, [logButtonPress, roomDetectionRadius, roomDetectionRadiusMin, setRoomDetectionRadius]);
-
-  const handleIncreaseRoomDetectionRadius = useCallback(() => {
-    setRoomDetectionRadius(roomDetectionRadius + 1);
-    logButtonPress('increase_room_detection_radius', {
-      roomDetectionRadius: Math.min(roomDetectionRadiusMax, roomDetectionRadius + 1),
-    });
-  }, [logButtonPress, roomDetectionRadius, roomDetectionRadiusMax, setRoomDetectionRadius]);
 
   const handleCloseLogs = useCallback(() => {
     setIsLogsVisible(false);
@@ -219,16 +216,20 @@ function MainContent() {
 
       <SettingsMenuOverlay
         visible={isSettingsVisible}
-        roomDetectionRadius={roomDetectionRadius}
-        roomDetectionRadiusDescription={roomDetectionRadiusDescription}
-        roomDetectionRadiusLabel={roomDetectionRadiusLabel}
-        roomDetectionRadiusMax={roomDetectionRadiusMax}
-        roomDetectionRadiusMin={roomDetectionRadiusMin}
         onClose={handleCloseSettings}
-        onDecreaseRoomDetectionRadius={handleDecreaseRoomDetectionRadius}
-        onIncreaseRoomDetectionRadius={handleIncreaseRoomDetectionRadius}
+        onOpenBeaconRadiusSettings={handleOpenBeaconRadiusSettings}
         onOpenAdminAnalytics={handleOpenAdminAnalytics}
         onViewLogs={handleOpenLogsFromSettings}
+        uiScale={uiScale}
+      />
+
+      <AdminBeaconRadiusModal
+        visible={isBeaconRadiusVisible}
+        rooms={allRooms}
+        errorMessage={roomRadiusSaveError}
+        savingRoomId={savingRoomRadiusId}
+        onClose={handleCloseBeaconRadiusSettings}
+        onSaveRoomRadius={saveRoomRadius}
         uiScale={uiScale}
       />
 

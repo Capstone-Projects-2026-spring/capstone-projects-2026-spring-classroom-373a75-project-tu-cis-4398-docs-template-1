@@ -18,6 +18,7 @@ jest.mock('../src/data/roomContexts', () => ({
 
 jest.mock('../src/services/roomRepository', () => ({
   fetchRoomsWithSuggestions: jest.fn(async () => []),
+  updateRoomRadius: jest.fn(async (roomId, radius) => ({ id: roomId, label: 'Kitchen', radius })),
 }));
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
@@ -135,5 +136,21 @@ describe('useLocationDetection', () => {
     expect(getRssiThresholdForRoomRadius(1)).toBe(-75);
     expect(getRssiThresholdForRoomRadius(3)).toBe(-85);
     expect(getRssiThresholdForRoomRadius(5)).toBe(-95);
+  });
+
+  test('saveRoomRadius updates the active room list immediately after a successful save', async () => {
+    const { result } = renderHook(() => useLocationDetection());
+
+    await waitFor(() => {
+      expect(AsyncStorage.getItem).toHaveBeenCalled();
+    });
+
+    let savedRoom;
+    await act(async () => {
+      savedRoom = await result.current.saveRoomRadius('kitchen', 2.5);
+    });
+
+    expect(savedRoom.radius).toBe(2.5);
+    expect(result.current.allRooms.find((room) => room.id === 'kitchen')?.radius).toBe(2.5);
   });
 });

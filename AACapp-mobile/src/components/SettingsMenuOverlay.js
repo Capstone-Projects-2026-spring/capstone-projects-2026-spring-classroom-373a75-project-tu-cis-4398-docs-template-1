@@ -3,23 +3,12 @@ import styles from '../styles/appStyles';
 
 export default function SettingsMenuOverlay({
   visible,
-  roomDetectionRadius,
-  roomDetectionRadiusDescription,
-  roomDetectionRadiusLabel,
-  roomDetectionRadiusMax = 5,
-  roomDetectionRadiusMin = 1,
   onClose,
-  onDecreaseRoomDetectionRadius,
-  onIncreaseRoomDetectionRadius,
+  onOpenBeaconRadiusSettings,
   onOpenAdminAnalytics,
   onViewLogs,
   uiScale = 1,
 }) {
-  const radiusSegments = Array.from(
-    { length: roomDetectionRadiusMax - roomDetectionRadiusMin + 1 },
-    (_, index) => roomDetectionRadiusMin + index
-  );
-
   return (
     <Modal
       visible={visible}
@@ -66,16 +55,21 @@ export default function SettingsMenuOverlay({
                 paddingVertical: Math.round(12 * uiScale),
               },
             ]}
-            onPress={onViewLogs}
+            onPress={onOpenBeaconRadiusSettings}
             accessibilityRole="button"
-            accessibilityLabel="View interaction logs"
+            accessibilityLabel="Open beacon radius settings"
           >
-            <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>View Logs</Text>
+            <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>
+              Beacon Radii
+            </Text>
+            <Text style={[styles.settingsRadiusDescription, { fontSize: Math.round(13 * uiScale) }]}>
+              Adjust each room beacon's in-range distance.
+            </Text>
           </Pressable>
 
-          <View
+          <Pressable
             style={[
-              styles.settingsRadiusCard,
+              styles.settingsMenuOption,
               styles.settingsMenuOptionSpaced,
               {
                 borderRadius: Math.round(12 * uiScale),
@@ -83,68 +77,12 @@ export default function SettingsMenuOverlay({
                 paddingVertical: Math.round(12 * uiScale),
               },
             ]}
+            onPress={onViewLogs}
+            accessibilityRole="button"
+            accessibilityLabel="View interaction logs"
           >
-            <View style={styles.settingsRadiusHeaderRow}>
-              <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>
-                Room Detection Range
-              </Text>
-              <Text style={[styles.settingsRadiusValue, { fontSize: Math.round(14 * uiScale) }]}>
-                {roomDetectionRadiusLabel}
-              </Text>
-            </View>
-
-            <Text style={[styles.settingsRadiusDescription, { fontSize: Math.round(13 * uiScale) }]}>
-              {roomDetectionRadiusDescription}
-            </Text>
-
-            <View style={styles.settingsRadiusMeterRow}>
-              {radiusSegments.map((segmentValue) => {
-                const isActive = segmentValue <= roomDetectionRadius;
-                return (
-                  <View
-                    key={segmentValue}
-                    style={[
-                      styles.settingsRadiusMeterSegment,
-                      isActive && styles.settingsRadiusMeterSegmentActive,
-                    ]}
-                  />
-                );
-              })}
-            </View>
-
-            <View style={styles.settingsRadiusControls}>
-              <Pressable
-                style={[
-                  styles.settingsRadiusButton,
-                  roomDetectionRadius <= roomDetectionRadiusMin && styles.settingsRadiusButtonDisabled,
-                ]}
-                onPress={onDecreaseRoomDetectionRadius}
-                disabled={roomDetectionRadius <= roomDetectionRadiusMin}
-                accessibilityRole="button"
-                accessibilityLabel="Make room detection range smaller"
-              >
-                <Text style={[styles.settingsRadiusButtonText, { fontSize: Math.round(18 * uiScale) }]}>-</Text>
-              </Pressable>
-
-              <View style={styles.settingsRadiusLabels}>
-                <Text style={[styles.settingsRadiusCaption, { fontSize: Math.round(12 * uiScale) }]}>Smaller</Text>
-                <Text style={[styles.settingsRadiusCaption, { fontSize: Math.round(12 * uiScale) }]}>Larger</Text>
-              </View>
-
-              <Pressable
-                style={[
-                  styles.settingsRadiusButton,
-                  roomDetectionRadius >= roomDetectionRadiusMax && styles.settingsRadiusButtonDisabled,
-                ]}
-                onPress={onIncreaseRoomDetectionRadius}
-                disabled={roomDetectionRadius >= roomDetectionRadiusMax}
-                accessibilityRole="button"
-                accessibilityLabel="Make room detection range larger"
-              >
-                <Text style={[styles.settingsRadiusButtonText, { fontSize: Math.round(18 * uiScale) }]}>+</Text>
-              </Pressable>
-            </View>
-          </View>
+            <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>View Logs</Text>
+          </Pressable>
 
           <Pressable
             style={[

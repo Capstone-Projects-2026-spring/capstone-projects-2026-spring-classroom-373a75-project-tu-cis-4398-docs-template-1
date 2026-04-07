@@ -510,6 +510,60 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '700',
   },
+  adminBeaconCard: {
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#e6e8ef',
+  },
+  adminBeaconCardHeader: {
+    marginBottom: 10,
+  },
+  adminBeaconHeaderCopy: {
+    flex: 1,
+    paddingRight: 12,
+  },
+  adminBeaconValueWrap: {
+    alignItems: 'center',
+    backgroundColor: '#f3f6fb',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 16,
+  },
+  adminBeaconValue: {
+    color: '#1a1a2e',
+    fontWeight: '700',
+  },
+  adminBeaconStepperRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 14,
+    gap: 12,
+  },
+  adminBeaconStepButton: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    backgroundColor: '#1a1a2e',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  adminBeaconStepButtonText: {
+    color: '#fff',
+    fontSize: 24,
+    fontWeight: '700',
+  },
+  adminBeaconStepLabels: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  adminBeaconSaveButtonFull: {
+    marginTop: 14,
+    alignItems: 'center',
+  },
 
   beaconPanelWrap: {
     flex: 1,
