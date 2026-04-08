@@ -74,5 +74,15 @@ export const styles = StyleSheet.create({
     color: "#fff",
     fontSize: 20,
     fontWeight: "500",
+  },
+
+  errorText: {
+    width: "50%",
+    color: "#b00020",
+    fontSize: 13,
+    marginTop: -14,
+    marginBottom: 10,
   }
+
+  
 });

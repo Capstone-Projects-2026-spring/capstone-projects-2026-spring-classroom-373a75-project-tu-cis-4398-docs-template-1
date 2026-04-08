@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useRouter } from "expo-router";
@@ -7,11 +7,55 @@ import { styles } from "../../styles/loginPageStyle";
 export default function AdminRegisterScreen() {
 
   const [username, setName] = useState("");
+  const [validUsername, setValidUsername] = useState(false);
   const [email, setEmail] = useState("");
+  const [validEmail, setValidEmail] = useState(false);
   const [password, setPassword] = useState("");
+  const [validPassword, setValidPassword] = useState(false);
   const router = useRouter();
+
+  const PWD_REGEX = /^^(?=.*[a-zA-Z])(?=.*[0-9]).{8,24}$$/;
+  const EMAIL_REGEX = /^[a-zA-Z0-9._]+@(?:[a-zA-Z0-9]+\.)+[A-Za-z]+$/;
+
+  useEffect(() => {
+    setValidEmail(EMAIL_REGEX.test(email)); //check if email is valid
+  }, [email]);
+
+  useEffect(() => {
+    setValidPassword(PWD_REGEX.test(password)); //check if password is valid
+  }, [password]);
+
+  useEffect(() => {
+    setValidUsername(username.length > 0); //check if username is valid
+  }, [username]);
+
   const createAdmin = async () => {
 
+    if (!validEmail || !validPassword || !validUsername) {
+      if (!validEmail && !validPassword && !validUsername) {
+        alert("Invalid email format, password must be 8-24 characters and include letters and numbers, and username cannot be empty");
+      }
+      else if (!validEmail && !validPassword) {
+        alert("Invalid email format and password must be 8-24 characters and include letters and numbers");
+      }
+      else if (!validEmail && !validUsername) {
+        alert("Invalid email format and username cannot be empty");
+      }
+      else if (!validPassword && !validUsername) {
+        alert("Password must be 8-24 characters and include letters and numbers, and username cannot be empty");
+      }
+      else if (!validEmail) {
+        alert("Invalid email format");
+      }
+      else if (!validPassword) {
+        alert("Password must be 8-24 characters and include letters and numbers");
+      }
+      else if (!validUsername) {
+        alert("Username cannot be empty");
+      }
+      return;
+    }
+    
     try {
       // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/register/admin/
       const response = await fetch("http://localhost:8000/api/register/admin/", { //run server from backend folder using 'python manage.py runserver'
