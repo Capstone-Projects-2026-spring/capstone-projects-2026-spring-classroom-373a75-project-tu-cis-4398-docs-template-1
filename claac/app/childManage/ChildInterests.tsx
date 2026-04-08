@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, Pressable, ScrollView } from "react-native";
+import { View, Text, Pressable } from "react-native";
 import { useRouter, router, useLocalSearchParams } from "expo-router";
 import { styles } from "../../styles/childInterestPageStyle";
 
@@ -7,13 +7,13 @@ const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books", "le
 
 const INTEREST_WORD_MAP: Record<string, string[]> = {
     doll: ["doll", "toy"],
-    cat: ["cat", "scratch"],
-    cars: ["car", "truck", "sports car"],
-    sports: ["team", "game", "basketball"],
+    cat: ["cat", "kitten"],
+    cars: ["car", "truck", "racecar"],
+    sports: ["ball", "game", "team"],
     music: ["song", "sing", "dance"],
     books: ["book", "story", "read"],
     lego: ["lego", "blocks", "build"],
-    dog: ["dog", "bone", "toss"],
+    dog: ["dog", "puppy"],
 };
 
 function unique(arr: string[]): string[] {
@@ -60,8 +60,8 @@ export default function ChildInterests({
     
     const savePreferredWords = async () => {
         try {
-            // localhost url - http://localhost:8000/api/users/${userId}/preferred-words/
-            const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/${userId}/preferred-words/`,
+            // production url - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/
+            const response = await fetch(`http://localhost:8000/api/users/${userId}/preferred-words/`,
                 {
                     method: "POST",
                     headers: {
@@ -95,7 +95,6 @@ export default function ChildInterests({
     };
 
     return (
-    <ScrollView style={styles.scrollView}>
     <View style={styles.container}>
     
         <Text style={styles.heading}>
@@ -163,6 +162,5 @@ export default function ChildInterests({
             </Pressable>
         </View>
     </View>
-    </ScrollView>
   );
 }
