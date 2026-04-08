@@ -72,6 +72,7 @@ export default function ChildRegisterScreen() {
       <TextInput
         style={styles.input}
         placeholder="Child Name"
+        placeholderTextColor="#888"
         onChangeText={setName}
       />
 

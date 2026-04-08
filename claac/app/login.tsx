@@ -51,6 +51,7 @@ export default function LoginScreen() {
         testID="login-email-input"
         style={styles.input}
         placeholder="Email"
+        placeholderTextColor="#888"
         onChangeText={setEmail}
       />
 
@@ -58,6 +59,7 @@ export default function LoginScreen() {
         testID="login-password-input"
         style={styles.input}
         placeholder="Password"
+        placeholderTextColor="#888"
         secureTextEntry
         onChangeText={setPassword}
       />

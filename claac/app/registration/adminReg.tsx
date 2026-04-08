@@ -94,18 +94,21 @@ export default function AdminRegisterScreen() {
       <TextInput
         style={styles.input}
         placeholder="Full Name"
+        placeholderTextColor="#888"
         onChangeText={setName}
       />
 
       <TextInput
         style={styles.input}
         placeholder="Email"
+        placeholderTextColor="#888"
         onChangeText={setEmail}
       />
 
       <TextInput
         style={styles.input}
         placeholder="Password"
+        placeholderTextColor="#888"
         secureTextEntry
         onChangeText={setPassword}
       />
