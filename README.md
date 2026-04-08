@@ -46,25 +46,30 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 Here is the [Expo documentation](https://docs.expo.dev/):
 
 ### Get started
+1. First install Expo Go on your mobile device.
+
+   For ios: [Download on App Stort](https://apps.apple.com/us/app/expo-go/id982107779)
+
+   For android: [Download on Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
    
-1. In a new terminal, navigate to the front end.
+3. In a new terminal, navigate to the front end.
    ```bash
    cd claac/
    ```
 
-2. Install dependencies
+4. Install dependencies
 
    ```bash
    npm install -g eas-cli
    ```
 
-3. Create Expo account here: 
+5. Create Expo account here: 
 https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&utm_source=adwords&utm_medium=ppc&hsa_acc=6617584976&hsa_cam=23485562072&hsa_grp=&hsa_ad=&hsa_src=x&hsa_tgt=&hsa_kw=&hsa_mt=&hsa_net=adwords&hsa_ver=3&gad_source=1&gad_campaignid=23490229162&gclid=EAIaIQobChMIgKiNrdHekgMVYmRHAR1thxM2EAAYASAAEgK9tvD_BwE
     * To run from xcode on a mac device with simulators: https://developer.apple.com/documentation/xcode/downloading-and-installing-additional-xcode-components. This provides details on how to install simulators. The best performance is on an ipad simulator.
 
-4. run ```eas login``` to login to your Expo account in your terminal
+6. run ```eas login``` to login to your Expo account in your terminal
 
-5. Start the app
+7. Start the app
 
    ```bash
    npx expo start
@@ -72,7 +77,7 @@ https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&u
 
 6. In the output, you'll find options to open the app - ***Type s*** to run in Expo Go and then ***i*** if you want to run on iOS simulator.
 
-    * If you want to run on a seperate Android device, the qr code provided after step 7 can be scanned.
+    * If you want to run on a seperate mobile device, scan the QR code after typing ***s***, and hit the "Expo Go" button on the bottom.
 
     * To run on as a web development, - ***Type s*** to run in Expo Go and then ***w*** .
 
@@ -93,3 +98,4 @@ https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&u
 [Ian Thorpe](https://github.com/IanThorpeTemple)
 
 </div>
+
