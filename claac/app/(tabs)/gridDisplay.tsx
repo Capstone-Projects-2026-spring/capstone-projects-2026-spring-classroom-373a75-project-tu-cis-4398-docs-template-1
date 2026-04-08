@@ -84,8 +84,8 @@ export default function Grid( {selectedChild} : GridProps) {
   const fetchPreferredWords = async () => {
     try {
       console.log("Fetching preferred words for user:", userId);
-      // production URL - http://localhost:8000/api/users/${userId}/preferred-words/
-      const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/${userId}/preferred-words/`);
+      // production URL - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/${userId}/preferred-words/
+      const response = await fetch(`http://localhost:8000/api/users/${userId}/preferred-words/`);
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.detail);

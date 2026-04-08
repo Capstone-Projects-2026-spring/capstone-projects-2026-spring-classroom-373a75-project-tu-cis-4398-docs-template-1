@@ -31,8 +31,8 @@ export default function AdminProfile({
         const fetchChildren = async () => {
           try {
             const token = await AsyncStorage.getItem("token");
-            // local URL - http://localhost:8000/api/children/?admin_id=${user.id}
-            const response = await fetch(`https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/children/?admin_id=${user.id}`,);
+            // production URL - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/children/?admin_id=${user.id}
+            const response = await fetch(`http://localhost:8000/api/children/?admin_id=${user.id}`,);
             const data = await response.json();
             console.log("CHILDREN DATA:", data);
             setChildren(data);
@@ -55,10 +55,10 @@ export default function AdminProfile({
         <Text style={styles.email}>Email: {user.email}</Text>
       </View>
 
-    <Text style={styles.section}>User Management</Text>
+    <Text style={styles.section}>Child Management</Text>
     <View style={styles.childSelectionContainer}>
         {children.length == 0 ? (
-          <Text style={styles.section}>No user registered to account yet.</Text>
+          <Text style={styles.section}>No children registered to account yet.</Text>
         ) : (
           children.map((child) => (
             <Pressable style={styles.childButton}
@@ -78,14 +78,14 @@ export default function AdminProfile({
 
     <View style={styles.buttonContainer}>
       <Pressable style={styles.button} onPress={() => router.push({ pathname: "/registration/childReg", params: { adminId: user.id } })}>
-        <Text style={styles.buttonText}>Add User Account</Text>
+        <Text style={styles.buttonText}>Add Student Account</Text>
       </Pressable>
     </View>
       {selectedChild && (
         <View style={styles.selectedCard}>
-          <Text style={styles.selectedCardTitle}>Selected User: {selectedChild.username}</Text>
+          <Text style={styles.selectedCardTitle}>Selected Child: {selectedChild.username}</Text>
           <Pressable style={styles.button} onPress={() => router.push({ pathname: "/childManage/ChildInterests", params: { childId: selectedChild.id } })}>
-            <Text style={styles.buttonText}>Edit User Interests</Text>
+            <Text style={styles.buttonText}>Edit Child Interests</Text>
           </Pressable>
         </View>
       )}

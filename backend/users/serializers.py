@@ -13,7 +13,6 @@ class AdminRegisterSerializer(serializers.ModelSerializer):
         user = User(**validated_data)
         # Hashing the password here, using the set_password method of the User model
         if password:
-            print("Able to set password for user:", user.username)
             user.set_password(password)
         else:
             user.set_unusable_password()
