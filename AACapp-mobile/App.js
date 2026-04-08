@@ -18,6 +18,7 @@ import useInteractionLogger from "./src/hooks/useInteractionLogger";
 // Components
 import AdminAccessModal from "./src/components/AdminAccessModal";
 import AdminAnalyticsModal from "./src/components/AdminAnalyticsModal";
+import AdminBeaconRadiusModal from "./src/components/AdminBeaconRadiusModal";
 import RoomSelector from "./src/components/RoomSelector";
 import AppHeader from "./src/components/AppHeader";
 import SettingsMenuOverlay from "./src/components/SettingsMenuOverlay";
@@ -52,13 +53,24 @@ function MainContent() {
   const [adminAccessCode, setAdminAccessCode] = useState("");
   const [isAdminAccessVisible, setIsAdminAccessVisible] = useState(false);
   const [isAdminAnalyticsVisible, setIsAdminAnalyticsVisible] = useState(false);
+  const [isBeaconRadiusVisible, setIsBeaconRadiusVisible] = useState(false);
   const [isLogsVisible, setIsLogsVisible] = useState(false);
   const [isSettingsVisible, setIsSettingsVisible] = useState(false);
   const { width, height } = useWindowDimensions();
   const { signOut, profile } = useAuth();
   const isAdmin = profile?.role === "admin";
 
-  const { currentRoom, allRooms, setRoomManually } = useLocationDetection();
+  const {
+    currentRoom,
+    allRooms,
+    beaconDistancesByRoomId,
+    clearRoomRadiusSaveError,
+    roomRadiusSaveError,
+    roomRadiusSaveSuccessMessage,
+    saveRoomRadius,
+    savingRoomRadiusId,
+    setRoomManually,
+  } = useLocationDetection();
   const {
     analytics,
     clearAdminSession,
@@ -92,6 +104,17 @@ function MainContent() {
     setIsSettingsVisible(false);
     setIsAdminAccessVisible(true);
   }, []);
+
+  const handleOpenBeaconRadiusSettings = useCallback(() => {
+    clearRoomRadiusSaveError();
+    setIsSettingsVisible(false);
+    setIsBeaconRadiusVisible(true);
+  }, [clearRoomRadiusSaveError]);
+
+  const handleCloseBeaconRadiusSettings = useCallback(() => {
+    clearRoomRadiusSaveError();
+    setIsBeaconRadiusVisible(false);
+  }, [clearRoomRadiusSaveError]);
 
   const handleCloseAdminAccess = useCallback(() => {
     clearAdminSession();
@@ -196,8 +219,21 @@ function MainContent() {
       <SettingsMenuOverlay
         visible={isSettingsVisible}
         onClose={handleCloseSettings}
+        onOpenBeaconRadiusSettings={handleOpenBeaconRadiusSettings}
         onOpenAdminAnalytics={handleOpenAdminAnalytics}
         onViewLogs={handleOpenLogsFromSettings}
+        uiScale={uiScale}
+      />
+
+      <AdminBeaconRadiusModal
+        visible={isBeaconRadiusVisible}
+        rooms={allRooms}
+        beaconDistancesByRoomId={beaconDistancesByRoomId}
+        errorMessage={roomRadiusSaveError}
+        successMessage={roomRadiusSaveSuccessMessage}
+        savingRoomId={savingRoomRadiusId}
+        onClose={handleCloseBeaconRadiusSettings}
+        onSaveRoomRadius={saveRoomRadius}
         uiScale={uiScale}
       />
 
