@@ -125,4 +125,20 @@ describe('AdminRegisterScreen', () => {
             expect(mockAlert).toHaveBeenCalledWith(alertMessage);
         });
     });
+
+    it("shows validation errors on input focus", async () => {
+        const { getByPlaceholderText, getByText } = render(<AdminRegisterScreen />);
+
+        fireEvent(getByPlaceholderText('Full Name'), 'focus');
+        fireEvent(getByPlaceholderText('Email'), 'focus');
+        fireEvent(getByPlaceholderText('Password'), 'focus');
+        fireEvent.changeText(getByPlaceholderText('Email'), "invalid");
+        fireEvent.changeText(getByPlaceholderText('Password'), "short");
+        
+        await waitFor(() => {
+            expect(getByText('Username cannot be empty')).toBeTruthy();
+            expect(getByText('Invalid email format')).toBeTruthy();
+            expect(getByText('Password must be 8-24 characters and include letters and numbers')).toBeTruthy();
+        });
+    });
 });

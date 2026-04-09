@@ -8,10 +8,16 @@ export default function AdminRegisterScreen() {
 
   const [username, setName] = useState("");
   const [validUsername, setValidUsername] = useState(false);
+  const [touchUsername, setTouchUsername] = useState(false);
+
   const [email, setEmail] = useState("");
   const [validEmail, setValidEmail] = useState(false);
+  const [touchEmail, setTouchEmail] = useState(false);
+
   const [password, setPassword] = useState("");
   const [validPassword, setValidPassword] = useState(false);
+  const [touchPassword, setTouchPassword] = useState(false);
+
   const router = useRouter();
 
   const PWD_REGEX = /^^(?=.*[a-zA-Z])(?=.*[0-9]).{8,24}$$/;
@@ -96,14 +102,22 @@ export default function AdminRegisterScreen() {
         placeholder="Full Name"
         placeholderTextColor="#888"
         onChangeText={setName}
+        onFocus={() => setTouchUsername(true)}
       />
+      {touchUsername && !validUsername && (
+        <Text style={styles.errorText}>Username cannot be empty</Text>
+      )}
 
       <TextInput
         style={styles.input}
         placeholder="Email"
         placeholderTextColor="#888"
         onChangeText={setEmail}
+        onFocus={() => setTouchEmail(true)}
       />
+      {touchEmail && !validEmail && (
+        <Text style={styles.errorText}>Invalid email format</Text>
+      )}
 
       <TextInput
         style={styles.input}
@@ -111,7 +125,12 @@ export default function AdminRegisterScreen() {
         placeholderTextColor="#888"
         secureTextEntry
         onChangeText={setPassword}
+        onFocus={() => setTouchPassword(true)}
       />
+      {touchPassword && !validPassword && (
+        <Text style={styles.errorText}>Password must be 8-24 characters and include letters and numbers</Text>
+      )}
+
       <View style={styles.buttonContainer}>
         <Pressable
           style={styles.loginButton}
