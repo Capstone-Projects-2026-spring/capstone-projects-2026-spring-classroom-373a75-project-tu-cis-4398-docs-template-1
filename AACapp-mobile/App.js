@@ -33,20 +33,6 @@ import styles from "./src/styles/appStyles";
 
 const Stack = createNativeStackNavigator();
 
-// --- Utility Functions ---
-
-function mergeUniqueWords(primaryWords, secondaryWords) {
-  const seen = new Set();
-  const merged = [];
-  for (const word of [...primaryWords, ...secondaryWords]) {
-    const key = word.label.toLowerCase().trim();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(word);
-  }
-  return merged;
-}
-
 // --- Main Application Content ---
 
 function MainContent() {
@@ -172,11 +158,8 @@ function MainContent() {
 
   // --- Memos ---
 
-  const words = useMemo(() => {
-    const roomWords = currentRoom
-      ? currentRoom.suggestions
-      : DEFAULT_SUGGESTIONS;
-    return mergeUniqueWords(CORE_WORDS, roomWords);
+  const roomWords = useMemo(() => {
+    return currentRoom ? currentRoom.suggestions : DEFAULT_SUGGESTIONS;
   }, [currentRoom]);
 
   return (
@@ -202,7 +185,9 @@ function MainContent() {
 
       <View style={{ flex: 1, flexDirection: "row", gap: 8 }}>
         <WordGrid
-          words={words}
+          coreWords={CORE_WORDS}
+          roomWords={roomWords}
+          roomLabel={currentRoom?.label ?? "General"}
           getWordColor={getFitzgeraldColorForWord}
           onAddWord={addWord}
           uiScale={uiScale}

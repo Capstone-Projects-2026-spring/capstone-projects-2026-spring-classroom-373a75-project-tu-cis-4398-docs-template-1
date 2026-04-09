@@ -110,7 +110,9 @@ const picStyles = StyleSheet.create({
 });
 
 export default function WordGrid({
-  words,
+  coreWords = [],
+  roomWords = [],
+  roomLabel = 'General',
   getWordColor = getFitzgeraldColorForWord,
   onAddWord,
   uiScale = 1,
@@ -119,10 +121,25 @@ export default function WordGrid({
   const [gridWidth, setGridWidth] = useState(0);
   const contentHeightRef = useRef(0);
   const viewportHeightRef = useRef(0);
-  const columns = 6;
+  const tilesPerColumn = 3;
   const horizontalPaddingLeft = Math.round(12 * uiScale);
-  const horizontalPaddingRight = Math.round(4 * uiScale);
+  const horizontalPaddingRight = 0;
   const gap = Math.round(10 * uiScale);
+  const sectionGap = Math.round(12 * uiScale);
+  const columnGap = Math.round(8 * uiScale);
+  const columnSurfacePadding = Math.round(10 * uiScale);
+  const columnSurfaceBorder = 1;
+
+  const normalizedCoreLabels = useMemo(() => {
+    return new Set(coreWords.map((word) => word.label.toLowerCase().trim()));
+  }, [coreWords]);
+
+  const filteredRoomWords = useMemo(() => {
+    return roomWords.filter((word) => {
+      const normalizedLabel = word.label.toLowerCase().trim();
+      return !normalizedCoreLabels.has(normalizedLabel);
+    });
+  }, [normalizedCoreLabels, roomWords]);
 
   const emitScrollMetrics = useCallback((offsetY) => {
     if (!onScrollMetricsChange) return;
@@ -136,9 +153,58 @@ export default function WordGrid({
 
   const tileSize = useMemo(() => {
     if (!gridWidth) return undefined;
-    const available = gridWidth - horizontalPaddingLeft - horizontalPaddingRight - (gap * (columns - 1));
-    return Math.max(88, Math.floor(available / columns));
-  }, [columns, gap, gridWidth, horizontalPaddingLeft, horizontalPaddingRight]);
+    const sectionWidth = Math.floor((gridWidth - horizontalPaddingLeft - horizontalPaddingRight - sectionGap) / 2);
+    const sectionInnerWidth = sectionWidth - (columnSurfacePadding * 2) - (columnSurfaceBorder * 2);
+    const available = sectionInnerWidth - (columnGap * (tilesPerColumn - 1));
+    return Math.max(60, Math.floor(available / tilesPerColumn));
+  }, [
+    columnGap,
+    columnSurfaceBorder,
+    columnSurfacePadding,
+    gridWidth,
+    horizontalPaddingLeft,
+    horizontalPaddingRight,
+    sectionGap,
+    tilesPerColumn,
+  ]);
+
+  const renderWordList = useCallback((words, listLabel) => {
+    return (
+      <View
+        style={[
+          wordGridStyles.column,
+          wordGridStyles.columnSurface,
+          { gap: gap, padding: columnSurfacePadding },
+        ]}
+      > 
+        <Text style={[wordGridStyles.columnTitle, { fontSize: Math.round(14 * uiScale) }]}>
+          {listLabel}
+        </Text>
+
+        {words.length === 0 ? (
+          <View style={wordGridStyles.emptyState}>
+            <Text style={[wordGridStyles.emptyStateText, { fontSize: Math.round(12 * uiScale) }]}>
+              No words available.
+            </Text>
+          </View>
+        ) : (
+          <View style={[wordGridStyles.columnGrid, { gap: columnGap }]}> 
+            {words.map((word, index) => (
+              <PictogramTile
+                key={`${word.label}-${index}`}
+                label={word.label}
+                arasaacId={word.arasaacId}
+                color={getWordColor(word.label)}
+                uiScale={uiScale}
+                tileSize={tileSize}
+                onPress={() => onAddWord(word.label)}
+              />
+            ))}
+          </View>
+        )}
+      </View>
+    );
+  }, [columnGap, columnSurfacePadding, getWordColor, gap, onAddWord, tileSize, uiScale]);
 
   return (
     <ScrollView
@@ -161,27 +227,70 @@ export default function WordGrid({
       scrollEventThrottle={16}
       style={[styles.gridScroll, { marginTop: Math.round(12 * uiScale), flex: 1 }]}
       contentContainerStyle={[
-        styles.grid,
+        wordGridStyles.gridContainer,
         {
           paddingLeft: horizontalPaddingLeft,
           paddingRight: horizontalPaddingRight,
-          gap,
           paddingBottom: Math.round(12 * uiScale),
           flexGrow: 1,
         },
       ]}
     >
-      {words.map((word, index) => (
-        <PictogramTile
-          key={`${word.label}-${index}`}
-          label={word.label}
-          arasaacId={word.arasaacId}
-          color={getWordColor(word.label)}
-          uiScale={uiScale}
-          tileSize={tileSize}
-          onPress={() => onAddWord(word.label)}
-        />
-      ))}
+      <View style={[wordGridStyles.twoColumnLayout, { gap: sectionGap }]}>
+        {renderWordList(coreWords, 'Everyday words')}
+        {renderWordList(filteredRoomWords, `${roomLabel} words`)}
+      </View>
     </ScrollView>
   );
 }
+
+const wordGridStyles = StyleSheet.create({
+  gridContainer: {
+    flexDirection: 'column',
+  },
+  twoColumnLayout: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+  },
+  column: {
+    flex: 1,
+    minWidth: 0,
+  },
+  columnTitle: {
+    fontWeight: '700',
+    color: '#1a1a2e',
+    marginBottom: 2,
+    textTransform: 'uppercase',
+    letterSpacing: 0.4,
+  },
+  columnGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+  },
+  columnSurface: {
+    borderWidth: 1,
+    borderColor: '#E3E6EF',
+    borderRadius: 16,
+    backgroundColor: '#FFFFFF',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.04,
+    shadowRadius: 4,
+    elevation: 1,
+  },
+  emptyState: {
+    minHeight: 92,
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#e2e4eb',
+    backgroundColor: '#fafbff',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 12,
+  },
+  emptyStateText: {
+    color: '#6a7084',
+    textAlign: 'center',
+  },
+});
