@@ -7,11 +7,19 @@ export default function SettingsMenuOverlay({
   onOpenBeaconRadiusSettings,
   onOpenAdminAnalytics,
   onViewLogs,
+  currentUiMode = 'admin',
+  onToggleUiMode,
   uiScale = 1,
 }) {
   if (!visible) {
     return null;
   }
+
+  const isAdminMode = currentUiMode === 'admin';
+  const toggleTitle = isAdminMode ? 'Switch to Kid View' : 'Switch to Grown-Up View';
+  const toggleDescription = isAdminMode
+    ? 'Hide the room buttons and show the room banner.'
+    : 'Show the room buttons and admin tools.';
 
   return (
     <View style={styles.settingsBackdrop}>
@@ -57,57 +65,84 @@ export default function SettingsMenuOverlay({
               borderRadius: Math.round(12 * uiScale),
               paddingHorizontal: Math.round(14 * uiScale),
               paddingVertical: Math.round(12 * uiScale),
+              backgroundColor: isAdminMode ? '#F2FAF7' : '#F7F7FC',
             },
           ]}
-          onPress={onOpenBeaconRadiusSettings}
+          onPress={onToggleUiMode}
           accessibilityRole="button"
-          accessibilityLabel="Open beacon radius settings"
+          accessibilityLabel={toggleTitle}
         >
-          <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>
-            Beacon Radii
+          <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}> 
+            {toggleTitle}
           </Text>
-          <Text style={[styles.settingsRadiusDescription, { fontSize: Math.round(13 * uiScale) }]}>
-            Adjust each room beacon's in-range distance.
+          <Text style={[styles.settingsRadiusDescription, { fontSize: Math.round(13 * uiScale) }]}> 
+            {toggleDescription}
           </Text>
         </Pressable>
 
-        <Pressable
-          style={[
-            styles.settingsMenuOption,
-            styles.settingsMenuOptionSpaced,
-            {
-              borderRadius: Math.round(12 * uiScale),
-              paddingHorizontal: Math.round(14 * uiScale),
-              paddingVertical: Math.round(12 * uiScale),
-            },
-          ]}
-          onPress={onViewLogs}
-          accessibilityRole="button"
-          accessibilityLabel="View interaction logs"
-        >
-          <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>
-            View Logs
-          </Text>
-        </Pressable>
+        {isAdminMode ? (
+          <>
+            <Pressable
+              style={[
+                styles.settingsMenuOption,
+                styles.settingsMenuOptionSpaced,
+                {
+                  borderRadius: Math.round(12 * uiScale),
+                  paddingHorizontal: Math.round(14 * uiScale),
+                  paddingVertical: Math.round(12 * uiScale),
+                },
+              ]}
+              onPress={onOpenBeaconRadiusSettings}
+              accessibilityRole="button"
+              accessibilityLabel="Open beacon radius settings"
+            >
+              <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}> 
+                Beacon Radii
+              </Text>
+              <Text style={[styles.settingsRadiusDescription, { fontSize: Math.round(13 * uiScale) }]}> 
+                Adjust each room beacon's in-range distance.
+              </Text>
+            </Pressable>
 
-        <Pressable
-          style={[
-            styles.settingsMenuOption,
-            styles.settingsMenuOptionSpaced,
-            {
-              borderRadius: Math.round(12 * uiScale),
-              paddingHorizontal: Math.round(14 * uiScale),
-              paddingVertical: Math.round(12 * uiScale),
-            },
-          ]}
-          onPress={onOpenAdminAnalytics}
-          accessibilityRole="button"
-          accessibilityLabel="Open admin analytics"
-        >
-          <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}>
-            Admin Analytics
-          </Text>
-        </Pressable>
+            <Pressable
+              style={[
+                styles.settingsMenuOption,
+                styles.settingsMenuOptionSpaced,
+                {
+                  borderRadius: Math.round(12 * uiScale),
+                  paddingHorizontal: Math.round(14 * uiScale),
+                  paddingVertical: Math.round(12 * uiScale),
+                },
+              ]}
+              onPress={onViewLogs}
+              accessibilityRole="button"
+              accessibilityLabel="View interaction logs"
+            >
+              <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}> 
+                View Logs
+              </Text>
+            </Pressable>
+
+            <Pressable
+              style={[
+                styles.settingsMenuOption,
+                styles.settingsMenuOptionSpaced,
+                {
+                  borderRadius: Math.round(12 * uiScale),
+                  paddingHorizontal: Math.round(14 * uiScale),
+                  paddingVertical: Math.round(12 * uiScale),
+                },
+              ]}
+              onPress={onOpenAdminAnalytics}
+              accessibilityRole="button"
+              accessibilityLabel="Open admin analytics"
+            >
+              <Text style={[styles.settingsMenuOptionText, { fontSize: Math.round(16 * uiScale) }]}> 
+                Admin Analytics
+              </Text>
+            </Pressable>
+          </>
+        ) : null}
       </View>
     </View>
   );
