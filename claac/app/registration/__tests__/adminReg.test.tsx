@@ -4,6 +4,7 @@ import AdminRegisterScreen from '../adminReg';
 
 const mockReplace = jest.fn();
 const mockBack = jest.fn();
+const mockAlert = jest.fn()
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
     __esModule: true,
@@ -22,6 +23,7 @@ jest.mock('expo-router', () => ({
 
 beforeEach(() => {
     jest.clearAllMocks();
+    global.alert = mockAlert;
 });
 
 describe('AdminRegisterScreen', () => {
@@ -69,7 +71,10 @@ describe('AdminRegisterScreen', () => {
             json: async () => ({ token: 'fake-token' }),
         }) as jest.Mock;
 
-        const { getByText } = render(<AdminRegisterScreen />);
+        const { getByPlaceholderText, getByText } = render(<AdminRegisterScreen />);
+        fireEvent.changeText(getByPlaceholderText('Full Name'), 'Test Admin');
+        fireEvent.changeText(getByPlaceholderText('Email'), 'admin@test.com');
+        fireEvent.changeText(getByPlaceholderText('Password'), 'password123');
         fireEvent.press(getByText('Create Account'));
 
         await waitFor(() => {
@@ -87,11 +92,37 @@ describe('AdminRegisterScreen', () => {
         global.fetch = jest.fn().mockRejectedValue(new Error('Network error')) as jest.Mock;
         const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-        const { getByText } = render(<AdminRegisterScreen />);
+        const { getByPlaceholderText, getByText } = render(<AdminRegisterScreen />);
+        fireEvent.changeText(getByPlaceholderText('Full Name'), 'Test Admin');
+        fireEvent.changeText(getByPlaceholderText('Email'), 'admin@test.com');
+        fireEvent.changeText(getByPlaceholderText('Password'), 'password123');
         fireEvent.press(getByText('Create Account'));
 
         await waitFor(() => {
             expect(errorSpy).toHaveBeenCalledWith('Error creating admin:', expect.any(Error));
+        });
+    });
+
+
+    it.each([
+        {name: 'empty username', form: { username: '', email: 'admin@test.com', password: 'password123' }, alertMessage: 'Username cannot be empty' },
+        {name: 'invalid email', form: { username: 'Test Admin', email: 'invalid-email', password: 'password123' }, alertMessage: 'Invalid email format'},
+        {name: 'invalid password', form: { username: 'Test Admin', email: 'admin@test.com', password: 'short' }, alertMessage: 'Password must be 8-24 characters and include letters and numbers'},
+        {name: 'empty username and invalid email', form: { username: '', email: 'invalid-email', password: 'password123' }, alertMessage: 'Invalid email format and username cannot be empty'},
+        {name: 'empty username and invalid password', form: { username: '', email: 'admin@test.com', password: 'short' }, alertMessage: 'Password must be 8-24 characters and include letters and numbers, and username cannot be empty'},
+        {name: 'invalid email and password', form: { username: 'Test Admin', email: 'invalid-email', password: 'short' }, alertMessage: 'Invalid email format and password must be 8-24 characters and include letters and numbers'},
+        {name: 'all invalid', form: { username: '', email: 'invalid-email', password: 'short' }, alertMessage: 'Invalid email format, password must be 8-24 characters and include letters and numbers, and username cannot be empty'},
+    ])
+    ('shows alert for $name', async ({ form, alertMessage }) => {
+        const { getByPlaceholderText, getByText } = render(<AdminRegisterScreen />);
+
+        fireEvent.changeText(getByPlaceholderText('Full Name'), form.username);
+        fireEvent.changeText(getByPlaceholderText('Email'), form.email);
+        fireEvent.changeText(getByPlaceholderText('Password'), form.password);
+        fireEvent.press(getByText('Create Account'));
+
+        await waitFor(() => {
+            expect(mockAlert).toHaveBeenCalledWith(alertMessage);
         });
     });
 });

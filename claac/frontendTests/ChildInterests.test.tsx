@@ -1,15 +1,17 @@
-import { render, fireEvent } from "@testing-library/react-native";
+import { render, fireEvent, waitFor } from "@testing-library/react-native";
 import ChildInterests from "../app/childManage/ChildInterests";
 
-const backMock = jest.fn();
+const mockBack = jest.fn();
 
 jest.mock("expo-router", () => ({
     router: {
-        back: backMock,
+        back: mockBack,
     },
     useRouter: () => ({
         push: jest.fn(),
+        back: mockBack,
     }),
+    useLocalSearchParams: () => ({ childId: "1" }),
 }));
 
 describe("ChildInterests", () => {
@@ -18,15 +20,15 @@ describe("ChildInterests", () => {
     });
 
     it("renders title and default state", () => {
-        const { getByText } = render(<ChildInterests />);
+        const { getByText } = render(<ChildInterests initialInterests = {[]} onSave = {() => {}} />);
 
-        expect(getByText("Child Interests")).toBeTruthy();
+        expect(getByText("Preset User Interests")).toBeTruthy();
         expect(getByText("None")).toBeTruthy();
     });
 
     it("renders initial interests correctly", () => {
         const { getByText } = render(
-            <ChildInterests initialInterests={["cat", "dog"]} />
+            <ChildInterests initialInterests={["cat", "dog"]} onSave={() => {}} />
         );
 
         expect(getByText("cat")).toBeTruthy();
@@ -39,7 +41,7 @@ describe("ChildInterests", () => {
     });
 
     it("toggles an interest when pressed", () => {
-        const { getByText } = render(<ChildInterests />);
+        const { getByText } = render(<ChildInterests initialInterests={[]} onSave={() => {}} />);
 
         const catButton = getByText("cat");
 
@@ -48,7 +50,12 @@ describe("ChildInterests", () => {
         expect(getByText("• cat")).toBeTruthy();
     });
 
-    it("calls onSave with correct data", () => {
+    it("calls onSave with correct data", async () => {
+        global.fetch = jest.fn().mockResolvedValue({
+            ok: true,
+            json: async () => ({ success: true }),
+        }) as jest.Mock;
+
         const saveMock = jest.fn();
 
         const { getByText } = render(
@@ -57,17 +64,19 @@ describe("ChildInterests", () => {
 
         fireEvent.press(getByText("Save"));
 
-        expect(saveMock).toHaveBeenCalledWith({
-            interests: ["cat"],
-            preferredWords: expect.arrayContaining(["cat", "kitten"]),
+        await waitFor(() => {
+            expect(saveMock).toHaveBeenCalledWith({
+                interests: ["cat"],
+                preferredWords: expect.arrayContaining(["cat", "kitten"]),
+            });
         });
     });
 
     it("navigates back when back button is pressed", () => {
-        const { getByText } = render(<ChildInterests />);
+        const { getByText } = render(<ChildInterests initialInterests={[]} onSave={() => {}} />);
 
-        fireEvent.press(getByText("Back to Profile Page"));
+        fireEvent.press(getByText("Back"));
 
-        expect(backMock).toHaveBeenCalled();
+        expect(mockBack).toHaveBeenCalled();
     });
 });

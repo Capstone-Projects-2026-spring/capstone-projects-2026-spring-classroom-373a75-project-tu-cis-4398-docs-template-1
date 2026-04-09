@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
-import { useRouter, router, useLocalSearchParams } from "expo-router";
+import { useRouter, useLocalSearchParams } from "expo-router";
 import { styles } from "../../styles/childInterestPageStyle";
 
 const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books", "lego", "dog"];
@@ -29,6 +29,7 @@ export default function ChildInterests({
     initialInterests = [],
     onSave = () => {} 
 }: Props) {
+    const router = useRouter();
 
     const params = useLocalSearchParams();
     // Access the childId from the URL parameters in AdminProfile.tsx
