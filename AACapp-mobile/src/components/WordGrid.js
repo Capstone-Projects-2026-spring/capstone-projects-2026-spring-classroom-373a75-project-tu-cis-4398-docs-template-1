@@ -168,7 +168,7 @@ export default function WordGrid({
     tilesPerColumn,
   ]);
 
-  const renderWordList = useCallback((words, listLabel) => {
+  const renderWordList = useCallback((words) => {
     return (
       <View
         style={[
@@ -177,10 +177,6 @@ export default function WordGrid({
           { gap: gap, padding: columnSurfacePadding },
         ]}
       > 
-        <Text style={[wordGridStyles.columnTitle, { fontSize: Math.round(14 * uiScale) }]}>
-          {listLabel}
-        </Text>
-
         {words.length === 0 ? (
           <View style={wordGridStyles.emptyState}>
             <Text style={[wordGridStyles.emptyStateText, { fontSize: Math.round(12 * uiScale) }]}>
@@ -237,8 +233,8 @@ export default function WordGrid({
       ]}
     >
       <View style={[wordGridStyles.twoColumnLayout, { gap: sectionGap }]}>
-        {renderWordList(coreWords, 'Everyday words')}
-        {renderWordList(filteredRoomWords, `${roomLabel} words`)}
+        {renderWordList(coreWords)}
+        {renderWordList(filteredRoomWords)}
       </View>
     </ScrollView>
   );
@@ -255,13 +251,6 @@ const wordGridStyles = StyleSheet.create({
   column: {
     flex: 1,
     minWidth: 0,
-  },
-  columnTitle: {
-    fontWeight: '700',
-    color: '#1a1a2e',
-    marginBottom: 2,
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
   },
   columnGrid: {
     flexDirection: 'row',

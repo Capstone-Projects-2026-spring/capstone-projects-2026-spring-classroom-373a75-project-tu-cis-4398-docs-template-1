@@ -225,6 +225,7 @@ function MainContent() {
         onLogout={handleLogout}
         userRole={profile?.role}
         showSettings={isAdmin}
+        showLogout={uiMode === "admin"}
         uiScale={uiScale}
       />
 

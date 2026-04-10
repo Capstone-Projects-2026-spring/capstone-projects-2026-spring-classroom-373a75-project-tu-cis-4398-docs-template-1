@@ -37,6 +37,7 @@ export default function AppHeader({
   isAutoBeaconEnabled,
   onToggleAutoBeacon,
   onLogout,
+  showLogout = true,
   userRole,
 }) {
   const horizontalPadding = Math.round(Math.min(24, 20 * uiScale));
@@ -78,23 +79,25 @@ export default function AppHeader({
           </Pressable>
         ) : null}
 
-        <Pressable
-          style={[
-            styles.viewLogsButton,
-            {
-              width: logoutButtonWidth,
-              height: logoutButtonHeight,
-              borderRadius: Math.round(10 * uiScale),
-              alignItems: "center",
-              justifyContent: "center",
-            },
-          ]}
-          onPress={onLogout}
-          accessibilityRole="button"
-          accessibilityLabel="Log out"
-        >
-          <Text style={styles.viewLogsButtonText}>Logout</Text>
-        </Pressable>
+        {showLogout ? (
+          <Pressable
+            style={[
+              styles.viewLogsButton,
+              {
+                width: logoutButtonWidth,
+                height: logoutButtonHeight,
+                borderRadius: Math.round(10 * uiScale),
+                alignItems: "center",
+                justifyContent: "center",
+              },
+            ]}
+            onPress={onLogout}
+            accessibilityRole="button"
+            accessibilityLabel="Log out"
+          >
+            <Text style={styles.viewLogsButtonText}>Logout</Text>
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );
