@@ -5,10 +5,13 @@ import LoginScreen from '../login';
 // Mock expo-router
 jest.mock('expo-router', () => ({
   useRouter: () => ({
-    replace: jest.fn(),
-    back: jest.fn(),
+    replace: mockReplace,
+    back: mockBack,
   }),
 }));
+
+const mockReplace = jest.fn();
+const mockBack = jest.fn();
 
 // Mock AsyncStorage
 jest.mock('@react-native-async-storage/async-storage', () => ({
@@ -73,6 +76,19 @@ describe('LoginScreen', () => {
     await waitFor(() => {
       expect(errorSpy).toHaveBeenCalledWith('Login error:', expect.any(Error));
     });
+  });
+
+  it('navigates to registration screen on Register button press', () => {
+    const { getByText } = render(<LoginScreen />);
+    fireEvent.press(getByText("Don't have an account? Register"));
+    expect(mockReplace).toHaveBeenCalledWith("/registration/adminReg");
+    
+  });
+
+  it('navigates back to index screen on Back button press', () => {
+    const { getByText } = render(<LoginScreen />);
+    fireEvent.press(getByText('Back'));
+    expect(mockBack).toHaveBeenCalled();
   });
 
 });

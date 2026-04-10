@@ -141,4 +141,24 @@ describe('AdminRegisterScreen', () => {
             expect(getByText('Password must be 8-24 characters and include letters and numbers')).toBeTruthy();
         });
     });
+
+    it('handles non-ok registration response without navigating', async () => {
+            global.fetch = jest.fn()
+                .mockResolvedValueOnce({ ok: true, json: async () => [] })
+                .mockResolvedValueOnce({ ok: false, json: async () => ({ detail: 'Error creating admin' }) }) as jest.Mock;
+            const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+    
+            const { getByPlaceholderText, getByText } = render(<AdminRegisterScreen />);
+            fireEvent.changeText(getByPlaceholderText('Full Name'), 'Test Admin');
+            fireEvent.changeText(getByPlaceholderText('Email'), 'admin@test.com');
+            fireEvent.changeText(getByPlaceholderText('Password'), 'password123');
+            fireEvent.press(getByText('Create Account'));
+    
+            await waitFor(() => {
+                expect(logSpy).toHaveBeenCalledWith("SERVER RESPONSE:", []);
+                expect(logSpy).toHaveBeenCalledWith("Registration error:", []);
+            });
+    
+            expect(mockReplace).not.toHaveBeenCalled();
+        });
 });

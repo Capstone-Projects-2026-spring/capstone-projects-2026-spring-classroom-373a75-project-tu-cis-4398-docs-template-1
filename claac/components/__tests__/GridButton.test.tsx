@@ -1,6 +1,8 @@
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
+import renderer from 'react-test-renderer';
 import GridButton from '../GridButton';
+const { act } = renderer;
 
 jest.mock('expo-image', () => ({
   Image: 'Image',
@@ -43,5 +45,26 @@ describe('GridButton', () => {
     const onPress = jest.fn();
     render(<GridButton word="Hello" image={mockImage} onPress={onPress} />);
     expect(onPress).not.toHaveBeenCalled();
+  });
+
+  it('includes pressed style when Pressable is in pressed state', () => {
+    let tree: renderer.ReactTestRenderer;
+    act(() => {
+      tree = renderer.create(
+        <GridButton word="Hello" image={mockImage} onPress={jest.fn()} />
+      );
+    });
+    const button = tree!.root.findByProps({ testID: 'grid-button' });
+    const styleFn = button.props.style as (state: { pressed: boolean }) => any[];
+
+    const pressedStyles = styleFn({ pressed: true });
+    const notPressedStyles = styleFn({ pressed: false });
+
+    expect(pressedStyles).toEqual(
+      expect.arrayContaining([expect.objectContaining({ opacity: 0.7, backgroundColor: '#0056b3' })])
+    );
+    expect(notPressedStyles).toEqual(
+      expect.arrayContaining([expect.objectContaining({ backgroundColor: '#007AFF' })])
+    );
   });
 });

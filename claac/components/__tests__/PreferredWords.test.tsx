@@ -1,6 +1,8 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 import PreferredWords from '../PreferredWords';
+
+const mockPress = jest.fn();
 
 describe('PreferredWords Component', () => {
   it('renders all words', () => {
@@ -14,5 +16,17 @@ describe('PreferredWords Component', () => {
     words.forEach(word => {
       expect(getByText(word)).toBeTruthy();
     });
+  });
+
+  it('calls onWordAdded when a word is pressed', () => {
+    const words = ['Dinosaur'];
+    const images = [{ uri: 'https://example.com/1.jpg' }];
+    const { getByTestId } = render(
+      <PreferredWords words={words} images={images} onWordAdded={mockPress} />
+    );
+
+    fireEvent.press(getByTestId('grid-button'));
+
+    expect(mockPress).toHaveBeenCalledWith('Dinosaur', images[0]);
   });
 });

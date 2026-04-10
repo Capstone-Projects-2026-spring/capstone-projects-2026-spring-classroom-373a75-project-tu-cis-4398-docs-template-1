@@ -4,6 +4,7 @@ import ChildRegisterScreen from '../childReg';
 
 const mockReplace = jest.fn();
 const mockBack = jest.fn();
+let mockParams: Record<string, any> = {};
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
     __esModule: true,
@@ -17,11 +18,12 @@ jest.mock('expo-router', () => ({
         replace: mockReplace,
         back: mockBack,
     }),
-    useLocalSearchParams: () => ({}),
+    useLocalSearchParams: () => mockParams,
 }));
 
 beforeEach(() => {
     jest.clearAllMocks();
+    mockParams = {};
     global.fetch = jest.fn().mockResolvedValue({
         ok: true,
         json: async () => [],
@@ -80,5 +82,74 @@ describe('ChildRegisterScreen', () => {
         await waitFor(() => {
             expect(errorSpy).toHaveBeenCalledWith('Error creating child:', expect.any(Error));
         });
+    });
+
+    it('uses adminId from params as guardian_id in child registration body', async () => {
+        mockParams = { adminId: '42' };
+        global.fetch = jest.fn()
+            .mockResolvedValueOnce({ ok: true, json: async () => [] })
+            .mockResolvedValueOnce({ ok: true, json: async () => ({ user: { id: 1 } }) }) as jest.Mock;
+
+        const { getByPlaceholderText, getByText } = render(<ChildRegisterScreen />);
+        fireEvent.changeText(getByPlaceholderText('Child Name'), 'Test Child');
+        fireEvent.press(getByText('Create Account'));
+
+        await waitFor(() => {
+            expect(global.fetch).toHaveBeenNthCalledWith(
+                2,
+                expect.stringContaining('/api/register/child/'),
+                expect.objectContaining({
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username: 'Test Child',
+                        guardian_id: '42',
+                        role: 'child',
+                    }),
+                })
+            );
+        });
+    });
+
+    it('uses first adminId when params.adminId is an array', async () => {
+        mockParams = { adminId: ['7', '8'] };
+        global.fetch = jest.fn()
+            .mockResolvedValueOnce({ ok: true, json: async () => [] })
+            .mockResolvedValueOnce({ ok: true, json: async () => ({ user: { id: 1 } }) }) as jest.Mock;
+
+        const { getByPlaceholderText, getByText } = render(<ChildRegisterScreen />);
+        fireEvent.changeText(getByPlaceholderText('Child Name'), 'Test Child');
+        fireEvent.press(getByText('Create Account'));
+
+        await waitFor(() => {
+            expect(global.fetch).toHaveBeenNthCalledWith(
+                2,
+                expect.stringContaining('/api/register/child/'),
+                expect.objectContaining({
+                    method: 'POST',
+                    body: JSON.stringify({
+                        username: 'Test Child',
+                        guardian_id: '7',
+                        role: 'child',
+                    }),
+                })
+            );
+        });
+    });
+
+    it('handles non-ok registration response without navigating', async () => {
+        global.fetch = jest.fn()
+            .mockResolvedValueOnce({ ok: true, json: async () => [] })
+            .mockResolvedValueOnce({ ok: false, json: async () => ({ detail: 'Error creating child' }) }) as jest.Mock;
+        const logSpy = jest.spyOn(console, 'log').mockImplementation(() => {});
+
+        const { getByPlaceholderText, getByText } = render(<ChildRegisterScreen />);
+        fireEvent.changeText(getByPlaceholderText('Child Name'), 'Test Child');
+        fireEvent.press(getByText('Create Account'));
+
+        await waitFor(() => {
+            expect(logSpy).toHaveBeenCalledWith('Registration error:', { detail: 'Error creating child' });
+        });
+
+        expect(mockReplace).not.toHaveBeenCalled();
     });
 });
