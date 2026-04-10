@@ -56,7 +56,7 @@ export default function AdminRegisterScreen() {
       else if (!validPassword) {
         alert("Password must be 8-24 characters and include letters and numbers");
       }
-      else if (!validUsername) {
+      else {
         alert("Username cannot be empty");
       }
       return;
@@ -89,6 +89,7 @@ export default function AdminRegisterScreen() {
       }
     } catch (error) {
       console.error("Error creating admin:", error);
+      alert("Failed to create admin account. Please try again.");
     } 
 
   };
