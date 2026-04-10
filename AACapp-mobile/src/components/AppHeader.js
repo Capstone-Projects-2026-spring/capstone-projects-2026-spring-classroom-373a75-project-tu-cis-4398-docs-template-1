@@ -5,7 +5,6 @@ import { usePictogram } from "../hooks/usePictogram";
 
 function SettingsPictogram({ size }) {
   const { uri, loading } = usePictogram("configuration button", 39466);
-
   if (loading) {
     return <ActivityIndicator size="small" color="#1a1a2e" />;
   }
