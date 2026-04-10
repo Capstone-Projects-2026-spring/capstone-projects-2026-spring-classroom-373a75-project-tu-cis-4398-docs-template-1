@@ -49,7 +49,7 @@ const renderLogItem = ({ item, index }) => (
   </View>
 );
 
-export default function InteractionLogModal({ visible, logs, onClose }) {
+export default function InteractionLogModal({ visible, logs, onClose, title = 'Interaction Logs' }) {
   const androidStatusBarInset = Platform.OS === 'android' ? (StatusBar.currentHeight ?? 0) : 0;
   const topPadding = 10 + androidStatusBarInset;
   const [isExporting, setIsExporting] = useState(false);
@@ -108,7 +108,7 @@ export default function InteractionLogModal({ visible, logs, onClose }) {
           ]}
         >
           <View style={styles.logsHeaderRow}>
-            <Text style={styles.logsTitle}>Interaction Logs</Text>
+            <Text style={styles.logsTitle}>{title}</Text>
             <View style={styles.logsHeaderActions}>
               <Pressable
                 style={[styles.logsExportButton, logs.length === 0 ? styles.logsExportButtonDisabled : null]}

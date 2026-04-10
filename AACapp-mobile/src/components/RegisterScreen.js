@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Pressable,
   View,
   Text,
   TextInput,
@@ -16,7 +15,6 @@ const RegisterScreen = ({ navigation }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [role, setRole] = useState('user');
   const [loading, setLoading] = useState(false);
   const { signUp } = useAuth();
 
@@ -38,8 +36,8 @@ const RegisterScreen = ({ navigation }) => {
 
     setLoading(true);
     try {
-      await signUp(email, password, { displayName, role });
-      Alert.alert('Account created', 'You are now logged in.');
+      await signUp(email, password, { displayName, role: 'admin' });
+      Alert.alert('Admin account created', 'You are now logged in as admin.');
     } catch (error) {
       Alert.alert('Registration Error', error.message);
     } finally {
@@ -49,7 +47,8 @@ const RegisterScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Register</Text>
+      <Text style={styles.title}>Create Admin Account</Text>
+      <Text style={styles.subtitle}>This screen creates admin accounts only.</Text>
 
       <TextInput
         style={styles.input}
@@ -74,27 +73,6 @@ const RegisterScreen = ({ navigation }) => {
         onChangeText={setPassword}
         secureTextEntry
       />
-
-      <Text style={styles.sectionTitle}>Account Role</Text>
-      <View style={styles.roleRow}>
-        <Pressable
-          style={[styles.roleOption, role === 'user' && styles.roleOptionActive]}
-          onPress={() => setRole('user')}
-          accessibilityRole="button"
-          accessibilityLabel="Create user account"
-        >
-          <Text style={[styles.roleOptionText, role === 'user' && styles.roleOptionTextActive]}>User</Text>
-        </Pressable>
-
-        <Pressable
-          style={[styles.roleOption, role === 'admin' && styles.roleOptionActive]}
-          onPress={() => setRole('admin')}
-          accessibilityRole="button"
-          accessibilityLabel="Create admin account"
-        >
-          <Text style={[styles.roleOptionText, role === 'admin' && styles.roleOptionTextActive]}>Admin</Text>
-        </Pressable>
-      </View>
 
       <TextInput
         style={styles.input}
@@ -137,7 +115,12 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: 'bold',
     textAlign: 'center',
-    marginBottom: 30,
+    marginBottom: 10,
+  },
+  subtitle: {
+    textAlign: 'center',
+    color: '#555',
+    marginBottom: 20,
   },
   input: {
     borderWidth: 1,
@@ -158,36 +141,6 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
-  },
-  sectionTitle: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#444',
-    marginBottom: 8,
-  },
-  roleRow: {
-    flexDirection: 'row',
-    gap: 10,
-    marginBottom: 15,
-  },
-  roleOption: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: '#ddd',
-    borderRadius: 8,
-    paddingVertical: 10,
-    alignItems: 'center',
-  },
-  roleOptionActive: {
-    borderColor: '#6C63FF',
-    backgroundColor: '#ECEAFF',
-  },
-  roleOptionText: {
-    color: '#444',
-    fontWeight: '600',
-  },
-  roleOptionTextActive: {
-    color: '#463CCF',
   },
   link: {
     alignItems: 'center',

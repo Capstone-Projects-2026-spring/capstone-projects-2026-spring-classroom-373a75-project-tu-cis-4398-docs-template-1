@@ -35,11 +35,12 @@ const LoginScreen = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Login</Text>
+      <Text style={styles.title}>Admin Login</Text>
+      <Text style={styles.subtitle}>Only admin accounts can sign in.</Text>
 
       <TextInput
         style={styles.input}
-        placeholder="Email or username"
+        placeholder="Admin email or username"
         value={identifier}
         onChangeText={setIdentifier}
         autoCapitalize="none"
@@ -47,7 +48,7 @@ const LoginScreen = ({ navigation }) => {
 
       <TextInput
         style={styles.input}
-        placeholder="Password"
+        placeholder="Admin password"
         value={password}
         onChangeText={setPassword}
         secureTextEntry
@@ -69,10 +70,10 @@ const LoginScreen = ({ navigation }) => {
         style={styles.link}
         onPress={() => navigation.navigate("Register")}
       >
-        <Text style={styles.linkText}>Don&apos;t have an account? Register</Text>
+        <Text style={styles.linkText}>Create an admin account</Text>
       </TouchableOpacity>
 
-      <Text style={styles.hintText}>Quick login: admin/admin or user/user</Text>
+      <Text style={styles.hintText}>Local demo admin: admin / admin</Text>
     </View>
   );
 };
@@ -88,7 +89,12 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "bold",
     textAlign: "center",
-    marginBottom: 30,
+    marginBottom: 10,
+  },
+  subtitle: {
+    textAlign: "center",
+    marginBottom: 20,
+    color: "#555",
   },
   input: {
     borderWidth: 1,

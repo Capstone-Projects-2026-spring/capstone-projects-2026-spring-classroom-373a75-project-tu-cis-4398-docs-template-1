@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from "react";
+import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView, View, useWindowDimensions } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
@@ -8,6 +8,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { AuthProvider, useAuth } from "./src/contexts/AuthContext";
 import LoginScreen from "./src/components/LoginScreen";
 import RegisterScreen from "./src/components/RegisterScreen";
+import UserSelectorScreen from "./src/components/UserSelectorScreen";
 
 // Hooks
 import useAdminAnalytics from "./src/hooks/useAdminAnalytics";
@@ -24,6 +25,7 @@ import SettingsMenuOverlay from "./src/components/SettingsMenuOverlay";
 import InteractionLogModal from "./src/components/InteractionLogModal";
 import SentenceBar from "./src/components/SentenceBar";
 import WordGrid from "./src/components/WordGrid";
+import AdminPasswordModal from "./src/components/AdminPasswordModal";
 import { getFitzgeraldColorForWord } from "./src/utils/fitzgeraldKey";
 
 // Constants & Styles
@@ -54,9 +56,12 @@ function MainContent() {
   const [isAdminAnalyticsVisible, setIsAdminAnalyticsVisible] = useState(false);
   const [isLogsVisible, setIsLogsVisible] = useState(false);
   const [isSettingsVisible, setIsSettingsVisible] = useState(false);
+  const [isAdminPasswordVisible, setIsAdminPasswordVisible] = useState(false);
+  const [isSwitchingToAdmin, setIsSwitchingToAdmin] = useState(false);
+  const [adminPasswordAction, setAdminPasswordAction] = useState("return-to-selector");
   const { width, height } = useWindowDimensions();
-  const { signOut, profile } = useAuth();
-  const isAdmin = profile?.role === "admin";
+  const { signOut, profile, isUserMode, switchBackToAdminMode } = useAuth();
+  const isAdmin = profile?.role === "admin" && !isUserMode;
 
   const { currentRoom, allRooms, setRoomManually } = useLocationDetection();
   const {
@@ -67,7 +72,7 @@ function MainContent() {
     loadAnalytics,
     refreshAnalytics,
   } = useAdminAnalytics();
-  const { interactionLogs, logButtonPress } = useInteractionLogger(currentRoom);
+  const { interactionLogs, logButtonPress } = useInteractionLogger(currentRoom, profile?.id);
 
   // Dynamic UI Scaling
   const smallestSide = Math.min(width, height);
@@ -76,8 +81,14 @@ function MainContent() {
   // --- Handlers ---
 
   const handleLogout = useCallback(async () => {
+    if (isUserMode) {
+      setAdminPasswordAction("return-to-selector");
+      setIsAdminPasswordVisible(true);
+      return;
+    }
+
     await signOut();
-  }, [signOut]);
+  }, [isUserMode, signOut]);
 
   const handleOpenSettings = useCallback(() => {
     logButtonPress("open_settings");
@@ -131,6 +142,30 @@ function MainContent() {
     setIsLogsVisible(false);
   }, []);
 
+  const handleOpenAdminPasswordGate = useCallback(() => {
+    setAdminPasswordAction("return-to-selector");
+    setIsAdminPasswordVisible(true);
+  }, []);
+
+  const handleCloseAdminPasswordGate = useCallback(() => {
+    setIsAdminPasswordVisible(false);
+  }, []);
+
+  const handleConfirmAdminPassword = useCallback(
+    async (password) => {
+      setIsSwitchingToAdmin(true);
+      try {
+        if (adminPasswordAction === "return-to-selector") {
+          await switchBackToAdminMode(password);
+        }
+        setIsAdminPasswordVisible(false);
+      } finally {
+        setIsSwitchingToAdmin(false);
+      }
+    },
+    [adminPasswordAction, switchBackToAdminMode]
+  );
+
   const handleSelectRoom = useCallback(
     (roomId) => {
       setRoomManually(roomId);
@@ -156,6 +191,29 @@ function MainContent() {
     return mergeUniqueWords(CORE_WORDS, roomWords);
   }, [currentRoom]);
 
+  const allowedRooms = useMemo(() => {
+    if (!isUserMode) {
+      return allRooms;
+    }
+
+    const allowedRoomIds = Array.isArray(profile?.allowedRoomIds)
+      ? profile.allowedRoomIds
+      : [];
+
+    return allRooms.filter((room) => allowedRoomIds.includes(room.id));
+  }, [allRooms, isUserMode, profile?.allowedRoomIds]);
+
+  useEffect(() => {
+    if (!isUserMode) {
+      return;
+    }
+
+    const allowedRoomIds = new Set((profile?.allowedRoomIds || []));
+    if (currentRoom?.id && !allowedRoomIds.has(currentRoom.id)) {
+      setRoomManually(null);
+    }
+  }, [currentRoom?.id, isUserMode, profile?.allowedRoomIds, setRoomManually]);
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar style="dark" />
@@ -167,6 +225,8 @@ function MainContent() {
         userRole={profile?.role}
         showSettings={isAdmin}
         uiScale={uiScale}
+        isUserMode={isUserMode}
+        onOpenAdminPasswordGate={handleOpenAdminPasswordGate}
       />
 
       <SentenceBar
@@ -186,7 +246,7 @@ function MainContent() {
         />
 
         <RoomSelector
-          rooms={allRooms}
+          rooms={allowedRooms}
           activeRoomId={currentRoom?.id ?? null}
           onSelectRoom={handleSelectRoom}
           uiScale={uiScale}
@@ -228,6 +288,16 @@ function MainContent() {
         onSubmit={handleSubmitAdminAccess}
         uiScale={uiScale}
       />
+
+      <AdminPasswordModal
+        visible={isAdminPasswordVisible}
+        isSubmitting={isSwitchingToAdmin}
+        onClose={handleCloseAdminPasswordGate}
+        onConfirm={handleConfirmAdminPassword}
+        title="Exit Student Session"
+        subtitle="Enter the same admin password used at login to return to student selection."
+        confirmLabel="Exit"
+      />
     </SafeAreaView>
   );
 }
@@ -235,7 +305,7 @@ function MainContent() {
 // --- Navigation Wrapper ---
 
 function AppNavigator() {
-  const { user, loading } = useAuth();
+  const { user, loading, isUserMode, profile } = useAuth();
 
   if (loading) return null;
 
@@ -246,7 +316,11 @@ function AppNavigator() {
         screenOptions={{ headerShown: false }}
       >
         {user ? (
-          <Stack.Screen name="Main" component={MainContent} />
+          profile?.role === "admin" && !isUserMode ? (
+            <Stack.Screen name="UserSelector" component={UserSelectorScreen} />
+          ) : (
+            <Stack.Screen name="Main" component={MainContent} />
+          )
         ) : (
           <>
             <Stack.Screen name="Login" component={LoginScreen} />

@@ -1,6 +1,20 @@
-import { useCallback, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useCallback, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 import { createInteractionLog } from '../services/interactionRepository';
+
+const LOGS_STORAGE_KEY_PREFIX = '@aac_interaction_logs_';
+const MAX_STORED_LOGS = 500;
+
+export async function loadStoredLogsForUser(userId) {
+  const key = `${LOGS_STORAGE_KEY_PREFIX}${userId || 'anonymous'}`;
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
 
 /**
  * createDeviceId
@@ -28,6 +42,31 @@ const createDeviceId = () => {
 export default function useInteractionLogger(currentRoom, userId = null) {
   const [deviceId] = useState(createDeviceId);
   const [interactionLogs, setInteractionLogs] = useState([]);
+  const storageKey = `${LOGS_STORAGE_KEY_PREFIX}${userId || 'anonymous'}`;
+
+  // Load persisted logs on mount / when userId changes
+  useEffect(() => {
+    AsyncStorage.getItem(storageKey)
+      .then((raw) => {
+        if (raw) {
+          try {
+            setInteractionLogs(JSON.parse(raw));
+          } catch {
+            // corrupt data, ignore
+          }
+        }
+      })
+      .catch(() => {});
+  }, [storageKey]);
+
+  // Persist logs to storage whenever they change
+  useEffect(() => {
+    if (interactionLogs.length === 0) return;
+    void AsyncStorage.setItem(
+      storageKey,
+      JSON.stringify(interactionLogs.slice(-MAX_STORED_LOGS)),
+    );
+  }, [interactionLogs, storageKey]);
 
   const logButtonPress = useCallback(
     (buttonName, metadata = {}) => {
