@@ -1,6 +1,7 @@
 export const sendLog = (message: string) => {
 
-    const timestamp = new Date().toISOString();
+    const now = new Date();
+    const timestamp = now.toLocaleString();
     const formattedMessage = `[${timestamp}] ${message}`;
 
     fetch('http://localhost:8000/api/logs/', {

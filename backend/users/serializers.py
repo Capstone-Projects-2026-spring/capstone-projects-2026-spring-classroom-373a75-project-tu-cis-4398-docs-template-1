@@ -8,6 +8,9 @@ class AdminRegisterSerializer(serializers.ModelSerializer):
         fields = ['id', 'username', 'email', 'password', 'role']
 
     def create(self, validated_data):
+        email = validated_data.get('email')
+        if User.objects.filter(email=email).exists():
+            raise serializers.ValidationError("Email is already in use.")
         validated_data['role'] = 'admin'
         password = validated_data.pop('password', None)
         user = User(**validated_data)
