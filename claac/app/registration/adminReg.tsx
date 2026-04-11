@@ -1,3 +1,4 @@
+import { sendLog } from "@/utils/logger";
 import React, { useState } from "react";
 import { View, Text, TextInput, Pressable, StyleSheet } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -29,16 +30,20 @@ export default function AdminRegisterScreen() {
 
       const data = await response.json();
       console.log("SERVER RESPONSE:", data);
+      //sendLog(`SERVER RESPONSE: ${JSON.stringify(data)}`);
+
       if (data.token) {
         await AsyncStorage.setItem("token", data.token);
         router.replace("/profile");
         console.log("Admin created:", data);
+        //sendLog(`Admin created: ${JSON.stringify(data)}`);
       } else {
         console.log("Registration error:", data);
         alert(data.error || "Failed to create admin account. Please try again. An account with this email may already exist.");
       }
     } catch (error) {
       console.error("Error creating admin:", error);
+      //sendLog(`Error creating admin: ${JSON.stringify(error)}`);
     } 
 
   };

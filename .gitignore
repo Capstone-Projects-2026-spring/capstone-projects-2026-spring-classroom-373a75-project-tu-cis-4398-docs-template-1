@@ -63,3 +63,7 @@ django-secret.yaml
 db-secret.yaml
 
 backend/venv
+
+#dawg this my logging
+claac/logs/log.txt
+

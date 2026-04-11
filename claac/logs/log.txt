@@ -1,0 +1,5 @@
+[4/11/2026, 4:43:11 PM] Register button pressed
+[4/11/2026, 4:43:40 PM] PROFILE DATA: {"id":1,"username":"Bill Joel","email":"Bobby@gmail.clom","role":"admin"}
+[4/11/2026, 4:43:40 PM] CHILDREN DATA: []
+[4/11/2026, 4:43:55 PM] No user authenticated, showing guest grid
+[4/11/2026, 4:44:03 PM] Selected word: it itches me
