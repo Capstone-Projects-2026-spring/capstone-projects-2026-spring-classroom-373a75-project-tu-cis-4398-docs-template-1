@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { View, Text, Pressable } from "react-native";
 import { useRouter, router, useLocalSearchParams } from "expo-router";
 import { styles } from "../../styles/childInterestPageStyle";
+import { sendLog } from "@/utils/logger";
 
 const INTEREST_OPTIONS = ["doll", "cat", "cars", "sports", "music", "books", "lego", "dog"];
 
@@ -144,7 +145,9 @@ export default function ChildInterests({
             <Pressable
                 onPress={() => {handleSave();
                     console.log("Save button pressed with interests:", interests);
+                    sendLog(`Save button pressed with interests: ${JSON.stringify(interests)}`);
                     console.log("Preferred words:", preferredWords);
+                    sendLog(`Preferred words: ${JSON.stringify(preferredWords)}`);
                 }}
                 style={styles.saveButton}>
 
@@ -154,6 +157,7 @@ export default function ChildInterests({
             <Pressable
                 onPress={() => {
                     console.log("Back button pressed, returning to profile page");
+                    sendLog("Back button pressed, returning to profile page");
                     router.back()}
                 }
                 style={styles.backButton}>

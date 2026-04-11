@@ -1,0 +1,88 @@
+Selected word: When?
+Selected word: When?
+Selected word: When?
+Selected word: When?
+"LOGIN RESPONSE:" {"error":"Invalid credentials"}
+"LOGIN RESPONSE:" {"error":"Invalid credentials"}
+Selected word: salty snack
+Selected word: salty snack
+Selected word: salty snack
+Selected word: salty snack
+Speaking sentence: salty snack salty snack salty snack salty snack
+Selected word: thirsty
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Continue as Guest button pressed
+Selected word: No
+Selected word: No
+Selected word: No
+Selected word: No
+Selected word: No
+Speaking sentence: No No No No No
+Login button pressed
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Register button pressed
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+SERVER RESPONSE: [object Object]
+Registration error: [object Object]
+Register button pressed
+Registration error: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+SERVER RESPONSE: {"username":["This field may not be blank."],"password":["This field may not be blank."]}
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Error creating admin: {}
+Error creating admin: {}
+Register button pressed
+Login button pressed
+Login button pressed
+LOGIN RESPONSE: {"error":"Invalid credentials"}
+Register button pressed
+Login button pressed
+Register button pressed
+PROFILE DATA: {"id":1,"username":"dylan","email":"Dylan@yahoo.com","role":"admin"}
+CHILDREN DATA: []
+SERVER RESPONSE: {"user":{"id":2,"username":"billy","guardian":1,"role":"child"},"token":"087520ce-5a97-4e9b-9e00-7aac35fa3c00"}
+Child created successfully, token received: 087520ce-5a97-4e9b-9e00-7aac35fa3c00
+Child created: {"user":{"id":2,"username":"billy","guardian":1,"role":"child"},"token":"087520ce-5a97-4e9b-9e00-7aac35fa3c00"}
+PROFILE DATA: {"id":1,"username":"dylan","email":"Dylan@yahoo.com","role":"admin"}
+CHILDREN DATA: [{"id":2,"username":"billy"}]
+Preferred words: ["ball","game","team"]
+Save button pressed with interests: ["sports"]
+Save button pressed with interests: ["books"]
+Preferred words: ["book","story","read"]
+Selected Child: {"id":2,"username":"billy"}
+Fetching preferred words for user: 2
+Preferred words fetched: ["book","story","read"]
+Selected word: when
+Speaking sentence: when

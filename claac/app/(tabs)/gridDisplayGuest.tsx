@@ -6,6 +6,7 @@ import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from 
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import * as Speech from 'expo-speech';
 import Profile from "../profiles/GuestProfile";
+import { sendLog } from "@/utils/logger";
 
 const Tab = createBottomTabNavigator();
 
@@ -35,6 +36,7 @@ export function GridGuest() {
   const speakSentence = () => {
     const text = sentence.map(s => s.word).join(' ');
     console.log(`Speaking: ${text}`);
+    sendLog(`Speaking sentence: ${text}`);
     Speech.speak(text, { rate: 0.8 });
   };
 
