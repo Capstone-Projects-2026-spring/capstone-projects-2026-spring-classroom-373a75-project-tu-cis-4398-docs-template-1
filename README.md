@@ -46,7 +46,9 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 Here is the [Expo documentation](https://docs.expo.dev/):
 
 ### Get started
-   
+You have 2 options, run on a simulator or using a mobile device of your choosing. 
+
+#### Simulator   
 1. In a new terminal, navigate to the front end.
    ```bash
    cd claac/
@@ -72,11 +74,34 @@ https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&u
 
 6. In the output, you'll find options to open the app - ***Type s*** to run in Expo Go and then ***i*** if you want to run on iOS simulator.
 
-    * If you want to run on a seperate Android device, the qr code provided after step 7 can be scanned.
+    * To run on an IOS simulator, ***Type s***, then ***Type i***
 
-    * To run on as a web development, - ***Type s*** to run in Expo Go and then ***w*** .
 
-7. Press ***"control + c"*** to stop the simulation.
+8. Press ***"control + c"*** to stop the simulation.
+
+#### To run on a Mobile Device
+
+1. First install Expo Go on your mobile device.
+
+   For ios: [Download on App Stort](https://apps.apple.com/us/app/expo-go/id982107779)
+
+   For android: [Download on Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
+
+2. Navigate to front end folder
+   ```bash
+      cd claac/
+   ```
+3. Install Dependencies
+   ```bash
+      npm install
+   ```
+4. Start
+   ```bash
+      npx expo start
+   ```
+5. Start on Phone
+   * ***Type s**, then scan the QR code in terminal. From there tap "Run on Expo Go" at the bottom of your screen.
+   
 
 
 ## Collaborators
@@ -93,3 +118,4 @@ https://expo.dev/signup?utm_term=&utm_campaign=Starter+NDR-OTA-Performance+Max&u
 [Ian Thorpe](https://github.com/IanThorpeTemple)
 
 </div>
+
