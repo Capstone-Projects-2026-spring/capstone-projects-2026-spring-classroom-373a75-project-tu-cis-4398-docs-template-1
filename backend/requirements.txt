@@ -1,0 +1,14 @@
+asgiref==3.11.1
+dj-database-url==3.1.2
+Django==5.2.11
+djangorestframework==3.16.1
+gunicorn==25.1.0
+iniconfig==2.3.0
+packaging==26.0
+pluggy==1.6.0
+psycopg==3.3.3
+psycopg-binary==3.3.3
+pytest==7.3.1
+python-decouple==3.8
+sqlparse==0.5.5
+tzdata==2025.3

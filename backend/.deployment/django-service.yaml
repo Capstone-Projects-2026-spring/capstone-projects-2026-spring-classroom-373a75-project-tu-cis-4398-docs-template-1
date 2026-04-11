@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: claac-backend
+spec:
+  type: ClusterIP
+  selector:
+    app: claac-backend   # must match your Deployment labels
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
