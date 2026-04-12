@@ -28,6 +28,8 @@ tags:
     description: data about the children under an administrators account
   - name: register
     description: handles starting an account and entering the account into the database
+  - name: logs
+    description: endpoint used for recording what actions the user took. 
     
 paths:
   /login/admin/:
@@ -215,6 +217,30 @@ paths:
                 $ref: '#/components/schemas/ChildCreated'
         '400':
             description: Failed Registration
+  
+  /logs/:
+    post:
+      tags:
+        - logs
+      summary: Accesses a file and updates it for recording users actions.
+      operationId: sendLog
+      requestBody:
+        content:
+          text/plain:
+            schema: 
+              type: string
+              example: "[4/11/2026, 4:43:11 PM] Register button pressed"
+      responses:
+        '200':
+          description: successful operation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                    example: true
           
 components:
   schemas:
