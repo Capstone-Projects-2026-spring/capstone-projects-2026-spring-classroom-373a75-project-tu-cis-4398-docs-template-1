@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
-import { SafeAreaView, Text, View, useWindowDimensions } from "react-native";
+import { SafeAreaView, View, useWindowDimensions } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
@@ -221,23 +221,14 @@ function MainContent() {
 
       <AppHeader
         currentRoom={currentRoom}
+        uiMode={uiMode}
         onOpenSettings={handleOpenSettings}
         onLogout={handleLogout}
         userRole={profile?.role}
-        showSettings={isAdmin}
+        showSettings
         showLogout={uiMode === "admin"}
         uiScale={uiScale}
       />
-
-      {uiMode === "user" ? (
-        <View style={styles.roomSwitchNoticeWrap}>
-          <View style={styles.roomSwitchNoticePill}>
-            <Text style={styles.roomSwitchNoticeText}>
-              {currentRoom ? `You're in the ${currentRoom.label}` : "Looking for your room..."}
-            </Text>
-          </View>
-        </View>
-      ) : null}
 
       <SentenceBar
         sentence={sentence}

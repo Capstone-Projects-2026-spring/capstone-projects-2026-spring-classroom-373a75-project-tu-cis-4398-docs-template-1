@@ -28,13 +28,15 @@ const styles = StyleSheet.create({
   },
   roomSwitchNoticePill: {
     alignSelf: 'center',
-    backgroundColor: '#1f7a6b',
+    backgroundColor: '#fff',
     borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: '#E3E6EF',
   },
   roomSwitchNoticeText: {
-    color: '#fff',
+    color: '#1a1a2e',
     fontSize: 12,
     fontWeight: '700',
   },

@@ -169,6 +169,27 @@ export function getRoomByBeaconId(beaconId) {
   );
 }
 
+function normalizeRoomKey(value) {
+  return String(value || '').trim().toLowerCase();
+}
+
+export function getRoomByLabel(label) {
+  const normalizedLabel = normalizeRoomKey(label);
+
+  if (!normalizedLabel) {
+    return null;
+  }
+
+  return (
+    Object.values(ROOM_CONTEXTS).find((room) => {
+      return (
+        normalizeRoomKey(room.label) === normalizedLabel ||
+        normalizeRoomKey(room.id) === normalizedLabel
+      );
+    }) || null
+  );
+}
+
 function normalizeBeaconText(value) {
   return String(value || '').trim().toLowerCase();
 }
