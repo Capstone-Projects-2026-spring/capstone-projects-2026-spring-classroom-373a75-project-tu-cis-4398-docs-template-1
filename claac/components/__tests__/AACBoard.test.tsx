@@ -1,6 +1,11 @@
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
+import renderer from 'react-test-renderer';
+import { FlatList, View } from 'react-native';
 import AACBoard from '../AACBoard';
+import { initialVocabulary } from '../../data/vocabulary';
+
+const { act } = renderer;
 
 jest.mock('expo-image', () => ({
   Image: 'Image',
@@ -22,6 +27,29 @@ describe('AACBoard', () => {
     it('does not show the Go Back button initially', () => {
       const { queryByText } = render(<AACBoard />);
       expect(queryByText('Go Back')).toBeNull();
+    });
+
+    it('updates layout-dependent columns when board height is measured', () => {
+      const expectedBefore = Math.ceil(initialVocabulary.length / 1 + 1);
+      const expectedAfter = Math.ceil(initialVocabulary.length / 2 + 1);
+
+      let tree: renderer.ReactTestRenderer;
+      act(() => {
+        tree = renderer.create(<AACBoard />);
+      });
+
+      const listBefore = tree!.root.findByType(FlatList);
+      expect(listBefore.props.numColumns).toBe(expectedBefore);
+
+      const boardContainer = tree!.root.findByType(View);
+      act(() => {
+        boardContainer.props.onLayout({
+          nativeEvent: { layout: { height: 280 } },
+        });
+      });
+
+      const listAfter = tree!.root.findByType(FlatList);
+      expect(listAfter.props.numColumns).toBe(expectedAfter);
     });
   });
 
@@ -87,5 +115,6 @@ describe('AACBoard', () => {
       fireEvent.press(getByText('Go Back'));
       expect(queryByText('Go Back')).toBeNull();
     });
+    
   });
 });

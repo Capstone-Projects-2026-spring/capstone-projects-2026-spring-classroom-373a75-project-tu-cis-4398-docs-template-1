@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { NavigationContainer } from '@react-navigation/native';
 import Profile from '../profile';
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
@@ -14,17 +15,6 @@ jest.mock('expo-router', () => ({
     useLocalSearchParams: () => ({}),
 }));
 
-jest.mock('@react-navigation/bottom-tabs', () => {
-    const React = require('react');
-    const { View } = require('react-native');
-    return {
-        createBottomTabNavigator: () => ({
-            Navigator: ({ children }: any) => React.createElement(View, null, children),
-            Screen: () => null,
-        }),
-    };
-});
-
 jest.mock('../../profiles/GuestProfile', () => {
     const React = require('react');
     const { Text } = require('react-native');
@@ -38,7 +28,11 @@ jest.mock('../../profiles/AdminProfile', () => {
 });
 
 jest.mock('../../profiles/ChildProfile', () => () => null);
-jest.mock('../gridDisplay', () => () => null);
+jest.mock('../gridDisplay', () => {
+    const React = require('react');
+    const { Text } = require('react-native');
+    return () => React.createElement(Text, null, 'Grid Display Mock');
+});
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -73,9 +67,23 @@ describe('Profile', () => {
             json: async () => ({ id: 1, username: 'Admin', role: 'admin' }),
         }) as jest.Mock;
 
-        const { queryByText } = render(<Profile />);
+        const { queryByText, findByText, getAllByText } = render(
+            <NavigationContainer>
+                <Profile />
+            </NavigationContainer>
+        );
+
         await waitFor(() => {
             expect(queryByText('Loading...')).toBeNull();
         });
+
+        expect(await findByText('Admin Profile')).toBeTruthy();
+        expect(getAllByText('Grid Display').length).toBeGreaterThan(0);
+        expect(getAllByText('Profile').length).toBeGreaterThan(0);
+
+        fireEvent.press(getAllByText('Grid Display')[0]);
+        expect(await findByText('Grid Display Mock')).toBeTruthy();
     });
+
+    
 });

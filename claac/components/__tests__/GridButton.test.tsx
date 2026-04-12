@@ -67,4 +67,28 @@ describe('GridButton', () => {
       expect.arrayContaining([expect.objectContaining({ backgroundColor: '#007AFF' })])
     );
   });
+
+  it('calls onMeasuredWidth with the button width when measured', () => {
+    const onMeasuredWidth = jest.fn();
+    const { getByTestId } = render(
+      <GridButton word="Hello" image={mockImage} onPress={jest.fn()} onMeasuredWidth={onMeasuredWidth} />
+    );
+    fireEvent(getByTestId('grid-button'), 'layout', {
+      nativeEvent: { layout: { width: 100 } },
+    });
+    expect(onMeasuredWidth).toHaveBeenCalledWith(100);
+  }); 
+
+  it('does not call onMeasuredWidth if it is not provided', () => {
+    const { getByTestId } = render(
+      <GridButton word="Hello" image={mockImage} onPress={jest.fn()} />
+    );
+    fireEvent(getByTestId('grid-button'), 'layout', {
+      nativeEvent: { layout: { width: 100 } },
+    });
+    // No error should occur and onMeasuredWidth should not be called
+  });
+
+  
+
 });
