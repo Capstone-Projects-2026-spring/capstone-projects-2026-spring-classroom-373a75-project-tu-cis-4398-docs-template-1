@@ -4,8 +4,9 @@ import GridButton from './GridButton'
 
 const styles = StyleSheet.create({
     container: {
-        marginTop: 20,
-        padding: 10,
+        paddingTop: 0,
+        paddingHorizontal: 10,
+        paddingBottom: 10,
         backgroundColor: '#f0f0f0',
         borderRadius: 8,
     },
@@ -20,7 +21,7 @@ interface PreferredWordsProps {
 
 export default function PreferredWords( props: PreferredWordsProps) {
     const words = props.words;
-    const numColumns = 4;
+    const numColumns = 1;
     return (
         <View style={styles.container}>
             <FlatList

@@ -6,9 +6,10 @@ type GridButtonProps = {
   image: ImageSourcePropType;
   onPress: () => void;
   backgroundColor?: string; 
+  onMeasuredWidth?: (width: number) => void; // optional callback to be used on the width of a button. 
 };
 
-export default function GridButton({ word, image, onPress, backgroundColor }: GridButtonProps) {
+export default function GridButton({ word, image, onPress, backgroundColor, onMeasuredWidth }: GridButtonProps) {
   return (
     <Pressable
       testID="grid-button"
@@ -18,6 +19,7 @@ export default function GridButton({ word, image, onPress, backgroundColor }: Gr
         pressed && styles.pressed
       ]}
       onPress={onPress}
+      onLayout={(e) => onMeasuredWidth?.(e.nativeEvent.layout.width)} // if the onMeasuredWidth function is provided, call it with the width of this button when it's measured, this is passed down from the AACBoard and gridDisplay to find the right width for the preferred words column.
     >
       <Image source={image} style={styles.icon} contentFit="contain" />
       <Text style={styles.text}>{word}</Text>

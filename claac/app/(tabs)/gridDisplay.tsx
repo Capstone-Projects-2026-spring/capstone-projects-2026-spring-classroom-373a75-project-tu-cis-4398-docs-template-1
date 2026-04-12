@@ -6,32 +6,27 @@ import { useFocusEffect } from '@react-navigation/native';
 import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
 import * as Speech from 'expo-speech';
 import { GridGuest } from "./gridDisplayGuest";
+import { styles } from "../../styles/gridDisplayStyle";
 
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 10,
-  },
-  navtab: {
-    flexDirection: "row",
-    alignItems: "center",
-    padding: 10,
-    tintColor: "#000000",
-    width: 50,
-    height: 50,
-  },
-});
 
 interface GridProps {
   selectedChild: any;
 }
+
+const GRID_BUTTON_MARGIN = 8; // preset margin for GridButtons
+const PREFERRED_SIDE_PADDING = 10; // preset horizontal padding of PreferredWords column.
 
 export default function Grid( {selectedChild} : GridProps) {
   const [words, setWords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sentence, setSentence] = useState<SentenceWord[]>([]);
   const [preferredImages, setPreferredImages] = useState<ImageSourcePropType[]>([]);
+  const [boardButtonWidth, setBoardButtonWidth] = useState(0);
+
+  const preferredColumnWidth =
+    words.length > 0 && boardButtonWidth > 0
+      ? boardButtonWidth + (2 * GRID_BUTTON_MARGIN) + (2 * PREFERRED_SIDE_PADDING)
+      : 0; //if there are interest, make the preferred column with as the buttons plus the padding, making all the buttons the same size.
 
   const addWord = (word: string, image: ImageSourcePropType) =>
     setSentence(prev => [...prev, { word, image }]);
@@ -41,6 +36,11 @@ export default function Grid( {selectedChild} : GridProps) {
     const text = sentence.map(s => s.word).join(' ');
     console.log(`Speaking: ${text}`);
     Speech.speak(text, { rate: 0.8 });
+  };
+  const BoardButtonWidthChange = (width: number) => { // function to find the right width for the preferred words column. Changes the state in ths file to narrow down on right width. 
+    if (Math.abs(width - boardButtonWidth) > 0.5) {
+      setBoardButtonWidth(width);
+    }
   };
 
   // just for proof of concept right now
@@ -120,8 +120,16 @@ export default function Grid( {selectedChild} : GridProps) {
   return (
     <View style={styles.container}>
       <SentenceBar words={sentence} onRemoveWord={removeWord} onClear={clearSentence} onSpeak={speakSentence} />
-      <AACBoard onWordAdded={addWord} />
-      <PreferredWords words={words} images={preferredImages} onWordAdded={addWord} />
+      <View style={styles.contentRow}>
+        <View style={styles.boardContainer}>
+          {/*pass the function on to the AACBoard, which is really just to pass on to the GridButtons */}
+          <AACBoard onWordAdded={addWord} onButtonWidthChange={BoardButtonWidthChange} />
+        </View>
+        {/* make the width of the preferered words to the one we calculated */}
+        <View style={{ width: preferredColumnWidth }}>
+          <PreferredWords words={words} images={preferredImages} onWordAdded={addWord} />
+        </View>
+      </View>
     </View>
   );
 }
