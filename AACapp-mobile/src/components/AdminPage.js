@@ -7,16 +7,16 @@ import {
   ScrollView,
   TextInput,
   Alert,
-
 } from "react-native";
 import InteractionLogModal from "./InteractionLogModal";
 import { fetchInteractionLogs } from "../services/interactionRepository";
 
 export default function AdminPage({ navigation }) {
-
   const [name, setName] = useState("");
   const [age, setAge] = useState("");
   const [users, setUsers] = useState([]);
+  const [logsVisible, setLogsVisible] = useState(false);
+  const [logs, setLogs] = useState([]);
 
   const handleCreateUser = () => {
     if (!name || !age) {
@@ -38,8 +38,6 @@ export default function AdminPage({ navigation }) {
   const handleSelectUser = (user) => {
     navigation.navigate("Main", { selectedUser: user });
   };
-  const [logsVisible, setLogsVisible] = useState(false);
-  const [logs, setLogs] = useState([]);
 
   const handleViewLogs = async () => {
     try {
@@ -51,104 +49,103 @@ export default function AdminPage({ navigation }) {
     }
   };
 
-
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Admin Dashboard</Text>
-      <Text style={styles.subtitle}>
-        Welcome to the administration page
-      </Text>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Create User Account</Text>
-        <Text style={styles.cardText}>
-          Add new AAC users and manage profiles.
+    <>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.title}>Admin Dashboard</Text>
+        <Text style={styles.subtitle}>
+          Welcome to the administration page
         </Text>
 
-        <TextInput
-	  style={styles.input}
-	  placeholder="Name"
-	  value={name}
-	  onChangeText={setName}
-	/>
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Create User Account</Text>
+          <Text style={styles.cardText}>
+            Add new AAC users and manage profiles.
+          </Text>
 
-	<TextInput
-	  style={styles.input}
-	  placeholder="Age"
-	  value={age}
-	  onChangeText={setAge}
-	  keyboardType="numeric"
-	/>
-	 <TouchableOpacity style={styles.button} onPress={handleCreateUser}>
-          <Text style={styles.buttonText}>Create User</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Name"
+            value={name}
+            onChangeText={setName}
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Age"
+            value={age}
+            onChangeText={setAge}
+            keyboardType="numeric"
+          />
+
+          <TouchableOpacity style={styles.button} onPress={handleCreateUser}>
+            <Text style={styles.buttonText}>Create User</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Select User</Text>
+          <Text style={styles.cardText}>
+            Choose a created user to open the AAC page.
+          </Text>
+
+          {users.length === 0 ? (
+            <Text style={styles.cardText}>No users created yet.</Text>
+          ) : (
+            users.map((user) => (
+              <TouchableOpacity
+                key={user.id}
+                style={styles.userItem}
+                onPress={() => handleSelectUser(user)}
+              >
+                <Text style={styles.userName}>{user.name}</Text>
+                <Text style={styles.userAge}>Age: {user.age}</Text>
+              </TouchableOpacity>
+            ))
+          )}
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>Manage Beacons</Text>
+          <Text style={styles.cardText}>
+            Connect and assign beacons to rooms.
+          </Text>
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Manage Beacons</Text>
+          </TouchableOpacity>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>System Logs</Text>
+          <Text style={styles.cardText}>
+            Review interaction logs and events.
+          </Text>
+          <TouchableOpacity style={styles.button} onPress={handleViewLogs}>
+            <Text style={styles.buttonText}>View Logs</Text>
+          </TouchableOpacity>
+        </View>
+
+        <TouchableOpacity
+          style={[styles.button, styles.switchButton]}
+          onPress={() => navigation.navigate("Main")}
+        >
+          <Text style={styles.buttonText}>Go To AAC User Page</Text>
         </TouchableOpacity>
-      </View>
 
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Select User</Text>
-        <Text style={styles.cardText}>
-          Choose a created user to open the AAC page.
-        </Text>
-
-        {users.length === 0 ? (
-          <Text style={styles.cardText}>No users created yet.</Text>
-        ) : (
-          users.map((user) => (
-            <TouchableOpacity
-              key={user.id}
-              style={styles.userItem}
-              onPress={() => handleSelectUser(user)}
-            >
-              <Text style={styles.userName}>{user.name}</Text>
-              <Text style={styles.userAge}>Age: {user.age}</Text>
-            </TouchableOpacity>
-          ))
-        )}
-      </View>
-
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>Manage Beacons</Text>
-        <Text style={styles.cardText}>
-          Connect and assign beacons to rooms.
-        </Text>
-        <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Manage Beacons</Text>
+        <TouchableOpacity
+          style={[styles.button, styles.logoutButton]}
+          onPress={() => navigation.navigate("Login")}
+        >
+          <Text style={styles.buttonText}>Log Out</Text>
         </TouchableOpacity>
-      </View>
-
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>System Logs</Text>
-        <Text style={styles.cardText}>
-          Review interaction logs and events.
-        </Text>
-        <TouchableOpacity style={styles.button} onPress={handleViewLogs}>
-          <Text style={styles.buttonText}>View Logs</Text>
-        </TouchableOpacity>
-      </View>
-
-      <TouchableOpacity
-        style={[styles.button, styles.switchButton]}
-        onPress={() => navigation.navigate("Main")}
-      >
-        <Text style={styles.buttonText}>Go To AAC User Page</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        style={[styles.button, styles.logoutButton]}
-        onPress={() => navigation.navigate("Login")}
-      >
-        <Text style={styles.buttonText}>Log Out</Text>
-      </TouchableOpacity>
+      </ScrollView>
 
       <InteractionLogModal
-	visible={logsVisible}
-	logs={logs}
-	onclose={() => setsLogsVisibile(false)}
+        visible={logsVisible}
+        logs={logs}
+        onClose={() => setLogsVisible(false)}
       />
-
-
-    </ScrollView>
+    </>
   );
 }
 
@@ -203,8 +200,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
     fontSize: 16,
   },
-
-    input: {
+  input: {
     borderWidth: 1,
     borderColor: "#ddd",
     padding: 12,
