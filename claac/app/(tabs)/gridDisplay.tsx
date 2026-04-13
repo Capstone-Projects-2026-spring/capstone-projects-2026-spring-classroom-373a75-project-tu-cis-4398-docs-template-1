@@ -6,6 +6,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { ActivityIndicator, ImageSourcePropType, StyleSheet, View, Image } from "react-native";
 import * as Speech from 'expo-speech';
 import { GridGuest } from "./gridDisplayGuest";
+import { sendLog } from "@/utils/logger";
 import { styles } from "../../styles/gridDisplayStyle";
 
 
@@ -35,6 +36,7 @@ export default function Grid( {selectedChild} : GridProps) {
   const speakSentence = () => {
     const text = sentence.map(s => s.word).join(' ');
     console.log(`Speaking: ${text}`);
+    sendLog(`Speaking sentence: ${text}`);
     Speech.speak(text, { rate: 0.8 });
   };
   const BoardButtonWidthChange = (width: number) => { // function to find the right width for the preferred words column. Changes the state in ths file to narrow down on right width. 
@@ -52,6 +54,8 @@ export default function Grid( {selectedChild} : GridProps) {
     useCallback(() => {
       if (selectedChild) {
         console.log("Selected Child:", selectedChild);
+        sendLog(`Selected Child: ${JSON.stringify(selectedChild)}`);
+
         fetchPreferredWords();
       } else {
         setLoading(false);
@@ -84,6 +88,7 @@ export default function Grid( {selectedChild} : GridProps) {
   const fetchPreferredWords = async () => {
     try {
       console.log("Fetching preferred words for user:", userId);
+      sendLog(`Fetching preferred words for user: ${userId}`);
       // production URL - https://caprifoliaceous-dessie-postpositively.ngrok-free.dev/api/users/${userId}/preferred-words/
       const response = await fetch(`http://localhost:8000/api/users/${userId}/preferred-words/`);
       const data = await response.json();
@@ -92,6 +97,7 @@ export default function Grid( {selectedChild} : GridProps) {
       }
       setWords(data.preferred_words);
       console.log("Preferred words fetched:", data.preferred_words);
+      sendLog(`Preferred words fetched: ${JSON.stringify(data.preferred_words)}`);
       // Clear previous images before fetching new ones
       setPreferredImages([]);
       for (const word of data.preferred_words) {
@@ -99,6 +105,7 @@ export default function Grid( {selectedChild} : GridProps) {
       }
     } catch (error) {
       console.error("Error fetching preferred words:", error);
+      sendLog(`Error fetching preferred words: ${JSON.stringify(error)}`);
     } finally {
       setLoading(false);
     }
@@ -114,6 +121,7 @@ export default function Grid( {selectedChild} : GridProps) {
 
   if (userId === 0) {
     console.log("No user authenticated, showing guest grid");
+    sendLog("No user authenticated, showing guest grid");
     return <GridGuest />;
   }
 

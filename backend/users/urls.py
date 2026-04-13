@@ -10,4 +10,6 @@ urlpatterns = [
     path('register/admin/', views.register_admin, name='register_admin'),
     path('register/child/', views.register_child, name='register_child'),
     path('login/admin/', views.login_admin, name='login_admin'),
+    path("logs/", views.takingAlog, name="takingAlog")
+
 ]

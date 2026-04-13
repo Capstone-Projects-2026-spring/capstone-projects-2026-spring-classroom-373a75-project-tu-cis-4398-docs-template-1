@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Button, FlatList, ImageSourcePropType, StyleSheet, View, useWindowDimensions} from 'react-native';
 import { AACNode, initialVocabulary } from '../data/vocabulary';
 import GridButton from './GridButton';
+import { sendLog } from '@/utils/logger';
 
 type AACBoardProps = {
   onWordAdded?: (word: string, image: ImageSourcePropType) => void;
@@ -20,6 +21,8 @@ export default function AACBoard({ onWordAdded, onButtonWidthChange }: AACBoardP
       setCurrentWords(node.subWords);
     } else {
       console.log(`Speaking: ${node.word}`);
+      sendLog(`Selected word: ${node.word}`);
+      
       onWordAdded?.(node.word, node.image);
     }
   };
