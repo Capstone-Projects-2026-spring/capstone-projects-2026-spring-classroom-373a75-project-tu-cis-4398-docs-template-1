@@ -8,8 +8,12 @@ create table if not exists public.rooms (
   emoji text,
   color text,
   beacon_id text unique,
+  radius numeric,
   created_at timestamptz not null default now()
 );
+
+comment on column public.rooms.radius is
+  'Optional per-room BLE detection radius in meters. Null falls back to the existing app RSSI-based room detection behavior.';
 
 create table if not exists public.word_labels (
   id bigint generated always as identity primary key,
@@ -104,6 +108,15 @@ create policy "Public can read rooms"
   for select
   to anon, authenticated
   using (true);
+
+drop policy if exists "Admins can update rooms" on public.rooms;
+drop policy if exists "Dev can update rooms" on public.rooms;
+create policy "Dev can update rooms"
+  on public.rooms
+  for update
+  to anon, authenticated
+  using (true)
+  with check (true);
 
 drop policy if exists "Public can read labels" on public.word_labels;
 create policy "Public can read labels"

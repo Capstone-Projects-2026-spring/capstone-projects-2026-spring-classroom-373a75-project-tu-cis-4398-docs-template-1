@@ -1,7 +1,6 @@
 import {
   Alert,
   FlatList,
-  Modal,
   Platform,
   Pressable,
   SafeAreaView,
@@ -98,8 +97,12 @@ export default function InteractionLogModal({ visible, logs, onClose, title = 'I
     }
   }, [isExporting, logs]);
 
+  if (!visible) {
+    return null;
+  }
+
   return (
-    <Modal visible={visible} animationType="slide" onRequestClose={onClose} statusBarTranslucent>
+    <View style={styles.screenOverlay}>
       <SafeAreaView style={styles.logsModalSafeArea}>
         <View
           style={[
@@ -137,6 +140,6 @@ export default function InteractionLogModal({ visible, logs, onClose, title = 'I
           )}
         </View>
       </SafeAreaView>
-    </Modal>
+    </View>
   );
 }

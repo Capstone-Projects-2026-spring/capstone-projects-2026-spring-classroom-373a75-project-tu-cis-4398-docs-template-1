@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useCallback, useEffect } from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaView, View, useWindowDimensions } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
@@ -19,6 +20,7 @@ import useInteractionLogger from "./src/hooks/useInteractionLogger";
 // Components
 import AdminAccessModal from "./src/components/AdminAccessModal";
 import AdminAnalyticsModal from "./src/components/AdminAnalyticsModal";
+import AdminBeaconRadiusModal from "./src/components/AdminBeaconRadiusModal";
 import RoomSelector from "./src/components/RoomSelector";
 import AppHeader from "./src/components/AppHeader";
 import SettingsMenuOverlay from "./src/components/SettingsMenuOverlay";
@@ -33,20 +35,7 @@ import { DEFAULT_SUGGESTIONS, CORE_WORDS } from "./src/constants/aacVocabulary";
 import styles from "./src/styles/appStyles";
 
 const Stack = createNativeStackNavigator();
-
-// --- Utility Functions ---
-
-function mergeUniqueWords(primaryWords, secondaryWords) {
-  const seen = new Set();
-  const merged = [];
-  for (const word of [...primaryWords, ...secondaryWords]) {
-    const key = word.label.toLowerCase().trim();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    merged.push(word);
-  }
-  return merged;
-}
+const UI_MODE_STORAGE_KEY = "aacUiMode";
 
 // --- Main Application Content ---
 
@@ -54,16 +43,29 @@ function MainContent() {
   const [adminAccessCode, setAdminAccessCode] = useState("");
   const [isAdminAccessVisible, setIsAdminAccessVisible] = useState(false);
   const [isAdminAnalyticsVisible, setIsAdminAnalyticsVisible] = useState(false);
+  const [isBeaconRadiusVisible, setIsBeaconRadiusVisible] = useState(false);
   const [isLogsVisible, setIsLogsVisible] = useState(false);
   const [isSettingsVisible, setIsSettingsVisible] = useState(false);
   const [isAdminPasswordVisible, setIsAdminPasswordVisible] = useState(false);
   const [isSwitchingToAdmin, setIsSwitchingToAdmin] = useState(false);
   const [adminPasswordAction, setAdminPasswordAction] = useState("return-to-selector");
+  const [uiMode, setUiMode] = useState("admin");
+  const [isUiModeReady, setIsUiModeReady] = useState(false);
   const { width, height } = useWindowDimensions();
   const { signOut, profile, isUserMode, switchBackToAdminMode } = useAuth();
   const isAdmin = profile?.role === "admin" && !isUserMode;
 
-  const { currentRoom, allRooms, setRoomManually } = useLocationDetection();
+  const {
+    currentRoom,
+    allRooms,
+    beaconDistancesByRoomId,
+    clearRoomRadiusSaveError,
+    roomRadiusSaveError,
+    roomRadiusSaveSuccessMessage,
+    saveRoomRadius,
+    savingRoomRadiusId,
+    setRoomManually,
+  } = useLocationDetection();
   const {
     analytics,
     clearAdminSession,
@@ -73,6 +75,41 @@ function MainContent() {
     refreshAnalytics,
   } = useAdminAnalytics();
   const { interactionLogs, logButtonPress } = useInteractionLogger(currentRoom, profile?.id);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadUiMode = async () => {
+      try {
+        const storedMode = await AsyncStorage.getItem(UI_MODE_STORAGE_KEY);
+        if (isMounted && (storedMode === "admin" || storedMode === "user")) {
+          setUiMode(storedMode);
+        }
+      } catch (error) {
+        console.warn("[UI] Failed to load UI mode:", error.message);
+      } finally {
+        if (isMounted) {
+          setIsUiModeReady(true);
+        }
+      }
+    };
+
+    loadUiMode();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isUiModeReady) {
+      return;
+    }
+
+    AsyncStorage.setItem(UI_MODE_STORAGE_KEY, uiMode).catch((error) => {
+      console.warn("[UI] Failed to save UI mode:", error.message);
+    });
+  }, [isUiModeReady, uiMode]);
 
   // Dynamic UI Scaling
   const smallestSide = Math.min(width, height);
@@ -103,6 +140,17 @@ function MainContent() {
     setIsSettingsVisible(false);
     setIsAdminAccessVisible(true);
   }, []);
+
+  const handleOpenBeaconRadiusSettings = useCallback(() => {
+    clearRoomRadiusSaveError();
+    setIsSettingsVisible(false);
+    setIsBeaconRadiusVisible(true);
+  }, [clearRoomRadiusSaveError]);
+
+  const handleCloseBeaconRadiusSettings = useCallback(() => {
+    clearRoomRadiusSaveError();
+    setIsBeaconRadiusVisible(false);
+  }, [clearRoomRadiusSaveError]);
 
   const handleCloseAdminAccess = useCallback(() => {
     clearAdminSession();
@@ -137,6 +185,16 @@ function MainContent() {
     setIsSettingsVisible(false);
     setIsLogsVisible(true);
   }, []);
+
+  const handleToggleUiMode = useCallback(() => {
+    const nextMode = uiMode === "admin" ? "user" : "admin";
+    logButtonPress("switch_ui_mode", {
+      fromMode: uiMode,
+      toMode: nextMode,
+    });
+    setUiMode(nextMode);
+    setIsSettingsVisible(false);
+  }, [logButtonPress, uiMode]);
 
   const handleCloseLogs = useCallback(() => {
     setIsLogsVisible(false);
@@ -184,11 +242,8 @@ function MainContent() {
 
   // --- Memos ---
 
-  const words = useMemo(() => {
-    const roomWords = currentRoom
-      ? currentRoom.suggestions
-      : DEFAULT_SUGGESTIONS;
-    return mergeUniqueWords(CORE_WORDS, roomWords);
+  const roomWords = useMemo(() => {
+    return currentRoom ? currentRoom.suggestions : DEFAULT_SUGGESTIONS;
   }, [currentRoom]);
 
   const allowedRooms = useMemo(() => {
@@ -214,16 +269,22 @@ function MainContent() {
     }
   }, [currentRoom?.id, isUserMode, profile?.allowedRoomIds, setRoomManually]);
 
+  if (!isUiModeReady) {
+    return null;
+  }
+
   return (
     <SafeAreaView style={styles.safe}>
       <StatusBar style="dark" />
 
       <AppHeader
         currentRoom={currentRoom}
+        uiMode={uiMode}
         onOpenSettings={handleOpenSettings}
         onLogout={handleLogout}
         userRole={profile?.role}
-        showSettings={isAdmin}
+        showSettings
+        showLogout={uiMode === "admin"}
         uiScale={uiScale}
         isUserMode={isUserMode}
         onOpenAdminPasswordGate={handleOpenAdminPasswordGate}
@@ -237,27 +298,46 @@ function MainContent() {
         uiScale={uiScale}
       />
 
-      <View style={{ flex: 1, flexDirection: "row", gap: 8 }}>
+      <View style={{ flex: 1, flexDirection: "row", gap: uiMode === "admin" ? 8 : 0 }}>
         <WordGrid
-          words={words}
+          coreWords={CORE_WORDS}
+          roomWords={roomWords}
+          roomLabel={currentRoom?.label ?? "General"}
           getWordColor={getFitzgeraldColorForWord}
           onAddWord={addWord}
           uiScale={uiScale}
         />
 
-        <RoomSelector
-          rooms={allowedRooms}
-          activeRoomId={currentRoom?.id ?? null}
-          onSelectRoom={handleSelectRoom}
-          uiScale={uiScale}
-        />
+        {uiMode === "admin" ? (
+          <RoomSelector
+            rooms={allowedRooms}
+            activeRoomId={currentRoom?.id ?? null}
+            onSelectRoom={handleSelectRoom}
+            uiScale={uiScale}
+          />
+        ) : null}
       </View>
 
       <SettingsMenuOverlay
         visible={isSettingsVisible}
         onClose={handleCloseSettings}
+        onOpenBeaconRadiusSettings={handleOpenBeaconRadiusSettings}
         onOpenAdminAnalytics={handleOpenAdminAnalytics}
         onViewLogs={handleOpenLogsFromSettings}
+        currentUiMode={uiMode}
+        onToggleUiMode={handleToggleUiMode}
+        uiScale={uiScale}
+      />
+
+      <AdminBeaconRadiusModal
+        visible={isBeaconRadiusVisible}
+        rooms={allRooms}
+        beaconDistancesByRoomId={beaconDistancesByRoomId}
+        errorMessage={roomRadiusSaveError}
+        successMessage={roomRadiusSaveSuccessMessage}
+        savingRoomId={savingRoomRadiusId}
+        onClose={handleCloseBeaconRadiusSettings}
+        onSaveRoomRadius={saveRoomRadius}
         uiScale={uiScale}
       />
 

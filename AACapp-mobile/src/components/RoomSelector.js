@@ -8,16 +8,21 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { usePictogram } from '../hooks/usePictogram';
+import { getRoomByLabel } from '../data/roomContexts';
 
 const GENERAL_ROOM_ARASAAC_ID = 27798;
 
-function RoomPictogram({ label, arasaacId, color, isActive, uiScale }) {
-  const { uri, loading, error } = usePictogram(label, arasaacId);
+function RoomPictogram({ room, label, arasaacId, color, isActive, uiScale }) {
+  const matchedRoom = room ? getRoomByLabel(room.label ?? room.id) : null;
+  const resolvedLabel = label ?? matchedRoom?.label ?? 'Home';
+  const resolvedArasaacId = arasaacId ?? matchedRoom?.arasaacId;
+  const resolvedColor = color ?? matchedRoom?.color ?? '#6C63FF';
+  const { uri, loading, error } = usePictogram(resolvedLabel, resolvedArasaacId);
   const iconSize = Math.round(Math.max(30, Math.min(56, 42 * uiScale)));
   const fallbackSize = Math.round(Math.max(30, Math.min(52, 40 * uiScale)));
 
   if (loading) {
-    return <ActivityIndicator size="small" color={isActive ? '#fff' : color} />;
+    return <ActivityIndicator size="small" color={isActive ? '#fff' : resolvedColor} />;
   }
 
   if (uri && !error) {
@@ -26,7 +31,7 @@ function RoomPictogram({ label, arasaacId, color, isActive, uiScale }) {
         source={{ uri }}
         style={[styles.chipPictogram, { width: iconSize, height: iconSize }]}
         resizeMode="contain"
-        accessibilityLabel={label}
+        accessibilityLabel={resolvedLabel}
       />
     );
   }
@@ -39,17 +44,17 @@ function RoomPictogram({ label, arasaacId, color, isActive, uiScale }) {
           width: fallbackSize,
           height: fallbackSize,
           borderRadius: Math.round(10 * uiScale),
-          borderColor: isActive ? '#fff' : color,
+          borderColor: isActive ? '#fff' : resolvedColor,
         },
       ]}
     >
       <Text
         style={[
           styles.chipFallbackText,
-          { color: isActive ? '#fff' : color, fontSize: Math.round(20 * uiScale) },
+          { color: isActive ? '#fff' : resolvedColor, fontSize: Math.round(20 * uiScale) },
         ]}
       >
-        {label.charAt(0).toUpperCase()}
+        {resolvedLabel.charAt(0).toUpperCase()}
       </Text>
     </View>
   );
@@ -100,6 +105,7 @@ export default function RoomSelector({
           accessibilityLabel="General room"
         >
           <RoomPictogram
+            room={{ label: 'Home' }}
             label="Home"
             arasaacId={GENERAL_ROOM_ARASAAC_ID}
             color="#6C63FF"
@@ -136,6 +142,7 @@ export default function RoomSelector({
               accessibilityLabel={room.label}
             >
               <RoomPictogram
+                room={room}
                 label={room.label}
                 arasaacId={room.arasaacId}
                 color={room.color}
