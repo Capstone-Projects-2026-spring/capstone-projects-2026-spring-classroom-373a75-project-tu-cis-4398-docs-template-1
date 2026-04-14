@@ -1,0 +1,6 @@
+module Pods_AACappmobile {
+  umbrella header "Pods-AACappmobile-umbrella.h"
+
+  export *
+  module * { export * }
+}

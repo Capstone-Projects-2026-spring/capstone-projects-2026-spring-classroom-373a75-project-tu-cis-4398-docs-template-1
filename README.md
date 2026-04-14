@@ -1,43 +1,70 @@
-<div align="center">
+# AAC Beacon
 
-# Project Name
-[![Report Issue on Jira](https://img.shields.io/badge/Report%20Issues-Jira-0052CC?style=flat&logo=jira-software)](https://temple-cis-projects-in-cs.atlassian.net/jira/software/c/projects/DT/issues)
-[![Deploy Docs](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml/badge.svg)](https://github.com/ApplebaumIan/tu-cis-4398-docs-template/actions/workflows/deploy.yml)
-[![Documentation Website Link](https://img.shields.io/badge/-Documentation%20Website-brightgreen)](https://applebaumian.github.io/tu-cis-4398-docs-template/)
+# Initial commit
 
-
-</div>
-
-
-## Keywords
-
-Section #, as well as any words that quickly give your peers insights into the application like programming language, development platform, type of application, etc.
-
-## Project Abstract
-
-This document proposes a novel application of a text message (SMS or Email) read-out and hands-free call interacted between an Android Smartphone and an infotainment platform (headunit) in a car environment. When a phone receives an SMS or Email, the text message is transferred from the phone to the headunit through a Bluetooth connection. On the headunit, user can control which and when the received SMS or E-mail to be read out through the in-vehicle audio system. The user may press one button on the headunit to activate the hands-free feature to call back the SMS sender.
-
-## High Level Requirement
-
-Describe the requirements – i.e., what the product does and how it does it from a user point of view – at a high level.
-
-## Conceptual Design
-
-Describe the initial design concept: Hardware/software architecture, programming language, operating system, etc.
-
-## Background
-
-The background will contain a more detailed description of the product and a comparison to existing similar projects/products. A literature search should be conducted and the results listed. Proper citation of sources is required. If there are similar open-source products, you should state whether existing source will be used and to what extent. If there are similar closed-source/proprietary products, you should state how the proposed product will be similar and different.
-
-## Required Resources
-
-Discuss what you need to develop this project. This includes background information you will need to acquire, hardware resources, and software resources. If these are not part of the standard Computer Science Department lab resources, these must be identified early and discussed with the instructor.
+AAC Beacon is a smart communication tool designed to make finding and using frequently needed words faster and easier. When a user connects to the beacon in a room, it automatically provides access to a personalized set of words without the need to search through files or menus. Each beacon is tailored to the user's favorite words for that specific room, saving time and improving communication efficiency.
 
 ## Collaborators
+- Walid Parast
+- Joey Slepski
+- Junwei Chen
+- Cian Brownlee
+- Benjamin No
+- Joshua Slootsky
+- Daniel Galvez
 
-<div align="center">
+---
 
-[//]: # (Replace with your collaborators)
-[Ian Tyler Applebaum](https://github.com/ApplebaumIan) • [Kyle Dragon Lee](https://github.com/leekd99)
+## Setting Up the Test Environment
 
-</div>
+### Prerequisites
+- **Node.js** (v18 or later recommended)
+- **npm** (comes with Node.js)
+- **Expo Go** app installed on your iOS or Android device
+  - iOS: [Download on the App Store](https://apps.apple.com/app/expo-go/id982107779)
+  - Android: [Download on Google Play](https://play.google.com/store/apps/details?id=host.exp.exponent)
+
+### Steps
+
+1. **Navigate to the app directory**
+   ```bash
+   cd AACapp-mobile
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Configure environment variables**
+
+   Copy the `.env` file or create one in `AACapp-mobile/` with your Supabase credentials:
+   ```
+   EXPO_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+   > See `AACapp-mobile/SUPABASE_SETUP.md` for full Supabase setup instructions.
+
+4. **Start the development server**
+   ```bash
+   npx expo start
+   ```
+
+5. **Open the app on your device**
+   - A QR code will appear in your terminal.
+   - Open your **camera app** (iOS) or the **Expo Go app** (Android) and scan the QR code.
+   - The app will load directly on your device.
+
+### Running Tests
+```bash
+npm test
+```
+
+---
+
+## Admin Analytics
+
+- Open **Settings → Admin Analytics** in the mobile app to load Supabase interaction analytics.
+- This flow does not use login yet; it is protected by a shared admin access code.
+- The code is validated server-side by the `get_interaction_analytics` RPC.
+- Setup details are documented in `AACapp-mobile/SUPABASE_SETUP.md`.

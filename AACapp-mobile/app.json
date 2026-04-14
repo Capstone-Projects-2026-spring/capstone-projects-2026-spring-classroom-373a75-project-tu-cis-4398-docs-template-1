@@ -1,0 +1,50 @@
+{
+  "expo": {
+    "name": "AACapp-mobile",
+    "slug": "AACapp-mobile",
+    "version": "1.0.0",
+    "orientation": "landscape",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "AAC Beacon needs Bluetooth to scan and verify nearby BlueCharm beacons.",
+        "NSBluetoothPeripheralUsageDescription": "AAC Beacon needs Bluetooth to scan and verify nearby BlueCharm beacons."
+      },
+      "bundleIdentifier": "com.dagt03.AACapp-mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.aacapp.mobile"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": false,
+          "neverForLocation": false,
+          "modes": ["peripheral", "central"]
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "9a39b61b-7c9d-4812-b21e-ba171988c708"
+      }
+    }
+  }
+}
