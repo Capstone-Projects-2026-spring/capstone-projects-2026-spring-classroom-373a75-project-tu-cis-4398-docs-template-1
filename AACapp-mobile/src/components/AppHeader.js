@@ -137,43 +137,14 @@ export default function AppHeader({
         />
       ) : null}
 
-      <View style={{ flex: 1 }}>
-        {currentRoom ? (
-          <View
-            style={{
-              alignSelf: "flex-start",
-              backgroundColor: currentRoom.color || "#e5e7eb",
-              borderRadius: 20,
-              paddingHorizontal: Math.round(10 * uiScale),
-              paddingVertical: Math.round(4 * uiScale),
-              maxWidth: "80%",
-            }}
-          >
-            <Text
-              style={{ color: "#fff", fontWeight: "700", fontSize: Math.round(13 * uiScale) }}
-              numberOfLines={1}
-            >
-              {currentRoom.label}
-            </Text>
-          </View>
-        ) : (
-          <View
-            style={{
-              alignSelf: "flex-start",
-              backgroundColor: "#e5e7eb",
-              borderRadius: 20,
-              paddingHorizontal: Math.round(10 * uiScale),
-              paddingVertical: Math.round(4 * uiScale),
-            }}
-          >
-            <Text style={{ color: "#6b7280", fontWeight: "600", fontSize: Math.round(12 * uiScale) }}>
-              No room
-            </Text>
-          </View>
-        )}
-      </View>
-
-      <View style={{ flexDirection: "row", alignItems: "center", gap: Math.round(8 * uiScale) }}>
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          gap: Math.round(8 * uiScale),
+          marginLeft: "auto",
+        }}
+      >
         {uiMode === "user" ? (
           <View
             style={[
